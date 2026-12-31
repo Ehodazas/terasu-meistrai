@@ -1,0 +1,291 @@
+// Svetainės funkcijos, žr. DESIGN.md „Business functionality“.
+import { test, expect } from '@playwright/test';
+
+const form = page => page.getByTestId('contact-form');
+const context = page => page.getByTestId('enquiry-context');
+const submit = page => form(page).getByRole('button', { name: /pateikti užklausą|siunčiama/i });
+const fill = async page => {
+  await form(page).getByLabel('Vardas').fill('Testas');
+  await form(page).getByLabel('Telefono numeris').fill('+370 600 00000');
+  await form(page).getByRole('checkbox', { name: /sutinku/i }).check();
+};
+/** Siuntimo adresas testams: puslapyje nurodomas <meta>, užklausą sulaiko testas. Į tinklą niekas neišeina. */
+const withEndpoint = async (page, handler) => {
+  await page.addInitScript(() => {
+    const add = () => { const m = document.createElement('meta'); m.name = 'form-endpoint'; m.content = 'https://forma.invalid/siusti'; document.head.append(m); };
+    document.head ? add() : document.addEventListener('DOMContentLoaded', add);
+  });
+  await page.route('https://forma.invalid/**', handler);
+};
+
+test.describe('projektų filtrai @filters', () => {
+  test('situacija ir medžiaga derinamos, tuščias rezultatas turi išeitį', async ({ page }) => {
+    await page.goto('atlikti-darbai/');
+    const tiles = page.getByTestId('projects').locator('li');
+    await expect(tiles).toHaveCount(12);
+    const mat = page.getByTestId('filter-material');
+    await mat.selectOption('wpc');
+    await expect(tiles).toHaveCount(2);
+    for (const t of await tiles.all()) await expect(t).toContainText('WPC');
+    await page.getByRole('button', { name: 'Sklypas su nuolydžiu' }).click();
+    await expect(page.getByTestId('empty')).toBeVisible();
+    await page.getByRole('button', { name: 'Rodyti visas medžiagas' }).click();
+    await expect(tiles).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'Sklypas su nuolydžiu' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('grįžus iš projekto lieka filtras ir vieta puslapyje', async ({ page }) => {
+    await page.goto('atlikti-darbai/?situacija=prie-namo');
+    const last = page.getByTestId('projects').locator('li a').last();
+    await last.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    const y = await page.evaluate(() => scrollY);
+    expect(y).toBeGreaterThan(200);
+    await last.click();
+    await expect(page.locator('h1')).not.toHaveText('Terasų projektai');
+    await page.goBack();
+    await expect(page.getByTestId('projects').locator('li')).toHaveCount(4);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y - 60);
+    // Nuoroda „Visi projektai“ taip pat išlaiko filtrą
+    await last.click();
+    await page.getByTestId('back').click();
+    await expect(page).toHaveURL(/situacija=prie-namo/);
+  });
+
+  test('greitai perjungiant filtrus lieka paskutinis pasirinkimas', async ({ page }) => {
+    await page.goto('atlikti-darbai/');
+    for (const n of ['Mažas kiemas', 'Prie namo', 'Terasos atnaujinimas', 'Mažas kiemas']) await page.getByRole('button', { name: n, exact: true }).click({ delay: 0 });
+    await expect(page.getByTestId('projects').locator('li')).toHaveCount(3);
+    await expect(page).toHaveURL(/situacija=mazas-kiemas/);
+    await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=projects]').getAnimations({ subtree: true }).filter(a => a.effect.getTiming().duration === 280).length)).toBe(0);
+  });
+});
+
+test.describe('užklausa pagal projektą @enquiry', () => {
+  test('perkeliamas projektas, danga ir pavyzdinis plotas; kitas projektas pakeičia pirmą', async ({ page }) => {
+    await page.goto('atlikti-darbai/daugiapakope-sodo-terasa/');
+    await page.getByTestId('project-quote').click();
+    await expect(context(page)).toContainText('Kelių lygių medinė terasa');
+    await expect(form(page).getByLabel(/Terasos lentos/)).toHaveValue('medine');
+    await expect(form(page).getByLabel(/plotas/i)).toHaveValue('55');
+    await expect(page.getByTestId('area-hint')).toBeVisible();
+    await form(page).getByLabel('Vardas').fill('Testas');
+
+    // „Atgal“ ir pakartotinis paspaudimas nieko nedubliuoja
+    await page.goBack();
+    await page.getByTestId('project-quote').click();
+    await expect(context(page).getByText('Kelių lygių medinė terasa')).toHaveCount(1);
+
+    // Kitas projektas: kontekstas naujas, įvestas vardas lieka
+    await page.goBack();
+    await page.getByRole('link', { name: 'Pakelta terasa su laiptais' }).click();
+    await page.getByTestId('project-quote').click();
+    await expect(context(page)).toContainText('Pakelta terasa su laiptais');
+    await expect(context(page)).not.toContainText('Kelių lygių');
+    await expect(form(page).getByLabel(/plotas/i)).toHaveValue('30');
+    await expect(form(page).getByLabel('Vardas')).toHaveValue('Testas');
+  });
+
+  test('pašalinus projektą dingsta ir pavyzdinis plotas, o savo plotas lieka', async ({ page }) => {
+    await page.goto('atlikti-darbai/daugiapakope-sodo-terasa/');
+    await page.getByTestId('project-quote').click();
+    await context(page).getByRole('button', { name: 'Pašalinti: Projektas' }).click();
+    await expect(form(page).getByLabel(/plotas/i)).toHaveValue('');
+    await page.goto('atlikti-darbai/daugiapakope-sodo-terasa/');
+    await page.getByTestId('project-quote').click();
+    await form(page).getByLabel(/plotas/i).fill('18,5');
+    await context(page).getByRole('button', { name: 'Pašalinti: Projektas' }).click();
+    await expect(form(page).getByLabel(/plotas/i)).toHaveValue('18,5');
+  });
+
+  test('klaidingi adreso parametrai ignoruojami', async ({ page }) => {
+    await page.goto('kontaktai/?projektas=nera&danga=toString&plotas=-5&papildomai=<b>');
+    await expect(context(page)).toHaveCount(0);
+    await expect(form(page).getByLabel(/plotas/i)).toHaveValue('');
+  });
+});
+
+test.describe('užklausos klausimai @guide', () => {
+  test('nauja terasa: ilgis × plotis, santrauka, keitimas ir forma', async ({ page }) => {
+    await page.goto('terasos-planuokle/');
+    await expect(page.getByRole('button', { name: 'Toliau' })).toBeDisabled();
+    await page.getByLabel('Nauja terasa').check();
+    await page.getByRole('button', { name: 'Toliau' }).click();
+    await page.getByLabel(/WPC lentos/).check();
+    await page.getByRole('button', { name: 'Toliau' }).click();
+    await page.getByLabel('Žinau ilgį ir plotį').check();
+    await page.getByLabel('Ilgis, m').fill('6');
+    await page.getByLabel('Plotis, m').fill('3,5');
+    await expect(page.getByText('Apie 21 m²')).toBeVisible();
+    await page.getByLabel('20–60 cm').check();
+    await page.getByRole('button', { name: 'Toliau' }).click();
+    await page.getByLabel('Laiptai').check();
+    await page.getByRole('button', { name: 'Toliau' }).click();
+    await page.getByRole('button', { name: 'Praleisti' }).click();
+    const sum = page.getByTestId('summary');
+    await expect(sum).toContainText('apie 21 m², aukštis: 20–60 cm');
+    await sum.getByRole('button', { name: 'Keisti: Lentos' }).click();
+    await page.getByLabel(/Medinės lentos/).check();
+    // Naršyklės „Atgal“ grąžina į santrauką, pakeitimas jau galioja tame pačiame žingsnyje
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: /Toliau|Praleisti/ }).click();
+    await expect(sum).toContainText('Medinės lentos');
+    await page.getByTestId('to-form').click();
+    await expect(context(page)).toContainText('Laiptai');
+    await expect(form(page).getByLabel(/Terasos lentos/)).toHaveValue('medine');
+    await expect(form(page).getByLabel(/plotas/i)).toHaveValue('21');
+  });
+
+  test('nežinomas plotas neperduodamas, konstrukcijai lentų neklausiama', async ({ page }) => {
+    await page.goto('terasos-planuokle/');
+    await page.getByLabel(/Tik konstrukcija/).check();
+    await page.getByRole('button', { name: 'Toliau' }).click();
+    await expect(page.getByRole('heading', { name: 'Koks terasos dydis?' })).toBeVisible();
+    await page.getByLabel('Plotas, m²').fill('40');
+    await page.getByLabel('Ploto dar nežinau').check();
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /Toliau|Praleisti/ }).click();
+    await expect(page.getByTestId('summary')).toContainText(/plotas nenurodytas/i);
+    await expect(page.getByTestId('summary')).not.toContainText('Lentos');
+    await page.getByTestId('to-form').click();
+    await expect(page).not.toHaveURL(/plotas/);
+  });
+
+  test('pakeitus darbų rūšį nebetinkami atsakymai išmetami; veikia naršyklės „Atgal“', async ({ page }) => {
+    await page.goto('terasos-planuokle/');
+    await page.getByLabel('Esamos terasos atnaujinimas').check();
+    await page.getByRole('button', { name: 'Toliau' }).click();
+    await page.getByLabel('Pažeistas ir karkasas').check();
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: 'Kokių darbų reikia?' })).toBeVisible();
+    await page.getByLabel('Nauja terasa').check();
+    await expect(page).not.toHaveURL(/bukle/);
+  });
+});
+
+test.describe('kontaktų forma @contact-form', () => {
+  test('klaidos lietuviškos, fokusas pirmame klaidingame lauke', async ({ page }) => {
+    await page.goto('kontaktai/');
+    await submit(page).click();
+    await expect(form(page).getByTestId('form-error')).toHaveText(['Įveskite vardą.', 'Įveskite telefono numerį.', /Pažymėkite/]);
+    await expect(form(page).getByLabel('Vardas')).toBeFocused();
+    await form(page).getByLabel('Vardas').fill('Jonas');
+    await expect(form(page).getByText('Įveskite vardą.')).toHaveCount(0);
+    await form(page).getByLabel('El. paštu').check();
+    await form(page).getByLabel('El. pašto adresas').fill('jonas@');
+    await submit(page).click();
+    await expect(form(page).getByLabel('El. pašto adresas')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  test('demonstracinė forma nieko nesiunčia ir taip pasako; duomenys lieka', async ({ page }) => {
+    const sent = [];
+    page.on('request', r => r.method() !== 'GET' && sent.push(r.url()));
+    await page.goto('kontaktai/');
+    await fill(page);
+    await submit(page).click();
+    await expect(page.getByTestId('form-result')).toContainText('užklausa neišsiųsta');
+    await expect(page.getByTestId('form-result')).toBeFocused();
+    expect(sent).toEqual([]);
+    await page.getByRole('button', { name: 'Grįžti į formą' }).click();
+    await expect(form(page).getByLabel('Vardas')).toHaveValue('Testas');
+  });
+
+  test('prijungus siuntimą: viena užklausa net spaudžiant kelis kartus, sėkmės būsena', async ({ page }) => {
+    const got = [];
+    await withEndpoint(page, async r => { got.push(r.request().postDataJSON()); await new Promise(x => setTimeout(x, 400)); await r.fulfill({ status: 200, json: {}, headers: { 'access-control-allow-origin': '*' } }); });
+    await page.goto('kontaktai/?projektas=daugiapakope-sodo-terasa&danga=medine&plotas=55');
+    await fill(page);
+    await submit(page).evaluate(b => { b.click(); b.click(); b.click(); });
+    await expect(page.getByTestId('form-result')).toContainText('Užklausą gavome');
+    expect(got.filter(Boolean)).toHaveLength(1);
+    expect(got.find(Boolean)).toMatchObject({ vardas: 'Testas', telefonas: '+370 600 00000', danga: 'Medinės lentos', plotas_m2: '55', Projektas: 'Kelių lygių medinė terasa' });
+  });
+
+  test('serverio klaida: pranešimas, duomenys išlieka, galima kartoti', async ({ page }) => {
+    let ok = false;
+    await withEndpoint(page, r => r.fulfill({ status: ok ? 200 : 500, json: {}, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } }));
+    await page.goto('kontaktai/');
+    await fill(page);
+    await submit(page).click();
+    await expect(page.getByTestId('form-alert')).toContainText('nepavyko');
+    await expect(form(page).getByLabel('Vardas')).toHaveValue('Testas');
+    ok = true;
+    await submit(page).click();
+    await expect(page.getByTestId('form-result')).toContainText('Užklausą gavome');
+  });
+});
+
+test.describe('nuotraukų peržiūra @gallery', () => {
+  test('atidaroma, verčiama klaviatūra, Escape grąžina fokusą', async ({ page }) => {
+    await page.goto('atlikti-darbai/daugiapakope-sodo-terasa/');
+    const opener = page.getByRole('button', { name: /Padidinti/ }).first();
+    await opener.focus();
+    await page.keyboard.press('Enter');
+    const box = page.getByRole('dialog');
+    await expect(box).toBeVisible();
+    await expect(box).toContainText('Nuotrauka 1 iš 3');
+    await page.keyboard.press('ArrowLeft');
+    await expect(box).toContainText('Nuotrauka 3 iš 3');
+    await page.keyboard.press('Escape');
+    await expect(box).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+});
+
+test.describe('konstrukcijos brėžinys @drawing', () => {
+  test('paaiškinimai matomi iš karto; pasirinkus dalį kitos pritemsta', async ({ page }) => {
+    await page.goto('');
+    const beams = page.getByRole('button', { name: /Sijos/ });
+    await beams.scrollIntoViewIfNeeded();
+    await expect(page.getByText('Laiko lentas. Atstumą tarp lagių')).toBeVisible();
+    await beams.focus();
+    await page.keyboard.press('Enter');
+    await expect(beams).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => page.locator('svg .layer').first().evaluate(e => +getComputedStyle(e).opacity)).toBeLessThan(0.5);
+    await page.keyboard.press('Enter');
+    await expect(beams).toHaveAttribute('aria-pressed', 'false');
+  });
+});
+
+test.describe('įkėlimas @loading', () => {
+  test('pereinant į puslapius nėra „Įkeliama…“, konsolė švari', async ({ page }) => {
+    const errors = [];
+    page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.goto('');
+    await page.evaluate(() => { window.__seen = false; new MutationObserver(() => { if (document.body.innerText.includes('Įkeliama')) window.__seen = true; }).observe(document.body, { subtree: true, childList: true, characterData: true }); });
+    await page.getByTestId('primary-cta').click();
+    await expect(page).toHaveURL(/kontaktai#uzklausa/);
+    await page.getByRole('link', { name: /Atsakyti į klausimus/ }).click();
+    await expect(page.locator('h1')).toHaveText('Terasos užklausa');
+    expect(await page.evaluate(() => window.__seen)).toBe(false);
+    expect(errors).toEqual([]);
+  });
+
+  test('neįsikėlus nuotraukai lieka vieta, peržiūros spalvos ir aprašas', async ({ page }) => {
+    await page.route(/images\/.*(avif|webp)/, r => r.abort());
+    await page.goto('atlikti-darbai/');
+    const img = page.getByTestId('projects').locator('img').first();
+    expect((await img.boundingBox()).height).toBeGreaterThan(150);
+    expect(await img.getAttribute('alt')).toBeTruthy();
+  });
+
+  test('tiesioginė nuoroda į paslaugą atveria reikiamą vietą po antrašte', async ({ page }) => {
+    await page.goto('paslaugos/#terasu-prieziura');
+    await expect.poll(() => page.locator('#terasu-prieziura').evaluate(e => Math.round(e.getBoundingClientRect().top))).toBeLessThan(500);
+    expect(await page.locator('#terasu-prieziura').evaluate(e => e.getBoundingClientRect().top)).toBeGreaterThan(50);
+  });
+});
+
+test.describe('sumažintas judesys @reduced-motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('turinys matomas iš karto, filtrai ir klausimai nejuda', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('h1')).toBeVisible();
+    const drawing = page.getByRole('img', { name: 'Terasos konstrukcijos schema' });
+    await drawing.scrollIntoViewIfNeeded();
+    expect(await drawing.locator('path').last().evaluate(e => getComputedStyle(e).strokeDashoffset)).toBe('0px');
+    await page.goto('atlikti-darbai/');
+    await page.getByRole('button', { name: 'Mažas kiemas' }).click();
+    await expect(page.getByTestId('projects').locator('li')).toHaveCount(3);
+    expect(await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect.getComputedTiming().duration > 50 && !(a.timeline instanceof (window.ViewTimeline ?? class {}))).length)).toBe(0);
+  });
+});

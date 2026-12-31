@@ -1,147 +1,145 @@
+import { useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { CtaBand } from '../components/CtaBand'
-import { PageHero } from '../components/PageHero'
-import { ProjectCard } from '../components/ProjectCard'
+import { ProjectTile } from '../components/ProjectTile'
 import { Seo } from '../components/Seo'
-import { DEMO_PROJECTS, projects, type Project } from '../data/projects'
+import { PageHead, QuoteCall } from '../components/Ui'
+import { DEMO_PROJECTS, projects } from '../data/projects'
 import { seo } from '../data/seo'
-import { situations, type Situation } from '../data/situations'
+import { getSituation, situations, type Situation } from '../data/situations'
+import { useFlip } from '../lib/flip'
 
-type SitFilter = 'visos' | Situation
-type MatFilter = 'visos' | 'medines' | 'wpc'
-
-const matFilters: { value: MatFilter; label: string }[] = [
+type Mat = 'visos' | 'medines' | 'wpc'
+const mats: { value: Mat; label: string }[] = [
   { value: 'visos', label: 'Visos medžiagos' },
   { value: 'medines', label: 'Mediena' },
   { value: 'wpc', label: 'WPC' },
 ]
 
-const isSit = (v: string | null): v is Situation => situations.some((s) => s.value === v)
-const isMat = (v: string | null): v is MatFilter => matFilters.some((m) => m.value === v)
-const byMaterial = (m: MatFilter) => (p: Project) => m === 'visos' || (m === 'wpc' ? p.tags.includes('wpc') : !p.tags.includes('wpc'))
+/** Tinklelio pakopos pagal eilės vietą: 7/5, 4/4/4, 5/7. Likučiai užpildo eilę. */
+type Cell = { span: string; aspect: string; sizes: string }
+const S = { l: '(min-width:1024px) 55vw, 92vw', m: '(min-width:1024px) 38vw, 92vw', s: '(min-width:1024px) 30vw, 45vw' }
+const big = (span: string, aspect: string): Cell => ({ span: `col-span-2 ${span}`, aspect, sizes: span.includes('5') ? S.m : S.l })
+const small = (extra = ''): Cell => ({ span: `lg:col-span-4 ${extra}`, aspect: 'aspect-[4/5]', sizes: S.s })
+const row2a = [big('lg:col-span-7', 'aspect-[3/2]'), big('lg:col-span-5 lg:mt-20', 'aspect-[3/2] lg:aspect-[5/4]')]
+const row3 = [small(), small('max-lg:mt-8 lg:mt-10'), { ...small('lg:mt-20'), span: 'max-lg:col-span-2 lg:col-span-4 lg:mt-20', aspect: 'aspect-[3/2] lg:aspect-[4/5]' }]
+const row2b: Cell[] = [
+  { span: 'lg:col-span-5 lg:mt-20', aspect: 'aspect-[4/5] lg:aspect-[5/4]', sizes: '(min-width:1024px) 38vw, 45vw' },
+  { span: 'max-lg:mt-8 lg:col-span-7', aspect: 'aspect-[4/5] lg:aspect-[3/2]', sizes: '(min-width:1024px) 55vw, 45vw' },
+]
+
+function layout(n: number): Cell[] {
+  const out: Cell[] = []
+  const rows = [row2a, row3, row2b, row3]
+  let left = n
+  for (let i = 0; left > 0; i++) {
+    let row = rows[i % rows.length]
+    // paskutinės eilės be tuščių vietų: 1 – plati, 2 – dvi, 4 – 2+2
+    if (left === 1) row = [big('lg:col-span-12', 'aspect-[3/2] lg:aspect-[21/9]')]
+    else if (left === 3) row = row3
+    else if (left === 2 || left === 4) row = i % 2 ? row2b : row2a
+    out.push(...row)
+    left -= row.length
+  }
+  return out
+}
 
 export default function Projects() {
   const [params, setParams] = useSearchParams()
-  const rawSit = params.get('situacija')
-  const rawMat = params.get('medziaga')
-  const sit: SitFilter = isSit(rawSit) ? rawSit : 'visos'
-  const mat: MatFilter = isMat(rawMat) ? rawMat : 'visos'
+  const sit = situations.find((s) => s.value === params.get('situacija'))?.value as Situation | undefined
+  const mat = mats.find((m) => m.value === params.get('medziaga'))?.value ?? 'visos'
+  const byMat = (m: Mat) => (p: (typeof projects)[number]) => m === 'visos' || (m === 'wpc') === (p.material === 'wpc')
+  const bySit = (s?: Situation) => (p: (typeof projects)[number]) => !s || p.situation === s
+  const list = projects.filter(bySit(sit)).filter(byMat(mat))
+  const cells = layout(list.length)
 
-  const set = (key: 'situacija' | 'medziaga', value: string) => {
-    const next = new URLSearchParams(params)
-    if (value === 'visos') next.delete(key)
-    else next.set(key, value)
-    setParams(next, { replace: true, preventScrollReset: true })
+  const grid = useRef<HTMLUListElement>(null)
+  const snapshot = useFlip(grid, `${sit}|${mat}`)
+  const set = (key: 'situacija' | 'medziaga', value?: string) => {
+    snapshot()
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        if (value) next.set(key, value)
+        else next.delete(key)
+        return next
+      },
+      { replace: true, preventScrollReset: true },
+    )
   }
+  const search = params.toString()
 
-  const groups = situations
-    .filter((s) => sit === 'visos' || s.value === sit)
-    .map((s) => ({ info: s, items: projects.filter((p) => p.situation === s.value).filter(byMaterial(mat)) }))
-    .filter((g) => g.items.length > 0)
-  const total = groups.reduce((n, g) => n + g.items.length, 0)
-
-  const chip = (active: boolean) =>
-    `inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-5 text-[0.9375rem] font-medium transition-colors ${
-      active ? 'border-forest bg-forest text-paper' : 'border-ink/20 text-ink hover:border-ink'
-    }`
+  const tab = (on: boolean) =>
+    `min-h-11 border-b-4 px-0.5 whitespace-nowrap font-semibold transition-colors duration-150 ${on ? 'border-larch-2' : 'border-transparent text-ink-2 hover:border-line hover:text-ink'}`
 
   return (
     <>
       <Seo entry={seo.projects} />
-      <PageHero
-        eyebrow="Atlikti darbai"
-        title="Terasų pavyzdžiai pagal situaciją"
-        lead="Raskite erdvę, panašią į jūsų: terasa prie namo, mažas kiemas, sklypas su nuolydžiu ar sena terasa, kurią verta atnaujinti. Prie kiekvieno – plotas, medžiaga, trukmė ir sprendimas."
-      />
+      <PageHead title="Terasų projektai">
+        <p>Medinės ir WPC terasos prie namo, mažame kieme ir sklype su nuolydžiu.</p>
+        {DEMO_PROJECTS && <p className="note mt-3">Projektai pavyzdiniai, nuotraukos iliustracinės. Tai nėra įmonės atlikti darbai.</p>}
+      </PageHead>
 
-      <section aria-labelledby="gallery-title" className="wrap pb-24 sm:pb-32">
-        <h2 id="gallery-title" className="sr-only">
-          Projektų galerija
-        </h2>
-
-        <div className="space-y-4 border-t border-line pt-8">
-          <div role="group" aria-label="Situacija" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-            <button type="button" aria-pressed={sit === 'visos'} onClick={() => set('situacija', 'visos')} className={chip(sit === 'visos')}>
-              Visos situacijos
-              <span className={`text-xs tabular-nums ${sit === 'visos' ? 'text-paper/70' : 'text-muted'}`}>{projects.length}</span>
+      <section aria-label="Projektų sąrašas" className="wrap pb-16 lg:pb-24">
+        <div className="flex flex-col gap-x-10 gap-y-3 border-y border-line py-3 lg:flex-row lg:items-center lg:justify-between">
+          <div role="group" aria-label="Situacija" data-testid="filter-situation" className="-mx-5 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+            <button type="button" aria-pressed={!sit} onClick={() => set('situacija')} className={tab(!sit)}>
+              Visi projektai
             </button>
-            {situations.map((s) => {
-              const active = sit === s.value
-              return (
-                <button key={s.value} type="button" aria-pressed={active} onClick={() => set('situacija', s.value)} className={chip(active)}>
-                  {s.label}
-                  <span className={`text-xs tabular-nums ${active ? 'text-paper/70' : 'text-muted'}`}>
-                    {projects.filter((p) => p.situation === s.value).length}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <div role="group" aria-label="Medžiaga" className="flex gap-1 rounded-full bg-paper-2 p-1">
-              {matFilters.map((m) => (
-                <button
-                  key={m.value}
-                  type="button"
-                  aria-pressed={mat === m.value}
-                  onClick={() => set('medziaga', m.value)}
-                  className={`min-h-10 rounded-full px-4 text-sm transition-colors ${mat === m.value ? 'bg-white font-medium text-ink shadow-sm' : 'text-ink-2 hover:text-ink'}`}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-            <p aria-live="polite" className="text-sm text-muted">
-              Rodoma projektų: {total}
-            </p>
-          </div>
-        </div>
-
-        {DEMO_PROJECTS && (
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
-            Pastaba: tai demonstraciniai projektų pavyzdžiai su iliustracinėmis nuotraukomis. Prieš paleidžiant svetainę jie
-            bus pakeisti tikrais įmonės darbais.
-          </p>
-        )}
-
-        {groups.length > 0 ? (
-          <div className="mt-12 space-y-20 lg:mt-14">
-            {groups.map(({ info, items }) => (
-              <section key={info.value} aria-labelledby={`grp-${info.value}`}>
-                <div className="grid gap-4 border-b border-line pb-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-                  <div className="lg:col-span-5">
-                    <p className="eyebrow">{info.label}</p>
-                    <h3 id={`grp-${info.value}`} className="mt-2 font-display text-[1.6rem] font-medium leading-snug tracking-[-0.02em] sm:text-3xl">
-                      {info.question}
-                    </h3>
-                  </div>
-                  <p className="leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">{info.challenge}</p>
-                </div>
-                <ul className={`mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 ${items.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
-                  {items.map((p) => (
-                    <li key={p.slug}>
-                      <ProjectCard project={p} headingLevel="h3" />
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            {situations.map((s) => (
+              <button key={s.value} type="button" aria-pressed={sit === s.value} onClick={() => set('situacija', s.value)} className={tab(sit === s.value)}>
+                {s.label}
+              </button>
             ))}
           </div>
+          <label className="flex items-center gap-3">
+            <span className="text-ink-2">Medžiaga</span>
+            <select data-testid="filter-material" value={mat} onChange={(e) => set('medziaga', e.target.value === 'visos' ? undefined : e.target.value)} className="field !w-auto !min-h-11 font-semibold">
+              {mats.map((m) => (
+                <option key={m.value} value={m.value}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <p aria-live="polite" className="note mt-4">
+          {sit ? `${getSituation(sit).note} ` : ''}Rodoma projektų: {list.length}.
+        </p>
+
+        {list.length ? (
+          <ul ref={grid} data-testid="projects" className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-9 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-14">
+            {list.map((p, i) => (
+              <li key={p.slug} data-flip={p.slug} className={cells[i].span}>
+                <ProjectTile project={p} aspect={cells[i].aspect} sizes={cells[i].sizes} eager={i < 2} heading="h2" state={{ from: search }} />
+              </li>
+            ))}
+          </ul>
         ) : (
-          <div className="mt-12 rounded-[var(--radius-card)] border border-dashed border-line px-6 py-16 text-center">
-            <p className="font-display text-xl font-medium">Pagal šiuos filtrus projektų kol kas nėra</p>
-            <button
-              type="button"
-              onClick={() => setParams(new URLSearchParams(), { replace: true, preventScrollReset: true })}
-              className="mt-4 min-h-11 text-forest underline underline-offset-4"
-            >
-              Rodyti visus projektus
-            </button>
+          <div data-testid="empty" className="mt-8 max-w-xl border-l-4 border-larch pl-5">
+            <h2 className="!text-h3">Tokio pavyzdžio dar neturime</h2>
+            <p className="mt-2 text-ink-2">
+              WPC lentas galima naudoti ir šioje situacijoje. Pakeiskite medžiagą arba peržiūrėkite visus projektus.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-7">
+              <button type="button" onClick={() => set('medziaga')} className="link">
+                Rodyti visas medžiagas
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  snapshot()
+                  setParams({}, { replace: true })
+                }}
+                className="link"
+              >
+                Rodyti visus projektus
+              </button>
+            </div>
           </div>
         )}
       </section>
-
-      <CtaBand title="Turite panašią erdvę?" text="Atsiųskite kelias savo sklypo nuotraukas ar trumpą aprašymą – aptarsime, kas tiktų jūsų namams." />
+      <QuoteCall />
     </>
   )
 }

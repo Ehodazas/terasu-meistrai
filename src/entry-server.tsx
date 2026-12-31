@@ -21,15 +21,5 @@ async function toHtml(location: string) {
   return new Response(prelude).text()
 }
 
-/**
- * Build metu naudojamas įėjimo taškas: atvaizduoja vieną maršrutą į HTML.
- * Pirmas atvaizdavimas įkelia „lazy“ puslapio modulį; antras grąžina HTML,
- * kuriame turinys įrašytas tiesiogiai (be „Įkeliama…“ ir be pakeitimo skriptų).
- */
-export async function render(path: string): Promise<string> {
-  const location = (basename === '/' ? '' : basename) + path
-  await toHtml(location)
-  const html = await toHtml(location)
-  if (html.includes('<template id="B:')) throw new Error(`Maršrutas ${path} vis dar laukia įkėlimo`)
-  return html
-}
+/** Build metu: vieno maršruto HTML (scripts/prerender.mjs). */
+export const render = (path: string) => toHtml((basename === '/' ? '' : basename) + path)

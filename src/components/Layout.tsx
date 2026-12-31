@@ -1,80 +1,71 @@
-import { Suspense, useEffect, useRef } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
-import { ScrollTrigger } from '../lib/motion'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { Footer } from './Footer'
 import { Header } from './Header'
-import { MobileActionBar } from './MobileActionBar'
-import { PageReveal } from './PageReveal'
 
-/** Puslapio keitimas: slenka į viršų arba į #žymą; atnaujina ScrollTrigger padėtis. */
+const positions = new Map<string, number>()
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
+/**
+ * Slinkimo vieta: naujas puslapis – į viršų arba į #inkarą, „Atgal“ ir „Pirmyn“ – ten,
+ * kur lankytojas buvo. Pakeitus tik filtrą (?…) puslapis nejuda.
+ */
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
-  const prevPath = useRef<string | null>(null)
+  const { key, pathname, hash } = useLocation()
+  const type = useNavigationType()
+  const prev = useRef<{ pathname: string } | null>(null)
 
   useEffect(() => {
-    const samePage = prevPath.current === pathname
-    prevPath.current = pathname
-    if (hash) {
-      // Puslapis gali būti įkeliamas dalimis (lazy), todėl žymos ieškome kelis kartus
-      let tries = 0
-      let t = 0
-      const seek = () => {
-        const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-        if (!el) {
-          if (tries++ < 40) t = window.setTimeout(seek, 50)
-          return
-        }
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        el.scrollIntoView({ behavior: samePage && !reduce ? 'smooth' : 'auto', block: 'start' })
-        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
-        el.focus({ preventScroll: true })
-      }
-      t = window.setTimeout(seek, 30)
-      return () => window.clearTimeout(t)
+    const save = () => positions.set(key, window.scrollY)
+    save()
+    window.addEventListener('scroll', save, { passive: true })
+    return () => window.removeEventListener('scroll', save)
+  }, [key])
+
+  useIsoLayoutEffect(() => {
+    const first = prev.current === null
+    const samePage = prev.current?.pathname === pathname
+    prev.current = { pathname }
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    if (first) {
+      // Naršyklė pati nustato vietą; inkarą pakartojame, kai įkelti šriftai
+      if (target) document.fonts?.ready.then(() => window.scrollY < 40 && target.scrollIntoView())
+      return
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname, hash])
-
-  useEffect(() => {
-    const t = window.setTimeout(() => ScrollTrigger.refresh(), 400)
-    return () => window.clearTimeout(t)
-  }, [pathname])
+    if (type === 'POP' && positions.has(key)) {
+      // Be „return“: naujos naršyklės iš scrollTo grąžina Promise, o React jį laikytų valymo funkcija ir sugriūtų
+      window.scrollTo({ top: positions.get(key)!, behavior: 'instant' })
+      return
+    }
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant' })
+      target.focus({ preventScroll: true })
+      return
+    }
+    if (samePage) return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    // Ekrano skaitytuvai sužino apie naują puslapį
+    document.getElementById('turinys')?.focus({ preventScroll: true })
+  }, [key, pathname, hash, type])
 
   return null
 }
 
-function PageLoading() {
-  return (
-    <div className="flex min-h-[80svh] items-center justify-center pt-[84px]" role="status">
-      <span className="sr-only">Įkeliama…</span>
-      <span aria-hidden="true" className="h-px w-16 animate-pulse bg-wood" />
-    </div>
-  )
-}
-
 export function Layout() {
-  const { pathname } = useLocation()
-  const pageRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    window.history.scrollRestoration = 'auto'
+  }, [])
   return (
     <>
-      <a
-        href="#turinys"
-        className="fixed left-4 top-3 z-[60] -translate-y-24 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform focus:translate-y-0"
-      >
+      <a href="#turinys" className="fixed top-2 left-2 z-50 -translate-y-24 bg-ink px-5 py-3 font-semibold text-paper focus:translate-y-0">
         Pereiti prie turinio
       </a>
-      <ScrollManager />
       <Header />
       <main id="turinys" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<PageLoading />}>
-          <div ref={pageRef} key={pathname} className="page-in">
-            <Outlet />
-          </div>
-          <PageReveal scope={pageRef} pageKey={pathname} />
-        </Suspense>
+        <Outlet />
       </main>
       <Footer />
-      <MobileActionBar />
+      <ScrollManager />
     </>
   )
 }

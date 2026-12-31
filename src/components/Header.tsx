@@ -1,240 +1,90 @@
-import { ArrowRight, Clock, Mail, Phone } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { navigation, PLANNER_LINK, QUOTE_LINK } from '../data/content'
-import { site } from '../data/site'
-import { useScrolledPast } from '../lib/browser'
-import { buttonClass } from './buttonStyles'
+import { navigation, QUOTE_LINK } from '../data/content'
 import { Logo } from './Logo'
 
 export function Header() {
-  const { pathname } = useLocation()
-  const isHome = pathname === '/'
-  const scrolled = useScrolledPast(24)
-  // Meniu laikomas atidarytu tik tame puslapyje, kuriame buvo atidarytas – pakeitus puslapį jis užsidaro
-  const [openPath, setOpenPath] = useState<string | null>(null)
-  const open = openPath === pathname
-  const setOpen = useCallback((v: boolean) => setOpenPath(v ? pathname : null), [pathname])
-  const headerRef = useRef<HTMLElement>(null)
-  const toggleRef = useRef<HTMLButtonElement>(null)
+  const { pathname, search } = useLocation()
+  // Meniu priklauso adresui: pakeitus puslapį jis savaime užsidaro
+  const here = pathname + search
+  const [openAt, setOpenAt] = useState<string | null>(null)
+  const open = openAt === here
+  const header = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
 
-  const close = useCallback(
-    (returnFocus = true) => {
-      setOpen(false)
-      if (returnFocus) toggleRef.current?.focus()
-    },
-    [setOpen],
-  )
-
-  // Mobilus meniu: užrakinamas slinkimas, Escape uždaro, fokusas lieka meniu viduje
   useEffect(() => {
     if (!open) return
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
-    headerRef.current?.querySelector<HTMLElement>('#mobile-menu a')?.focus()
-
+    const close = () => setOpenAt(null)
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-      if (e.key !== 'Tab' || !headerRef.current) return
-      const focusables = [
-        toggleRef.current,
-        ...Array.from(headerRef.current.querySelectorAll<HTMLElement>('#mobile-menu a')),
-      ].filter(Boolean) as HTMLElement[]
-      const first = focusables[0]
-      const last = focusables[focusables.length - 1]
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        first.focus()
-      }
+      if (e.key !== 'Escape') return
+      close()
+      toggle.current?.focus()
     }
-    const onResize = () => window.innerWidth >= 1280 && close(false)
+    // Išėjus klaviatūra iš antraštės meniu užsidaro, todėl fokusas nelieka po juo
+    const onFocus = (e: FocusEvent) => !header.current?.contains(e.target as Node) && close()
+    const wide = window.matchMedia('(min-width: 1024px)')
     document.addEventListener('keydown', onKey)
-    window.addEventListener('resize', onResize)
+    document.addEventListener('focusin', onFocus)
+    wide.addEventListener('change', close)
+    document.documentElement.classList.add('max-lg:overflow-hidden')
     return () => {
-      document.body.style.overflow = overflow
       document.removeEventListener('keydown', onKey)
-      window.removeEventListener('resize', onResize)
+      document.removeEventListener('focusin', onFocus)
+      wide.removeEventListener('change', close)
+      document.documentElement.classList.remove('max-lg:overflow-hidden')
     }
-  }, [open, close])
-
-  const transparent = isHome && !scrolled && !open
-  // Nuslinkus antraštė tampa kompaktiška „plaukiojančia“ juosta
-  const compact = scrolled && !open
-
-  const barStyle = compact
-    ? 'max-w-[1320px] rounded-full border border-ink/10 bg-paper/95 text-ink shadow-[0_12px_40px_-14px_rgba(37,41,35,0.28)] backdrop-blur-md'
-    : transparent
-      ? 'border-b border-white/20 bg-transparent text-white'
-      : 'border-b border-line bg-paper text-ink'
+  }, [open])
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
-      {/* Viršutinė informacinė juosta (nuo planšetės) */}
-      <div
-        inert={compact}
-        className={`relative z-10 hidden overflow-hidden transition-[height,opacity] duration-500 ease-out-soft lg:block ${
-          compact ? 'h-0 opacity-0' : 'h-10 opacity-100'
-        } ${transparent ? 'border-b border-white/20 text-white' : 'bg-ink text-paper/90'}`}
-      >
-        <div className="wrap flex h-10 items-center justify-between gap-6 text-[0.8125rem]">
-          <ul className="flex items-center gap-6">
-            <li>
-              <a href={site.phoneHref} className="inline-flex items-center gap-2 transition-colors hover:text-wood">
-                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                {site.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-wood">
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                {site.email}
-              </a>
-            </li>
-            <li className="hidden items-center gap-2 xl:inline-flex">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {site.hours[0].days} {site.hours[0].time}
-            </li>
-          </ul>
-          <Link to={PLANNER_LINK} className="group inline-flex items-center gap-2 font-medium transition-colors hover:text-wood">
-            Terasos planuoklė – užklausa per 2 minutes
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+    <header ref={header} className="sticky top-0 z-40 border-b border-line bg-paper">
+      <div className="wrap flex h-16 items-center gap-3 lg:h-20 lg:gap-8">
+        <Link to="/" aria-label="Terasų meistrai, pradžia" className="-m-2 mr-auto p-2">
+          <Logo />
+        </Link>
 
-      <div className={`relative z-10 transition-[padding] duration-500 ease-out-soft ${compact ? 'px-3 pt-3 sm:px-5' : ''}`}>
-        <div className={`mx-auto transition-[background-color,border-color,color,box-shadow] duration-500 ease-out-soft ${barStyle}`}>
-          <div
-            className={`flex items-center justify-between gap-6 ${
-              compact ? 'h-[60px] pl-5 pr-2 sm:pl-6' : 'wrap h-[72px] lg:h-[84px]'
-            }`}
-          >
-            <Link to="/" aria-label={`${site.name} – pagrindinis puslapis`} className="relative -m-2 p-2">
-              <Logo inverted={transparent} />
-            </Link>
-
-            <nav aria-label="Pagrindinė navigacija" className="hidden xl:block">
-              <ul className="flex items-center gap-0.5">
-                {navigation.slice(1).map((item) => (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      className={({ isActive }) =>
-                        `inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[0.9375rem] transition-colors duration-300 ${
-                          isActive
-                            ? transparent
-                              ? 'bg-white font-semibold text-ink'
-                              : 'bg-forest font-semibold text-paper'
-                            : transparent
-                              ? 'font-medium text-white hover:bg-white/20'
-                              : 'font-medium text-ink hover:bg-ink/[0.08]'
-                        }`
-                      }
-                    >
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="flex items-center gap-2">
-              <span className="hidden sm:block">
-                <Link to={QUOTE_LINK} className={`${buttonClass(transparent ? 'wood' : 'primary')} !min-h-11 !px-5`}>
-                  Gauti pasiūlymą
-                </Link>
-              </span>
-              <button
-                ref={toggleRef}
-                type="button"
-                className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors xl:hidden ${
-                  transparent ? 'hover:bg-white/10' : 'hover:bg-ink/[0.06]'
-                }`}
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                aria-label={open ? 'Uždaryti meniu' : 'Atidaryti meniu'}
-                onClick={() => setOpen(!open)}
-              >
-                <span className="relative block h-3.5 w-6" aria-hidden="true">
-                  <span
-                    className={`absolute left-0 h-[1.5px] w-6 bg-current transition-transform duration-300 ${
-                      open ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-0'
-                    }`}
-                  />
-                  <span
-                    className={`absolute bottom-0 left-0 h-[1.5px] bg-current transition-all duration-300 ${
-                      open ? 'bottom-1/2 w-6 translate-y-1/2 -rotate-45' : 'w-4'
-                    }`}
-                  />
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobilus meniu – brolinis elementas, kad juostos backdrop-filter jo nepaveiktų */}
-      <div
-        id="mobile-menu"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Meniu"
-        inert={!open}
-        className={`fixed inset-0 overflow-y-auto bg-paper pt-[72px] text-ink transition-[opacity,visibility] duration-400 lg:pt-[124px] xl:hidden ${
-          open ? 'visible opacity-100' : 'invisible opacity-0'
-        }`}
-      >
-        <nav aria-label="Mobili navigacija" className="wrap flex min-h-full flex-col pb-8 pt-4">
-          <ul className="border-t border-line">
-            {navigation.map((item, i) => (
-              <li
-                key={item.to}
-                className={`border-b border-line transition-[opacity,transform] duration-500 ease-out-soft ${
-                  open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-                }`}
-                style={{ transitionDelay: open ? `${60 + i * 40}ms` : '0ms' }}
-              >
+        <nav
+          id="meniu"
+          data-testid="nav-menu"
+          aria-label="Pagrindinis meniu"
+          className={`max-lg:fixed max-lg:inset-x-0 max-lg:top-16 max-lg:bottom-0 max-lg:overflow-y-auto max-lg:bg-paper max-lg:px-5 max-lg:pb-10 max-lg:transition-[opacity,translate,visibility] max-lg:duration-200 max-lg:ease-board sm:max-lg:px-8 ${
+            open ? 'max-lg:visible' : 'max-lg:invisible max-lg:-translate-y-3 max-lg:opacity-0'
+          }`}
+        >
+          <ul className="lg:flex lg:items-center lg:gap-7">
+            {navigation.map((n) => (
+              <li key={n.to} className="max-lg:border-b max-lg:border-line">
                 <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `flex min-h-[58px] items-center justify-between font-display text-[1.55rem] font-medium tracking-[-0.02em] ${
-                      isActive ? 'text-forest' : 'text-ink'
-                    }`
-                  }
+                  to={n.to}
+                  onClick={() => setOpenAt(null)}
+                  className="flex items-center decoration-larch-2 decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline max-lg:min-h-16 max-lg:text-h3 max-lg:font-semibold lg:min-h-11 lg:font-medium"
                 >
-                  {({ isActive }) => (
-                    <>
-                      {item.label}
-                      {isActive && <span className="h-1.5 w-1.5 rounded-full bg-wood" aria-hidden="true" />}
-                      {isActive && <span className="sr-only">(dabartinis puslapis)</span>}
-                    </>
-                  )}
+                  {n.label}
                 </NavLink>
               </li>
             ))}
           </ul>
-          <div className="mt-auto space-y-3 pt-10">
-            <Link to={QUOTE_LINK} className={`${buttonClass('primary')} w-full`}>
-              Gauti pasiūlymą
-            </Link>
-            <Link to={PLANNER_LINK} className={`${buttonClass('outline')} w-full`}>
-              Terasos planuoklė
-            </Link>
-            <p className="pt-3 text-sm text-muted">
-              <a href={site.phoneHref} className="text-ink">
-                {site.phone}
-              </a>
-              <span className="mx-2">·</span>
-              <a href={`mailto:${site.email}`} className="text-ink">
-                {site.email}
-              </a>
-            </p>
-          </div>
         </nav>
+
+        <Link to={QUOTE_LINK} className="btn btn-main !min-h-11 !px-3.5 text-sm max-[359px]:hidden lg:!px-5 lg:text-base">
+          Gauti pasiūlymą
+        </Link>
+
+        <button
+          ref={toggle}
+          type="button"
+          data-testid="nav-toggle"
+          aria-expanded={open}
+          aria-controls="meniu"
+          onClick={() => setOpenAt(open ? null : here)}
+          className="-mr-2.5 grid h-11 w-11 place-items-center lg:hidden"
+        >
+          <span className="sr-only">{open ? 'Uždaryti meniu' : 'Atidaryti meniu'}</span>
+          {/* Dvi lentos, atidarius susikerta */}
+          <span aria-hidden="true" className="relative block h-4 w-6">
+            <span className={`absolute left-0 h-[3px] w-6 bg-ink transition-[translate,rotate] duration-200 ${open ? 'translate-y-[7px] rotate-45' : 'translate-y-[2px]'}`} />
+            <span className={`absolute left-0 h-[3px] w-6 bg-ink transition-[translate,rotate] duration-200 ${open ? 'translate-y-[7px] -rotate-45' : 'translate-y-[11px]'}`} />
+          </span>
+        </button>
       </div>
     </header>
   )

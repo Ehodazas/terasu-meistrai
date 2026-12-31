@@ -1,468 +1,198 @@
-import { ArrowRight, ArrowUpRight, Compass, MapPin } from 'lucide-react'
-import { useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ButtonLink, TextLink } from '../components/Button'
-import { ConstructionDiagram } from '../components/ConstructionDiagram'
+import { DeckDrawing } from '../components/DeckDrawing'
+import { Demo } from '../components/Demo'
 import { Faq } from '../components/Faq'
 import { Img } from '../components/Img'
-import { MaterialCompare } from '../components/MaterialCompare'
-import { PlaceholderTag } from '../components/PlaceholderTag'
-import { ProcessSteps } from '../components/ProcessSteps'
-import { QuoteForm } from '../components/QuoteForm'
-import { SectionHead } from '../components/SectionHead'
+import { OrderSteps } from '../components/OrderSteps'
+import { Price } from '../components/Price'
+import { ProjectTile } from '../components/ProjectTile'
 import { Seo } from '../components/Seo'
-import { PLANNER_LINK } from '../data/content'
-import { getProject, projects } from '../data/projects'
+import { Arrow, QuoteCall } from '../components/Ui'
+import { QUOTE_LINK } from '../data/content'
+import { faqHome } from '../data/faq'
+import { materials } from '../data/materials'
+import { getProject } from '../data/projects'
 import { seo } from '../data/seo'
 import { services } from '../data/services'
 import { site } from '../data/site'
-import { getSituation, situations, type Situation } from '../data/situations'
 
 export default function Home() {
   return (
     <>
       <Seo entry={seo.home} />
       <Hero />
-      <ServiceRegion />
-      <SituationExplorer />
-      <ConstructionSection />
-      <MaterialsSection />
-      <ServicesList />
-      <Process />
-      <FaqSection />
-      <Inquiry />
+      <Services />
+      <Projects />
+      <Materials />
+
+      <section aria-labelledby="konstrukcija" className="section on-dark bg-spruce text-paper">
+        <div className="wrap">
+          <div className="grid gap-x-14 gap-y-3 pb-6 lg:grid-cols-12 lg:pb-2">
+            <h2 id="konstrukcija" className="lg:col-span-7">
+              Terasų konstrukcija
+            </h2>
+            <p className="max-w-[52ch] text-paper/85 lg:col-span-5">Bendras konstrukcijos principas. Atramas, sijų matmenis ir atstumus kiekvienai terasai parenka specialistas.</p>
+          </div>
+          <DeckDrawing />
+        </div>
+      </section>
+
+      <Price />
+
+      <section aria-labelledby="eiga" className="border-t border-line">
+        <div className="wrap section">
+          <h2 id="eiga">Užsakymo eiga</h2>
+          <div className="mt-8 lg:mt-10">
+            <OrderSteps />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="klausimai" className="border-t border-line">
+        <div className="wrap section grid gap-x-10 gap-y-7 lg:grid-cols-12">
+          <h2 id="klausimai" className="lg:col-span-4">
+            Dažniausi klausimai
+          </h2>
+          <div className="lg:col-span-8">
+            <Faq items={faqHome} />
+          </div>
+        </div>
+      </section>
+
+      <QuoteCall />
     </>
   )
 }
 
-/* ------------------------------------------------------------------ */
-/* Hero: vienas demonstracinis projektas su plotu, medžiaga, sprendimu */
-/* ------------------------------------------------------------------ */
-
-const FEATURED = 'wpc-terasa-prie-namo-pusyne'
-
 function Hero() {
-  const p = getProject(FEATURED)!
-  const situation = getSituation(p.situation)
+  const p = getProject('wpc-terasa-prie-namo-pusyne')!
   return (
-    <section aria-labelledby="hero-title" className="relative flex items-center overflow-hidden bg-ink pb-10 pt-28 text-white sm:pb-14 lg:min-h-[min(86svh,820px)] lg:pb-12 lg:pt-[148px]">
-      <div className="absolute inset-0">
-        <Img name={p.images[0]} priority sizes="100vw" className="object-[38%_center] sm:object-center" />
+    <section aria-labelledby="h1" className="steps relative overflow-clip lg:h-[calc(100svh-5rem)] lg:max-h-[860px] lg:min-h-[600px]">
+      <div className="relative h-[43svh] max-h-[460px] min-h-[230px] overflow-clip lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+        <Img name={p.images[0]} priority sizes="100vw" className="object-[46%_60%] lg:object-[50%_72%]" />
+        <Link
+          to={`/atlikti-darbai/${p.slug}`}
+          className="absolute right-0 bottom-0 hidden min-h-11 items-center gap-2 bg-paper px-4 text-sm font-medium underline-offset-4 hover:underline lg:flex"
+        >
+          Projekto pavyzdys: terasa prie stiklinio fasado, {p.cover}
+        </Link>
       </div>
-      {/* Tamsinimas: viršuje – navigacijos kontrastui, kairėje ir apačioje – tekstui */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/60 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/40 lg:to-black/5" />
 
-      <div className="wrap relative w-full">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="lg:col-span-7">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-black/35 px-4 py-1.5 text-[0.8125rem] text-white backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-wood-light" aria-hidden="true" />
-              Medinių ir WPC terasų įrengimas
-            </p>
-            <h1 id="hero-title" className="h-display text-[3rem] !text-white sm:text-[4.6rem] lg:text-[5.8rem]">
-              Terasos, kuriose norisi <em className="font-normal not-italic text-wood-light">būti.</em>
-            </h1>
-            <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-white/90 sm:text-lg">
-              Projektuojame ir įrengiame medines bei WPC terasas, pritaikytas jūsų namams ir gyvenimo būdui.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/kontaktai#uzklausa" variant="wood" arrow>
-                Gauti pasiūlymą
-              </ButtonLink>
-              <ButtonLink to="/atlikti-darbai" variant="outline-light">
-                Peržiūrėti darbus
-              </ButtonLink>
-            </div>
-            <div className="mt-6 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:gap-6">
-              <Link to={PLANNER_LINK} className="inline-flex items-center gap-2 font-medium text-white underline-offset-4 hover:underline">
-                <Compass className="h-4 w-4 text-wood-light" aria-hidden="true" />
-                Kokia terasa tinka jūsų erdvei? Planuoklė
-              </Link>
-              <a href="#darbo-regionas" className="inline-flex items-center gap-2 text-white/85 underline-offset-4 hover:text-white hover:underline">
-                <MapPin className="h-4 w-4 text-wood-light" aria-hidden="true" />
-                Dirbame {site.regionSummary}
-              </a>
-            </div>
-          </div>
-
-          {/* Demonstracinis projektas */}
-          <aside aria-labelledby="featured-title" className="rounded-[var(--radius-card)] bg-ink/80 p-5 backdrop-blur-md sm:p-6 lg:col-span-5 lg:col-start-8">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-wood-light">Nuotraukoje · demonstracinis projektas</p>
-            <h2 id="featured-title" className="mt-2 font-display text-xl font-medium leading-snug !text-white sm:text-2xl">
-              {p.title}
-            </h2>
-            <dl className="mt-5 grid grid-cols-3 gap-3 border-y border-white/15 py-4">
-              {[
-                ['Plotas', p.area],
-                ['Medžiaga', p.material],
-                ['Situacija', situation.label],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-xs text-white/60">{k}</dt>
-                  <dd className="mt-0.5 font-medium leading-snug">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-4">
-              <p className="text-xs text-white/60">Sprendimas</p>
-              <p className="mt-1 leading-relaxed text-white/90">{p.solution}</p>
-            </div>
-            <Link to={`/atlikti-darbai/${p.slug}`} className="group mt-5 inline-flex items-center gap-2 font-medium text-white">
-              <span className="underline-offset-4 group-hover:underline">Žiūrėti projektą</span>
-              <ArrowUpRight className="h-4 w-4 text-wood-light transition-transform group-hover:rotate-45" aria-hidden="true" />
+      <div className="relative bg-paper lg:absolute lg:bottom-0 lg:left-0 lg:flex lg:w-full lg:items-end lg:bg-transparent">
+        {/* Telefone pakopos kyla virš teksto */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-full flex h-14 items-end overflow-hidden lg:hidden">
+          <div className="step h-full w-[58%] bg-paper" />
+          <div className="step h-9 w-[16%] bg-paper" />
+          <div className="step h-4 w-[16%] bg-paper" />
+        </div>
+        <div className="wrap relative max-lg:-mt-6 max-lg:pb-4 lg:mx-0 lg:w-auto lg:max-w-none lg:bg-paper lg:pt-10 lg:pr-12 lg:pb-12 2xl:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
+          <h1 id="h1" className="max-w-[14ch] sm:max-w-none lg:max-w-[14ch]">
+            Medinių ir WPC terasų įrengimas
+          </h1>
+          <p className="mt-4 max-w-[46ch] text-ink-2 lg:mt-5 lg:text-lg">Įrengiame medines ir WPC terasas, montuojame karkasus, laiptus ir turėklus, atnaujiname esamas terasas.</p>
+          <div className="mt-6 flex flex-wrap gap-3 lg:mt-7">
+            <Link to={QUOTE_LINK} data-testid="primary-cta" className="btn btn-main max-sm:w-full">
+              Gauti pasiūlymą
             </Link>
-          </aside>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Darbai pagal situaciją                                              */
-/* ------------------------------------------------------------------ */
-
-function SituationExplorer() {
-  const [active, setActive] = useState<Situation>('prie-namo')
-  const info = getSituation(active)
-  const list = projects.filter((p) => p.situation === active).slice(0, 3)
-
-  const onKey = (e: KeyboardEvent, i: number) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-    e.preventDefault()
-    const next = situations[(i + (e.key === 'ArrowRight' ? 1 : -1) + situations.length) % situations.length]
-    setActive(next.value)
-    document.getElementById(`sit-tab-${next.value}`)?.focus()
-  }
-
-  return (
-    <section aria-labelledby="situations-title" className="py-20 sm:py-28 lg:py-32">
-      <div className="wrap">
-        <SectionHead index="01" eyebrow="Darbai pagal situaciją" title="Kokia jūsų erdvė?" id="situations-title">
-          Pasirinkite situaciją, panašiausią į jūsų – parodysime, į ką atkreipti dėmesį ir kokie sprendimai pritaikyti panašiose erdvėse.
-        </SectionHead>
-
-        <div role="tablist" aria-label="Situacijos" className="no-scrollbar -mx-5 mt-12 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
-          {situations.map((s, i) => {
-            const on = s.value === active
-            const count = projects.filter((p) => p.situation === s.value).length
-            return (
-              <button
-                key={s.value}
-                id={`sit-tab-${s.value}`}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                aria-controls="sit-panel"
-                tabIndex={on ? 0 : -1}
-                onClick={() => setActive(s.value)}
-                onKeyDown={(e) => onKey(e, i)}
-                className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border px-5 text-[0.9375rem] font-medium transition-colors ${
-                  on ? 'border-forest bg-forest text-paper' : 'border-ink/20 text-ink hover:border-ink'
-                }`}
-              >
-                {s.label}
-                <span className={`text-xs tabular-nums ${on ? 'text-paper/70' : 'text-muted'}`}>{count}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        <div id="sit-panel" role="tabpanel" aria-labelledby={`sit-tab-${active}`} className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-8">
-          <div className="rounded-[var(--radius-card)] bg-paper-2 p-6 sm:p-8 lg:col-span-4">
-            <h3 className="font-display text-2xl font-medium leading-snug">{info.question}</h3>
-            <p className="mt-3 leading-relaxed text-ink-2">{info.challenge}</p>
-            <p className="mt-6 text-sm font-semibold">Dažniausi sprendimai</p>
-            <ul className="mt-3 space-y-2">
-              {info.solutions.map((s) => (
-                <li key={s} className="flex gap-3 leading-snug">
-                  <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-wood" aria-hidden="true" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-col gap-3">
-              <TextLink to={`/atlikti-darbai?situacija=${active}`}>Visi tokie darbai</TextLink>
-              <TextLink to={PLANNER_LINK}>Aprašyti savo erdvę planuoklėje</TextLink>
-            </div>
+            <Link to="/atlikti-darbai" className="btn btn-line max-sm:w-full">
+              Peržiūrėti projektus
+            </Link>
           </div>
-
-          <ul className={`grid gap-6 sm:grid-cols-2 lg:col-span-8 ${list.length >= 3 ? "lg:grid-cols-3" : list.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-1"}`}>
-            {list.map((p) => (
-              <li key={p.slug}>
-                <Link to={`/atlikti-darbai/${p.slug}`} className="group block">
-                  <div className={`img-zoom aspect-[4/3] overflow-hidden rounded-[var(--radius-img)] bg-sand ${list.length >= 3 ? "lg:aspect-[4/5]" : "lg:aspect-[4/3]"}`}>
-                    <Img name={p.images[0]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 50vw, 100vw" />
-                  </div>
-                  <h4 className="mt-4 font-display text-lg font-medium leading-snug">
-                    <span className="link-underline">{p.title}</span>
-                  </h4>
-                  <p className="mt-1 text-sm text-muted">
-                    {p.material} · {p.area} · {p.duration}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
-                    <span className="font-medium text-ink">Sprendimas: </span>
-                    {p.solution}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-5 text-sm text-ink-2">
+            Dirbame {site.region} <Demo>pavyzdinis regionas</Demo>
+          </p>
         </div>
-        <p className="mt-8 text-sm text-muted">Demonstraciniai pavyzdžiai su iliustracinėmis nuotraukomis.</p>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-
-function ConstructionSection() {
-  return (
-    <section aria-labelledby="construction-title" className="mx-3 rounded-[var(--radius-card)] bg-paper-2 py-20 sm:mx-5 sm:py-28 lg:rounded-[32px] lg:py-32">
-      <div className="wrap">
-        <SectionHead index="02" eyebrow="Konstrukcija" title="Kas slypi po lentomis" id="construction-title">
-          Terasos ilgaamžiškumą labiau lemia tai, ko nesimato, nei pačios lentos. Taip atrodo tinkamai įrengtos terasos
-          pjūvis.
-        </SectionHead>
-        <div className="mt-12 lg:mt-16">
-          <ConstructionDiagram />
+        <div aria-hidden="true" className="hidden h-56 items-end overflow-hidden lg:flex">
+          <div className="step h-full w-[var(--step)] bg-paper" />
+          <div className="step h-2/3 w-[var(--step)] bg-paper" />
+          <div className="step h-1/3 w-[var(--step)] bg-paper" />
         </div>
       </div>
     </section>
   )
 }
 
-function MaterialsSection() {
+function Services() {
   return (
-    <section aria-labelledby="materials-title" className="py-20 sm:py-28 lg:py-32">
-      <div className="wrap">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHead index="03" eyebrow="Medžiagos" title="Priežiūra, saulė ir pojūtis basomis" id="materials-title" className="lg:flex-1">
-            Trys klausimai, kurie kasdien svarbiausi. Pasirinkite, kas jums svarbiausia – pažymėsime tinkamiausias medžiagas.
-          </SectionHead>
-          <TextLink to="/terasu-tipai" className="shrink-0">
-            Išsamus palyginimas
-          </TextLink>
+    <section aria-labelledby="paslaugos">
+      <div className="wrap section grid gap-x-10 gap-y-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 id="paslaugos">Terasų įrengimo paslaugos</h2>
+          <Link to="/paslaugos" className="link mt-4">
+            Visos paslaugos <Arrow />
+          </Link>
         </div>
-        <div className="mt-12">
-          <MaterialCompare />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Darbo regionas – iškart po hero, kad lankytojas žinotų, ar atvyksime */
-/* ------------------------------------------------------------------ */
-
-function ServiceRegion() {
-  return (
-    <section id="darbo-regionas" aria-labelledby="region-title" className="scroll-mt-24 bg-forest text-paper">
-      <div className="wrap grid gap-8 py-10 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div className="flex items-start gap-4 lg:col-span-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paper/10">
-            <MapPin className="h-5 w-5 text-wood" aria-hidden="true" />
-          </span>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-wood">Darbo regionas</p>
-            <h2 id="region-title" className="mt-1.5 font-display text-xl font-medium leading-snug !text-paper sm:text-2xl">
-              Atvykstame į objektus {site.regionSummary}
-            </h2>
-          </div>
-        </div>
-        <ul className="flex flex-wrap gap-2 lg:col-span-5">
-          {site.serviceArea.map((a) => (
-            <li key={a} className="rounded-full border border-paper/20 px-4 py-2 text-[0.9375rem] text-paper/90">
-              {a}
+        <ul className="grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+          {services.map((s) => (
+            <li key={s.slug} className="border-b border-line">
+              <Link to={`/paslaugos#${s.slug}`} className="group block h-full py-4">
+                <h3 className="!text-lg decoration-larch-2 decoration-[3px] underline-offset-4 group-hover:underline">{s.title}</h3>
+                <p className="mt-0.5 text-ink-2">{s.short}</p>
+              </Link>
             </li>
           ))}
         </ul>
-        <div className="lg:col-span-3 lg:text-right">
-          <p className="text-sm leading-relaxed text-paper/70">Objektas kitur Lietuvoje? Parašykite – įvertinsime galimybes.</p>
-          <Link to="/kontaktai#darbo-zona" className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-paper link-underline">
-            Plačiau apie darbo zoną
-            <ArrowRight className="h-4 w-4 text-wood" aria-hidden="true" />
+      </div>
+    </section>
+  )
+}
+
+function Projects() {
+  const [a, b, c] = ['daugiapakope-sodo-terasa', 'wpc-terasa-su-lauko-virtuve', 'terasa-su-placiais-laiptais'].map((s) => getProject(s)!)
+  return (
+    <section aria-labelledby="projektai" className="pb-16 lg:pb-24">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1">
+          <h2 id="projektai">Terasų projektai</h2>
+          <Link to="/atlikti-darbai" className="link">
+            Visi projektai <Arrow />
           </Link>
-          {site.isPlaceholder && <p className="mt-2 text-xs text-paper/45">Regionas nurodytas kaip pavyzdys.</p>}
+        </div>
+        <p className="note mt-1">Projektai pavyzdiniai, nuotraukos iliustracinės.</p>
+        {/* Trys lygiai: kiekviena nuotrauka viena pakopa žemiau */}
+        <div className="mt-7 grid grid-cols-2 items-start gap-x-4 gap-y-8 lg:mt-9 lg:grid-cols-12 lg:gap-x-6">
+          <div className="col-span-2 lg:col-span-6">
+            <ProjectTile project={a} aspect="aspect-[4/3]" sizes="(min-width:1024px) 46vw, 92vw" />
+          </div>
+          <div className="lg:col-span-3 lg:mt-16">
+            <ProjectTile project={b} aspect="aspect-[3/4]" sizes="(min-width:1024px) 22vw, 45vw" />
+          </div>
+          <div className="mt-8 lg:col-span-3 lg:mt-32">
+            <ProjectTile project={c} aspect="aspect-[3/4] lg:aspect-[5/6]" sizes="(min-width:1024px) 22vw, 45vw" />
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function ServicesList() {
-  const [active, setActive] = useState(0)
+/** Keturios greta paklotos „lentos“, nupjautos skirtingu ilgiu. */
+function Materials() {
+  const cut = ['lg:h-[26rem]', 'lg:h-[23rem]', 'lg:h-[20rem]', 'lg:h-[17rem]']
   return (
-    <section aria-labelledby="services-title" className="mx-3 rounded-[var(--radius-card)] bg-paper-2 py-20 sm:mx-5 sm:py-28 lg:rounded-[32px] lg:py-32">
-      <div className="wrap">
-        <SectionHead index="04" eyebrow="Paslaugos" title="Nuo pamatų iki paskutinės lentos" id="services-title">
-          Galime įrengti visą terasą arba atlikti atskirą darbų etapą.
-        </SectionHead>
-
-        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-          <div className="relative hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[var(--radius-img)] bg-sand">
-              {services.map((s, i) => (
-                <div
-                  key={s.slug}
-                  aria-hidden={i !== active}
-                  className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out-soft ${
-                    i === active ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
-                  }`}
-                >
-                  <Img name={s.image} sizes="40vw" alt="" />
+    <section aria-labelledby="medziagos" className="bg-lichen">
+      <div className="wrap section">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1">
+          <h2 id="medziagos">Terasų medžiagos</h2>
+          <Link to="/terasu-tipai" className="link">
+            Medžiagų palyginimas <Arrow />
+          </Link>
+        </div>
+        <ul className="mt-7 grid gap-1.5 lg:mt-9 lg:grid-cols-4 lg:items-start">
+          {materials.map((m, i) => (
+            <li key={m.slug}>
+              <Link to={`/terasu-tipai#${m.slug}`} className="group grid grid-cols-[38%_1fr] items-center gap-4 lg:block">
+                <div className={`zoom reveal h-32 overflow-clip ${cut[i]}`}>
+                  <Img name={m.image} sizes="(min-width:1024px) 24vw, 36vw" alt="" />
                 </div>
-              ))}
-              <span className="absolute bottom-4 left-4 rounded-full bg-paper/90 px-4 py-2 font-display text-sm font-medium backdrop-blur">
-                {services[active].nav}
-              </span>
-            </div>
-          </div>
-
-          <ul className="border-t border-ink/15 lg:col-span-7">
-            {services.map((s, i) => (
-              <li key={s.slug} data-reveal className="border-b border-ink/15">
-                <Link
-                  to={`/paslaugos#${s.slug}`}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-3 py-7 sm:grid-cols-[3.5rem_1fr_auto] sm:py-8"
-                >
-                  <span className={`pt-1.5 font-display text-sm font-semibold tabular-nums transition-colors ${i === active ? 'lg:text-wood-dark' : ''} text-ink/40`}>
-                    {s.number}
-                  </span>
-                  <span>
-                    <span className="block font-display text-[1.35rem] font-medium leading-snug tracking-[-0.02em] transition-transform duration-500 ease-out-soft group-hover:translate-x-1.5 sm:text-[1.6rem]">
-                      {s.title}
-                    </span>
-                    <span className="mt-2 block max-w-xl leading-relaxed text-ink-2">{s.short}</span>
-                  </span>
-                  <span className="mt-1 flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 transition-all duration-500 ease-out-soft group-hover:-rotate-45 group-hover:border-forest group-hover:bg-forest group-hover:text-paper">
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Process() {
-  return (
-    <section aria-labelledby="process-title" className="mx-3 rounded-[var(--radius-card)] bg-forest py-20 text-paper sm:mx-5 sm:py-28 lg:rounded-[32px] lg:py-32">
-      <div className="wrap">
-        <div className="grid gap-5 lg:grid-cols-12 lg:gap-8">
-          <p data-reveal className="eyebrow flex items-center gap-3 self-start !text-wood lg:col-span-3 lg:pt-3">
-            <span className="tabular-nums text-paper/40">05</span>
-            <span className="h-px w-6 bg-wood/50" aria-hidden="true" />
-            Darbų eiga
-          </p>
-          <div className="lg:col-span-8">
-            <h2 id="process-title" data-split className="h-section max-w-[18ch] !text-paper">
-              Aiškūs žingsniai nuo pirmo skambučio
-            </h2>
-            <p data-reveal className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-paper/70 sm:text-lg">
-              Prieš pradedant darbus žinote, kas bus daroma, iš kokių medžiagų ir per kiek laiko.
-            </p>
-          </div>
-        </div>
-        <div className="mt-16 lg:mt-24">
-          <ProcessSteps dark />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function FaqSection() {
-  return (
-    <section aria-labelledby="faq-title" className="wrap py-20 sm:py-28 lg:py-32">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-4">
-          <p data-reveal className="eyebrow flex items-center gap-3">
-            <span className="tabular-nums text-ink/40">06</span>
-            <span className="h-px w-6 bg-wood/50" aria-hidden="true" />
-            DUK
-          </p>
-          <h2 id="faq-title" data-split className="h-section mt-5">
-            Dažniausi klausimai
-          </h2>
-          <div data-reveal className="mt-8 rounded-[var(--radius-card)] bg-paper-2 p-6">
-            <p className="font-display text-lg font-medium">Neradote atsakymo?</p>
-            <p className="mt-2 leading-relaxed text-ink-2">Paskambinkite arba parašykite – atsakysime į klausimus apie jūsų terasą.</p>
-            <a href={site.phoneHref} className="mt-4 inline-flex font-display text-lg font-medium text-forest link-underline">
-              {site.phone}
-            </a>
-          </div>
-        </div>
-        <div className="lg:col-span-7 lg:col-start-6">
-          <Faq schema />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Inquiry() {
-  return (
-    <section id="uzklausa" aria-labelledby="inquiry-title" className="mx-3 mb-3 rounded-[var(--radius-card)] bg-paper-2 py-20 sm:mx-5 sm:mb-5 sm:py-28 lg:rounded-[32px] lg:py-32">
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
-          <p data-reveal className="eyebrow">
-            Užklausa
-          </p>
-          <h2 id="inquiry-title" data-split className="h-section mt-5">
-            Papasakokite apie savo terasą
-          </h2>
-          <p data-reveal className="lead mt-5 max-w-md">
-            Užpildykite formą – susisieksime, aptarsime jūsų idėją ir suderinsime apžiūros laiką. Pasiūlymą parengiame
-            įvertinę vietą.
-          </p>
-
-          <Link
-            data-reveal
-            to={PLANNER_LINK}
-            className="group mt-8 flex items-center justify-between gap-4 rounded-[var(--radius-card)] bg-forest p-5 text-paper transition-colors hover:bg-forest-dark sm:p-6"
-          >
-            <span>
-              <span className="block text-xs uppercase tracking-[0.14em] text-wood">Greičiau</span>
-              <span className="mt-1 block font-display text-lg font-medium">Terasos planuoklė – 5 klausimai</span>
-              <span className="mt-1 block text-sm text-paper/70">Pasirinkite atsakymus, o užklausą užpildysime už jus.</span>
-            </span>
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-transform duration-500 group-hover:-rotate-45">
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </span>
-          </Link>
-
-          <dl data-reveal className="mt-10 space-y-5 border-t border-line pt-8">
-            <div>
-              <dt className="text-sm text-muted">Telefonas</dt>
-              <dd className="mt-1">
-                <a href={site.phoneHref} className="font-display text-xl font-medium link-underline">
-                  {site.phone}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted">El. paštas</dt>
-              <dd className="mt-1">
-                <a href={`mailto:${site.email}`} className="break-all font-display text-xl font-medium link-underline">
-                  {site.email}
-                </a>
-              </dd>
-            </div>
-          </dl>
-          <PlaceholderTag className="mt-6" />
-        </div>
-        <div data-reveal className="lg:col-span-7">
-          <QuoteForm />
-        </div>
+                <div className="lg:mt-4 lg:pr-6">
+                  <h3 className="!text-lg decoration-larch-2 decoration-[3px] underline-offset-4 group-hover:underline">{m.name}</h3>
+                  <p className="mt-0.5 text-sm text-ink-2 lg:text-base">{m.short}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

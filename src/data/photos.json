@@ -1,0 +1,351 @@
+{
+  "namas-stiklinis-fasadas": {
+    "unsplash": "1787491581050-46697aa48ab6",
+    "xl": true,
+    "tone": {
+      "saturation": 0.86
+    },
+    "alt": "Šviesi lentų terasa prie medžiu apkalto namo su stikliniu fasadu",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2200
+    ],
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsABABoJQAATWDbk+OEgAD9lS8KM7h4FQuG/ssbvkvothiJnYorkpFqh/a4mprHDzmfuxd7WHmgo+hYI9igoAA="
+  },
+  "keli-lygiai-1": {
+    "unsplash": "1656646549633-80ad4bd2ab40",
+    "tone": {
+      "saturation": 0.82
+    },
+    "alt": "Kelių lygių medinė terasa su laiptais, turėklais ir lauko baldais, vaizdas iš viršaus",
+    "w": 2400,
+    "h": 1599,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsABABoJaACdH8AFwRFu5yugAD+zf5IHFgof1h+0wfID32Is4Fgw4tqe/j2EKB0J7TccQjMFgK/kfGNCU48LhOsSgAA"
+  },
+  "keli-lygiai-2": {
+    "unsplash": "1656646549607-8fda5837a4ca",
+    "tone": {
+      "saturation": 0.82
+    },
+    "alt": "Medinė terasa su laiptais ir augalų lysve prie namo",
+    "w": 2400,
+    "h": 1599,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAsABABoJYwCdAD68N4sSaAAAP68OWq5uepsirV5YaH+VedHBNpsZ6sObHMwIv2/UV+JSTh5ndSNVKFukcIgu+kl5kOAAAA="
+  },
+  "keli-lygiai-3": {
+    "unsplash": "1656646549569-e3ad3ff8f9f9",
+    "tone": {
+      "saturation": 0.82
+    },
+    "alt": "Terasos kraštas su medine augalų lysve ir turėklais",
+    "w": 2400,
+    "h": 1599,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsABABoJQBOj+AC7VkrUNAA9moZpsm4u2CUp8E8wc2m78+yKX6ih2zv97QNSDj8Nhp40O82qZ6cQWpbaZjw1gBXvgAA"
+  },
+  "pakyla-prie-namo": {
+    "unsplash": "1574120583586-de8847ae992c",
+    "tone": {
+      "saturation": 0.86
+    },
+    "alt": "Medinė terasa su pakyla prie stiklinių durų ir mediniais turėklais miško pusėje",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAsABABoJYgCdADc0cb3HBAA/qEkPhHAq2LsUSIOrgszu+gKRmFHiWz/XiMXbuj+hHqRihmo5XjE8AA="
+  },
+  "tamsi-terasa": {
+    "unsplash": "1792782418351-77a679ef408b",
+    "alt": "Tamsi medinė terasa su mediniais turėklais ir dviem sulankstomomis kėdėmis",
+    "w": 2400,
+    "h": 1607,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAsABABoJZwAAjxz5m+YAAD2vC/v1pqhKq6yPpOparASxmIxAvCzovw2rGbsznlReaMKA8fMQyg2z7TSiNWGf7Ba0HAA"
+  },
+  "laiptai-i-terasa": {
+    "unsplash": "1783334418847-9e73a00865a3",
+    "tone": {
+      "saturation": 0.86
+    },
+    "alt": "Keturių pakopų mediniai laiptai į pakeltą terasą",
+    "w": 2400,
+    "h": 3606,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoQABgAPxFysFAsJqSisAgBgCIJZACdMoADSuJnAZyMGZAA/ujQ2csZWRK7xdrBqEikXNLsMcChJ04XRjgG9n8dSBVt0hFIV0qWgb/FGsV74+nRDuijfrFEAEWa3Zm+Ud5zLM4O7c3N1lK1F+SiwAAA"
+  },
+  "pakelta-terasa": {
+    "unsplash": "1792630862573-ad495551bb59",
+    "alt": "Pakelta medinė terasa su turėklais prie šviesaus namo",
+    "w": 2400,
+    "h": 1603,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAsABABoJZgC7AC7BF10AP5wddboW+EUKZhaj/rjiZBAFtBcXgT9ZBPgFSrRkJgwap5XyAA="
+  },
+  "wpc-poilsio-zona": {
+    "unsplash": "1613544723371-23b514a78c85",
+    "tone": {
+      "saturation": 0.84
+    },
+    "alt": "Šviesiai pilkų lentų terasa su metaliniais turėklais ir lauko baldais",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAsABABoJYwCdADL6a9ZdzgAAPhabXQ4KDia+1FaS7w6rR4h0I3E4qhdtHBuxsD6ZCScDgZDikCjZcE1WAAA"
+  },
+  "wpc-stalas": {
+    "unsplash": "1613544723412-b331bda01e87",
+    "tone": {
+      "saturation": 0.84
+    },
+    "alt": "Šviesiai pilkų lentų terasa su stalu ir suolais",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAQCdASoQAAsABABoJQBOgBEnkoAA/Wh98MWUkDAloMoMcTfPpAGmBI0JZxePlkLE1GVKT7JWLHjRyeS+VYLj+qHhhCVRxQAAAA=="
+  },
+  "wpc-lentos": {
+    "unsplash": "1790633419052-d8a074f04c48",
+    "alt": "WPC lentos su medienos rievių raštu, tarp lentų matomi tarpai",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAsABABoJQBOgCHh09p5S2QAAP7u7nWnUhK/ekdebVP5xX+dkGP5VtHYNA2/5cmH/Daawe2GpdYTAAA="
+  },
+  "wpc-rifliuotos": {
+    "unsplash": "1675646015442-7ace41c58d34",
+    "alt": "Rifliuoto paviršiaus tamsios lentos, paklotos skirtingomis kryptimis",
+    "w": 2400,
+    "h": 1590,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAsABABoJZwAAlw+6VwAAP6BUbZPsUfI+4oauKeWBAAA"
+  },
+  "terasos-montavimas": {
+    "unsplash": "1773430272653-375174373c4f",
+    "alt": "Trys darbininkai ant medinio karkaso kloja terasos lentas",
+    "w": 2400,
+    "h": 4271,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoQABwAPxFysVCsJqSisAgBgCIJZQAD5DoOCxjuGc6lpQgAFZAA/tOE+4A8APQT2UkbAjs6oOifG2jNg7nKlAGmKraVNRPDoaDZGio4g1Ym6Z9ZrAl6TDsuyxcn3TbVofxcvaR7t0+32t1gvDc+RKHPfelLebCtkYFQqt1/X0its7sAAAA="
+  },
+  "karkaso-lentos": {
+    "unsplash": "1773430272778-28c224216811",
+    "alt": "Lentų klojimas ant medinio terasos karkaso iš arti",
+    "w": 2400,
+    "h": 4271,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoQABwAPxFwsFAsJiSisAgBgCIJYwCAAGUeMP/OFzUdImlAy/BRAAD+8oAffQTNbxuMmkqf3cXLW7EuhY/kCDbAddgL9lpVQrbRICII8cjFVhCWnys00sUyWJ6tzDHuj9FQswPTKWpZCh1A6cHnzfghF1+boYRQSIl9a7v4yK50VeAlvCtJk6MxBEEAAA=="
+  },
+  "karkasas": {
+    "unsplash": "1504149269576-9900c81eb84d",
+    "tone": {
+      "saturation": 0.8,
+      "brightness": 1.08
+    },
+    "alt": "Medinis terasos karkasas: lygiagrečiai sumontuotos lagės ir ant jų padėtos lentos",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAsABABoJQBOgB+C4YQ5gAD+RxCk1vFuX7Rf3jCZNM5UpPU9zVqme89tubbc+A7foXE8nYx6ZF+ZRZKwAAAA"
+  },
+  "vakaro-terasa": {
+    "unsplash": "1624409990662-03f19cc0e0cc",
+    "alt": "Medinė terasa vakare su kepsnine, lauko sofa ir lempučių girlianda",
+    "w": 2400,
+    "h": 3600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoQABgAPxFysFAsJqSisAgBgCIJZQDE2CFdItU4VM6o7VCBwAD+01U4cVOs3fv2gPfBxxMEtEIK+B7SH0WQ0qEuFt9pYnKOdy//5S6GTpnAkVVLOO9ByQlB/z86muFRYSW6AAAA"
+  },
+  "didele-terasa": {
+    "unsplash": "1622630930922-551cb3d15889",
+    "tone": {
+      "saturation": 0.82
+    },
+    "alt": "Didelė medinė terasa prieš namą su žaliu plotu viduryje",
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoQAAwABABoJQBOgMXc1M/upW3oLwAA4ZW8PWplkigzjOzaTFFleXgnEVVfoF0NTcq3uOVkoeIfkZiQqjSs+EiSdaYJLZa0vaRU7ZIP7bQAAA=="
+  },
+  "sodo-terasa": {
+    "unsplash": "1791945611185-17aa1e9ad907",
+    "alt": "Nedidelė medinė terasa tarp sodo krūmų",
+    "w": 2400,
+    "h": 4267,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoQABwAPxFysFCsJqSisAgBgCIJYwDG9CP/QdU20BykwLr/tJgeAAD+6UbfS+1HYS0VYb2M61hnfWucdx6digDZpi3DqDaKaARC6uG0MVZ/w9enj2pnV7mszO/3oph3tmS/I3gP/3rysbvFKswxzfII/HQnbSZ7qdyu4PECRg13Bv6wE0zEnBADAAA="
+  },
+  "metaline-pergole": {
+    "unsplash": "1759751104723-db7134de4d5f",
+    "alt": "Ilga terasa su medinėmis lentomis po tamsia metaline pergole",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAgCdASoQAAsABABoJaAC7AEXsvqMr7+sCAAA/u3usM5HsPGhK6Laz5wu/RXA6vfoVi6+LA4HG7RGPIgeNRTa4mxsqyxS1y2LjzdarU8JpruJlu1LBS7AAAA="
+  },
+  "lentos-seseliai": {
+    "unsplash": "1488441200229-6a4be8f4013d",
+    "alt": "Rusvos rifliuotos terasos lentos su saulės šešėliais prie baltos sienos",
+    "w": 2400,
+    "h": 1574,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoABABoJQBOgBt0vSdExeAA26QL78mKexKZ8QiN/EYWommGZRs0vfPSr6d6E2BnMBGugBVaeJeqLVxUAAAA"
+  },
+  "serksnas": {
+    "unsplash": "1760873586038-3d40d19e4ca5",
+    "alt": "Terasinės lentos iš arti, padengtos šerkšnu",
+    "w": 2400,
+    "h": 1349,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQAAkABABoJZwCdADP2FJuBACewwGAwAZkj1uu1TFMbyYTUHQ0NvAA"
+  },
+  "pavyzdys-pusis": {
+    "unsplash": "1632359552106-2599db65f51c",
+    "alt": "Šviesios medinės lentos su matomais varžtais",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACwAQCdASoQAAsABABoJZACdAEOtW2wAP6x84Ccgg8DsyztZ+FCGDkKNcusOTa6+gy22CAA"
+  },
+  "pavyzdys-maumedis": {
+    "unsplash": "1515713519566-6f9bf3b4a07a",
+    "crop": [
+      0,
+      0.35,
+      0.42,
+      0.65
+    ],
+    "alt": "Gelsvai rudos medinės lentos",
+    "w": 1008,
+    "h": 1040,
+    "widths": [
+      480,
+      800
+    ],
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAQCdASoQABAABABoJYgCdAFAAAD+7TtIRgAEzn+nYPtuC5hY2yq/4ZeFnNNzpla8borgAAA="
+  },
+  "pavyzdys-termo": {
+    "unsplash": "1573869908170-64b53a60d8da",
+    "alt": "Rudos medinės lentos su tolygiu atspalviu",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAsABABoJQBOgCKjCStAAP3iUnvHnB6cSXOZikQzDpy2xCwPG82JAAA="
+  }
+}

@@ -1,0 +1,148 @@
+# DESIGN.md – Terasų meistrai (demonstracinė svetainė)
+
+> Vienintelis dizaino sprendimų šaltinis. Tekstų pakeitimai – [TEKSTU-AUDITAS.md](TEKSTU-AUDITAS.md), problemos – [PROBLEMU-REGISTRAS.md](PROBLEMU-REGISTRAS.md).
+
+## Project passport
+- Type: service – parduodamas darbas, ne prekė.
+- Site model: service/leads – tikslas yra užklausa dėl terasos įrengimo.
+- Design variance V 6/10 – pakopomis paslinktos nuotraukos ir įkirptas hero; navigacija, formos ir skaitymo tvarka įprastos.
+- Motion intensity M 4/10 – vienas įvadinis judesys, brėžinio nubrėžimas, kitur tik atsakas į veiksmą.
+- Visual density D 4/10 – sprendimui reikia palyginimo ir kainos duomenų, bet jie duodami dalimis.
+
+## Business
+- Offer / area: medinių ir WPC terasų įrengimas, konstrukcijos, laiptai, turėklai, atnaujinimas, priežiūra. Regionas pavyzdinis: Vilniaus, Kauno ir Klaipėdos apskritys.
+- Goal: užklausa. Vienintelis pagrindinis veiksmas visoje svetainėje – „Gauti pasiūlymą“.
+- Audience: namų savininkai, dažnai telefonu; rūpi kaina, medžiaga, priežiūra, ar sena terasa dar tinkama.
+- Content status: demo site. Įmonė, kontaktai, projektai ir plotai pavyzdiniai; nuotraukos – Unsplash (sąrašas `src/data/photos.json`).
+
+## Research (2026-12-31, naršyklėje atverta 1440 ir 390 px)
+- Depth: standard – paslaugų svetainė be sudėtingų integracijų, sena versija jau turėjo struktūrą.
+- Sources (visi verified, jei nenurodyta kitaip):
+  - S1 https://terasu.eu/ – H1 „Svajonių terasa prasideda čia“ 56 px ant patamsintos nuotraukos, skaičių juosta, du CTA; 10 857 px aukščio.
+  - S2 https://mdsterasos.lt/ – parduotuvė: žinutės juosta, karuselė, plaukiojantis „konsultantas“.
+  - S3 https://mdsterasos.lt/terasos-irengimo-kaina/ – vieši kainų rėžiai: medžiagos 66–256 €/m², darbas 25–65 €/m². Naudingiausias kainos paaiškinimas rinkoje.
+  - S4 https://terasosirengimas.lt/ – „Jūsų svajonių terasa“, tamsi nuotrauka, bendro pobūdžio pastraipa vietoj faktų.
+  - S5 https://timberoasis.lt/ – trumpas vieno ekrano puslapis.
+  - S6 https://avprojects.lt/terasos-planas/ – techniškas konstrukcijos aprašymas, bet be aiškaus brėžinio.
+  - S7 https://2mbaltic.lt/ – platus tiekėjo katalogas.
+  - S8 https://svajoniuterasos.lt/ – trumpa vizitinė svetainė.
+  - S9 https://woodoutlet.lt/duk – išsamiausi klausimai: alyvavimas, tarpai, lagės.
+  - S10 https://thermory.com/ – hero iš penkių vertikalių kategorijų plokščių; medžiaga rodoma stambiai.
+  - S11 https://www.timbertech.com/ – lentos spalva pirma, techniniai duomenys antri.
+  - S12 https://www.deckorators.com/ – projektai pagal situaciją.
+  - S13 https://www.andysturgeon.com/ – sodo architektūra: didelės nuotraukos, labai mažai teksto.
+  - S14 https://lucianogiubbilei.com/ – nuotraukų mastelio kaita vietoj vienodų kortelių.
+- Neatsidarė: msterasos.lt, terasa.lt/terasos-irengimas, millboard.co.uk (403), kebony.com (saugumo patikra). Trex plano puslapis matytas tik 1440 px.
+- Competitor scores (evaluation.md; greitis, prieinamumas ir priežiūra nematuoti, todėl jiems įrašytas vidurinis 2 kaip assumption):
+  - S1 terasu.eu – 33/52: stiprūs faktai, garantijos ir kainos skaičiuoklės kelias; silpna – šabloninis hero ir šūkis.
+  - S4 terasosirengimas.lt – 17/52: tekstas be faktų, šūkis vietoj paslaugos, prastas kontrastas.
+- Market does well: telefonas matomas iš karto; S1 ir S3 kalba apie kainą atvirai.
+- Everyone repeats: tamsinta nuotrauka su baltu tekstu, „svajonių terasa“, skaičių juosta, vienodos paslaugų kortelės.
+- Buyer's questions: kiek kainuoja, kuo skiriasi mediena ir WPC, kiek priežiūros, ar galima atnaujinti seną (S3, S9).
+- Terminai 9 LT svetainėse: „lagės“ 6 prieš „lagai“ 1; „alyvuoti“ 8 prieš „aliejuoti“ 1.
+- Technology: React + Vite, iš anksto sugeneruotas HTML, CSS ir WAAPI judesiui. GSAP pašalinta: jos judesius atstoja CSS. Trečiųjų šalių skriptų nėra, kaina 0 €.
+- The one difference: konstrukcija ir medžiaga rodomos kaip architektūros brėžinyje, o pakopos – pačios terasos forma – yra puslapio struktūra.
+
+### Research → decisions
+| Finding (S# or URL; verified / assumption) | Applied to | Decision in this design |
+|---|---|---|
+| S1, S4: tamsinta nuotrauka su baltu tekstu kairėje (verified) | composition | Nuotrauka netamsinama: šviesus blokas įkerpa ją pakopomis, tekstas ant vientiso fono |
+| S14, S13: mastelio kaita vietoj kortelių tinklelio (verified) | composition, layout | Projektai 7/5 → 4/4/4 → 5/7, kiekvienas vienu lygiu žemiau; be rėmelių ir šešėlių |
+| S2, S4: geltona, ruda, juoda viena ant kitos (verified) | colour | Žalsvai pilkas fonas, eglių žalia konstrukcijai, maumedžio spalva tik veiksmui |
+| S10: neutralus groteskas ir stambi medžiaga (verified) | type | Vienas šriftas Schibsted Grotesk su lietuviškomis raidėmis; hierarchija dydžiu, ne antru šriftu |
+| S12: projektai pagal situaciją; S3: kaina dalimis (verified) | functions | Situacijos ir medžiagos filtras, užklausa pagal projektą, kaina atskirta į medžiagas ir darbą |
+| S6: konstrukcija tik tekstu (verified) | functions, motion | Aksonometrinis brėžinys, nubrėžiamas statybos tvarka: atramos → sijos → lagės → lentos |
+| S2: karuselė ir plaukiojantys langai trukdo skaityti (verified) | motion | Nieko nejuda savaime; judesys tik įkėlus, pasirodžius brėžiniui arba po veiksmo |
+
+### Ką perėmėme ir ko atsisakėme
+| Šaltinis | Pastebėta | Pritaikyta | Sąmoningai atmesta |
+|---|---|---|---|
+| Thermory | Medžiaga stambiai, vertikaliomis plokštėmis | Keturi medžiagų pavyzdžiai kaip skirtingo ilgio lentos | Juodas fonas, plokštės hero vietoje |
+| Luciano Giubbilei | Skirtingi nuotraukų dydžiai, ramybė | Pakopomis paslinkti projektai | Beveik be teksto: mūsų lankytojui reikia faktų |
+| MDS Terasos (kaina) | Medžiagos ir darbas atskirai | Kainos skiltis su šaltiniu ir data | Parduotuvės juostos, karuselė, iššokantis konsultantas |
+| terasu.eu | Kaina ir nuotraukos įkėlimas – antras veiksmas | Antras kelias „Atsakyti į klausimus“ | Skaičių juosta, šūkis, tamsintas hero |
+
+## Business functionality
+| Feature | Behaviour | Data / integration | Test tag |
+|---|---|---|---|
+| Navigacija | Meniu, telefono meniu, inkarai, grąžinama slinkimo vieta | – | @navigation, @loading |
+| Projektų filtrai | Situacija × medžiaga, būsena adrese, tuščias rezultatas su dviem išeitimis | `projects.ts` | @filters |
+| Užklausa pagal projektą | Projektas, danga, pavyzdinis plotas ir priedai perkeliami adresu; viską galima pašalinti | `lib/enquiry.ts` | @enquiry |
+| Terasos užklausa | 5–6 klausimai, tik tinkami pasirinktam darbui; plotas, matmenys arba „nežinau“ | ta pati | @guide |
+| Kontaktų forma | Vardas ir telefonas arba el. paštas; demo režime nesiunčia | `VITE_FORM_ENDPOINT` (tuščia) | @contact-form |
+| Nuotraukų peržiūra | Naršyklės `dialog`, rodyklės, braukimas, Escape | – | @gallery |
+| Konstrukcijos brėžinys | Numeris ar eilutė išryškina dalį; visi paaiškinimai matomi ir be to | `content.ts` | @drawing |
+- Atsisakyta: 3D planuoklės ir kainos skaičiuoklės (nėra tikrų įkainių), žemėlapio (nėra adreso), atsiliepimų ir skaičių juostos (nėra faktų), analitikos.
+
+## Brand
+- 3 adjectives: konkretus, ramus, meistriškas.
+- Tone: „jūs“. Taip: „Klojame lentas ir alyvuojame paviršių.“ Ne: „Terasos, kuriose norisi būti“.
+
+## Concept
+- Sentence: puslapis pastatytas kaip terasa – skiltys, nuotraukos ir ženklas leidžiasi pakopomis, o po danga matyti konstrukcija.
+- Hero: šviesus blokas su H1 įkirptas į netamsintą nuotrauką trimis pakopomis; projekto nuoroda dešiniame apatiniame kampe.
+- Signature element: konstrukcijos brėžinys su pakopomis nuimta danga. Atsako į klausimą „už ką moku, jei lentų dar nematyti?“
+- Skirtumas nuo registro: iki šiol buvo tamsus foto hero, Manrope + Inter, skyriai 01–06. Visa tai pašalinta.
+
+### Skirtumas nuo „Ąžuolo Baldai“ V1 ir kitų portfelio darbų
+| | Ąžuolo Baldai V1 | Terasų meistrai |
+|---|---|---|
+| Hero | Interjero nuotrauka ir balta persidengianti kortelė | Šviesi plokštuma, kuri pakopomis įkerpa lauko nuotrauką |
+| Šriftas | Playfair Display + Manrope | Schibsted Grotesk |
+| Spalvos | Kreminė, ąžuolo žalia, šilta ruda | Žalsvai pilka, eglių žalia, maumedžio geltona |
+| Mygtukai | Apvalūs | Stačiakampiai su „lentos briauna“ |
+| Projektai | Vienodų langelių baldų katalogas | Skirtingų proporcijų pakopos |
+| Struktūra | Gaminių grupės → dirbtuvės | Paslaugos → projektai → medžiagos → konstrukcija → kaina |
+| Judesys | Nuotraukų pasirodymas | Pakopų pakilimas ir brėžinio nubrėžimas |
+| Nuotaika | Paveldas, interjeras | Statyba, sodo architektūra |
+- Atpažinimo testas be logotipo: Ąžuolo V1 išduoda serifas ir baldai kambaryje, šią – pakopų kontūras ir brėžinys.
+- Bendra ir palikta sąmoningai: mygtukas „Gauti pasiūlymą“ (pageidauta užduotyje), užsakymo eiga su linijinėmis ikonomis (pageidauta užduotyje), DUK.
+- Sąmoningai nekartota: persidengianti balta kortelė, serifas, apvalūs mygtukai, vienodų kortelių tinklelis, skaičiai ir užrašai virš antraščių.
+
+## Tokens
+| Token | Value | Note |
+|---|---|---|
+| paper / lichen / line | #f3f4ef / #e2e7db / #c9d0c0 | fonai ir skirtukai |
+| ink / ink-2 | #18221d / #47524b | tekstas; ink-2 ant lichen 6,5:1 |
+| spruce / spruce-2 | #20332a / #2c4438 | konstrukcija ir poraštė |
+| larch / larch-2 / larch-deep | #e6a653 / #d8923a / #87500f | veiksmas; tekstas ant larch – ink 7,7:1 |
+| error | #a3271b | formų klaidos |
+| type | sm 15, base 17, lg 20, h3 21–26, h2 30–46, h1 36–72 px | viena skalė |
+| radius / shadow | 0 / tik mygtuko 4 px briauna | lentos forma |
+
+## Art direction
+- Nuotraukos: terasa dienos šviesoje, matoma danga ir ryšys su namu arba sodu. Be žmonių, žiūrinčių į kamerą. Viena atmesta kaip dirbtinai sugeneruota, viena – nes grindys buvo plytelės.
+- Projektuose atskirta „kas matoma nuotraukoje“ ir „pavyzdinis sprendimas“.
+- Pirmas telefono ekranas: nuotrauka, H1, vienas sakinys, du veiksmai.
+
+## Motion plan (personality: tvirtas ir ramus, kaip dedama lenta; leading lens: product UI; amount follows the concept)
+| Animation | Interaction thesis | Trigger | Tool | Reduced-motion fallback |
+|---|---|---|---|---|
+| Hero pakopos | Trys pakopos pakyla iš eilės ir parodo puslapio idėją | įkėlimas, kartą | CSS 0,6 s, 0/80/130 ms | stovi vietoje |
+| Brėžinys | Dalys nubrėžiamos statybos tvarka | pasirodo ekrane, kartą | CSS stroke-dashoffset | nubrėžtas iš karto |
+| Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas | CSS view timeline | pilna nuotrauka |
+| Filtrai | Likę projektai nuslenka į naują vietą | pasirinkimas | WAAPI FLIP 280 ms | keičiasi iš karto |
+| Klausimų žingsnis | Pirmyn – iš dešinės, atgal – iš kairės | mygtukas | WAAPI 200 ms | keičiasi iš karto |
+| DUK, meniu, peržiūra, mygtukas | Parodo, kas pasikeitė | veiksmas | CSS 150–200 ms | be judesio |
+- Allowed patterns: išvardyti lentelėje, kitų nėra.
+- Motion pass: animate – nuotraukų priartinimas paliktas tik pelei ir sutrumpintas iki 0,3 s, DUK išsiskleidžia per 0,2 s vietoj šuolio, peržiūra atsiranda per 0,18 s; choreograph – hero pakopų tarpai mažėjantys (80, 50 ms) vietoj vienodų, brėžinio lentos sutankintos iki 22 ms, kad visa eilė būtų viena banga.
+
+## Pages & sections
+- Pradžia: hero → paslaugos → projektai → medžiagos → konstrukcija → kaina → užsakymo eiga → DUK → kvietimas.
+- Paslaugos, Projektai (12) + projektas, Medžiagos, Patarimai (3), Apie mus, Kontaktai, Terasos užklausa, Privatumo politika, 404. Senieji adresai nepakeisti.
+
+## Decisions log
+- 2026-12-31 – GSAP, Manrope, Inter ir lucide pašalinti – judesiui ir ikonoms pakanka CSS ir kelių SVG.
+- 2026-12-31 – puslapiai nebeskaidomi į atskirus failus – taip dingo „Įkeliama…“; kodas mažas.
+- 2026-12-31 – adresai palikti, nors keli projektai pervadinti (pvz., `wpc-terasa-su-lauko-virtuve` rodo medinę) – senos nuorodos turi veikti.
+- 2026-12-31 – kainos orientyras iš vieno viešo šaltinio su data – savo įkainių demonstracinė įmonė neturi.
+- 2026-12-31 – demonstracinė svetainė lieka indeksuojama, kaip ir buvo – sprendimą dėl `noindex` priima savininkas.
+- 2026-12-31 – registro „vengtini“ sutapimai: „Gauti pasiūlymą“ ir užsakymo eiga palikti, nes nurodyti užduotyje.
+
+## Skills log
+| Skill / reference | Step | Problem it solved | Benefit (evidence) | Cost |
+|---|---|---|---|---|
+| art-direction | koncepcija | Sena versija atrodė kaip šablonas | Pakopų sistema, registro skirtumai | vieną kartą |
+| lt-copywriting | tekstai | Šūkiai ir vertiniai | TEKSTU-AUDITAS.md | vieną kartą |
+| animate | judesys | Hover judesys telefone, DUK šuolis | trys pataisymai | trumpas |
+| choreograph | judesys | Vienodi tarpai atrodė mechaniškai | hero ir brėžinio eilė | trumpas |

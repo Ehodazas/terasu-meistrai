@@ -2,268 +2,234 @@ import type { ImageKey } from './images.ts'
 import type { Situation } from './situations.ts'
 
 /**
- * DEMONSTRACINIAI PROJEKTAI
- * ------------------------------------------------------------------
- * Visi žemiau esantys projektai yra PAVYZDINIAI ir skirti tik svetainės
- * demonstracijai. Nuotraukos – iliustracinės (Unsplash), tai NĖRA realūs
- * įmonės atlikti darbai. Prieš paleidžiant svetainę pakeiskite juos tikrais
- * projektais arba nustatykite DEMO_PROJECTS = false ir pašalinkite įrašus.
+ * PROJEKTŲ PAVYZDŽIAI – vienas duomenų šaltinis galerijai, projekto puslapiui ir užklausai.
+ *
+ * Nuotraukos iliustracinės (Unsplash), tai NE įmonės atlikti darbai. Todėl skiriama:
+ *  - `visible`  – kas iš tikrųjų matoma nuotraukoje;
+ *  - `scenario` – pavyzdinis sprendimas, kokį tokiai terasai būtų galima siūlyti;
+ *  - `area`     – pavyzdinis plotas, ne nuotraukos terasos matmuo.
+ * Tikram klientui: įkelkite jo nuotraukas ir duomenis, nustatykite DEMO_PROJECTS = false.
  */
 export const DEMO_PROJECTS = true
 
-export type ProjectTag = 'medines' | 'wpc' | 'atnaujinimas'
-
 export interface Project {
+  /** Naudojamas adresuose – nekeisti. */
   slug: string
   title: string
-  material: string
-  type: string
-  area: string
-  /** Apytikslė darbų trukmė objekte (demonstracinė). */
-  duration: string
-  /** Situacija, pagal kurią grupuojami darbai. */
+  /** Danga, matoma nuotraukoje. */
+  cover: string
+  material: 'medine' | 'wpc'
+  work: 'nauja' | 'atnaujinimas'
+  /** Pavyzdinis plotas, m². */
+  area: number
   situation: Situation
-  /** Trumpai: koks sprendimas pritaikytas. */
-  solution: string
-  tags: ProjectTag[]
-  summary: string
-  description: string[]
-  scope: string[]
+  visible: string
+  scenario: string[]
+  extras?: string[]
   images: ImageKey[]
-  demo: true
 }
 
 export const projects: Project[] = [
   {
     slug: 'wpc-terasa-prie-namo-pusyne',
-    title: 'WPC terasa prie namo pušyne',
-    material: 'WPC kompozitas',
-    type: 'Terasa prie modernaus namo',
-    area: '≈ 70 m²',
-    duration: '≈ 8 darbo dienos',
+    title: 'Terasa prie stiklinio fasado',
+    cover: 'WPC lentos',
+    material: 'wpc',
+    work: 'nauja',
+    area: 70,
     situation: 'prie-namo',
-    solution: 'Sraigtiniai poliai ir aliuminio lagai, terasa viename lygyje su vidaus grindimis',
-    tags: ['wpc'],
-    summary: 'Šviesi kompozitinė terasa, tęsianti svetainės grindų liniją į lauką.',
-    description: [
-      'Namas su dideliais stiklo langais ir stumdomomis durimis – terasa čia tampa tiesiogine gyvenamosios erdvės tąsa. Pasirinktos šviesios kompozitinės lentos, kurios dera su fasado medžiu ir nereikalauja kasmetinio aliejavimo.',
-      'Terasos lygis suderintas su vidaus grindimis, kad išeiti būtų patogu be slenksčio. Lentos klojamos ant aliuminio lagų su paslėptomis tvirtinimo detalėmis.',
+    visible: 'Šviesių lentų terasa eina palei du namo fasadus. Lentos paklotos statmenai stiklinėms durims.',
+    scenario: [
+      'Atramos parenkamos pagal gruntą, ant jų montuojamas aliuminio karkasas.',
+      'Terasos aukštis derinamas su durų slenksčiu, paliekant vietos vandeniui nubėgti.',
+      'WPC lentos tvirtinamos paslėptomis detalėmis pagal gamintojo instrukciją.',
     ],
-    scope: ['Sraigtiniai poliai ir pagrindo konstrukcija', 'Aliuminio lagų sistema', 'Kompozitinės dangos klojimas', 'Kraštų apdaila'],
-    images: ['hero-modern-house'],
-    demo: true,
+    images: ['namas-stiklinis-fasadas'],
   },
   {
     slug: 'daugiapakope-sodo-terasa',
-    title: 'Daugiapakopė sodo terasa su lysvėmis',
-    material: 'Impregnuota pušis',
-    type: 'Terasa su laiptais',
-    area: '≈ 55 m²',
-    duration: '≈ 10 darbo dienų',
+    title: 'Kelių lygių medinė terasa',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'nauja',
+    area: 55,
     situation: 'nuolydis',
-    solution: 'Keli lygiai su pakopomis jungia namo išėjimą, poilsio zoną ir sodą',
-    tags: ['medines'],
-    summary: 'Kelių lygių terasa, sujungianti namo išėjimą, poilsio zoną ir pakeltas daržo lysves.',
-    description: [
-      'Sklypas su nuolydžiu nuo namo, todėl terasa suskirstyta į kelis lygius. Viršutinė dalis skirta stalui ir kėdėms, žemesnė – augalams ir pakeltoms lysvėms, kurios suformuotos iš tų pačių lentų.',
-      'Laiptai ir pakopos išdėstyti taip, kad iš namo būtų galima tiesiai nueiti į sodą. Visa konstrukcija pakelta nuo grunto ir vėdinama.',
+    visible: 'Terasa pritaikyta sklypo nuolydžiui: viršuje stalas ir kėdės, žemiau laiptai ir augalų lysvė. Kraštai aptverti turėklais.',
+    scenario: [
+      'Kiekvienam lygiui įrengiamos atskiros atramos ir karkasas.',
+      'Laiptai ir turėklai montuojami prie karkaso, ne prie lentų.',
+      'Lysvės atskiriamos nuo medinio karkaso, kad drėgna žemė su juo nesiliestų.',
     ],
-    scope: ['Kelių lygių konstrukcija', 'Laiptai ir pakopos', 'Pakeltos lysvės iš terasos lentų', 'Apdorojimas terasų aliejumi'],
-    images: ['multilevel-1', 'multilevel-2', 'multilevel-3', 'multilevel-4'],
-    demo: true,
+    extras: ['Laiptai', 'Turėklai'],
+    images: ['keli-lygiai-1', 'keli-lygiai-2', 'keli-lygiai-3'],
   },
   {
     slug: 'terasa-su-placiais-laiptais',
-    title: 'Terasa su plačiais laiptais',
-    material: 'Maumedis',
-    type: 'Terasa su laiptais',
-    area: '≈ 30 m²',
-    duration: '≈ 6 darbo dienos',
+    title: 'Pakelta terasa su laiptais',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'nauja',
+    area: 30,
     situation: 'nuolydis',
-    solution: 'Plačios pakopos per visą plotį vietoj siaurų laiptų',
-    tags: ['medines'],
-    summary: 'Pakelta maumedžio terasa su plačiomis pakopomis, kurios atlieka ir sėdimos vietos funkciją.',
-    description: [
-      'Terasa įrengta prie namo su didelėmis stumdomomis durimis. Kadangi grindys pakeltos virš žemės, vietoj siaurų laiptų suprojektuotos plačios pakopos per visą terasos plotį.',
-      'Maumedžio lentos parinktos dėl šilto atspalvio, kuris dera su lubų apdaila.',
+    visible: 'Pakelta terasa po stogu, į ją veda keturių pakopų mediniai laiptai. Aplink – skalda.',
+    scenario: [
+      'Atramos ir sijos įrengiamos po visa terasa, karkasas lieka vėdinamas iš šonų.',
+      'Pakopų aukštis ir gylis apskaičiuojami pagal terasos aukštį.',
+      'Laiptai remiasi į atskirą pagrindą.',
     ],
-    scope: ['Pakelta konstrukcija', 'Plačios pakopos per visą plotį', 'Maumedžio danga', 'Aliejavimas'],
-    images: ['stairs-modern'],
-    demo: true,
+    extras: ['Laiptai'],
+    images: ['laiptai-i-terasa'],
   },
   {
     slug: 'terasa-su-pergole',
-    title: 'Terasa su pergole ir lauko virtuve',
-    material: 'Termomediena',
-    type: 'Terasa su pergole',
-    area: '≈ 45 m²',
-    duration: '≈ 9 darbo dienos',
+    title: 'Terasa po metaline pergole',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'nauja',
+    area: 45,
     situation: 'prie-namo',
-    solution: 'Pergolė ant atskirų pamatų, nepriklausoma nuo terasos lagų',
-    tags: ['medines'],
-    summary: 'Termomedienos terasa su medine pergole virš valgomojo zonos.',
-    description: [
-      'Šeima norėjo lauko valgomojo, kuriame būtų galima pasislėpti nuo vidurdienio saulės. Virš terasos sumontuota medinė pergolė, o grindims pasirinkta termomediena dėl jos stabilumo.',
-      'Pergolės atramos tvirtinamos prie atskirų pamatų, nepriklausomai nuo terasos lagų.',
+    visible: 'Ilga terasa palei stiklinį fasadą. Virš jos – tamsi metalinė pergolė, kraštas aptvertas turėklais.',
+    scenario: [
+      'Pergolės kolonos tvirtinamos prie savo pamatų, ne prie terasos lentų.',
+      'Lentos klojamos išilgai terasos, sandūros paskirstomos per kelias lages.',
+      'Pergolės konstrukciją ir tvirtinimą prie pastato turi suprojektuoti specialistas.',
     ],
-    scope: ['Pagrindas ir lagai', 'Termomedienos danga', 'Medinė pergolė', 'Vieta lauko virtuvei'],
-    images: ['pergola'],
-    demo: true,
+    extras: ['Pergolė', 'Turėklai'],
+    images: ['metaline-pergole'],
   },
   {
     slug: 'pilka-wpc-terasa-su-suolu',
-    title: 'Pilka WPC terasa su suolu',
-    material: 'WPC kompozitas',
-    type: 'Kiemo terasa',
-    area: '≈ 40 m²',
-    duration: '≈ 5 darbo dienos',
+    title: 'Šviesiai pilka WPC terasa',
+    cover: 'WPC lentos',
+    material: 'wpc',
+    work: 'nauja',
+    area: 40,
     situation: 'mazas-kiemas',
-    solution: 'Įmontuotas suolas iš tos pačios sistemos, vieta augalams prie krašto',
-    tags: ['wpc'],
-    summary: 'Ramių pilkų tonų kompozitinė terasa su įmontuotu suolu ir vietomis augalams.',
-    description: [
-      'Kiemo terasa, kurioje norėta minimalios priežiūros ir vienodos išvaizdos. Pasirinktos pilkos koekstruduotos lentos, suolas suformuotas iš tos pačios sistemos.',
-      'Prie terasos krašto palikta vietos augalams, kad didelis vienspalvis plotas neatrodytų šaltas.',
+    visible: 'Šviesiai pilkų lentų terasa su tamsiais metaliniais turėklais, stalu ir minkštais lauko baldais. Skersinė lenta dalija dangą į dvi dalis.',
+    scenario: [
+      'Skersinė lenta uždengia sandūras, kai terasa ilgesnė už vieną lentą.',
+      'Po ja montuojama papildoma lagė.',
+      'Turėklų stulpeliai tvirtinami prie karkaso.',
     ],
-    scope: ['Pagrindo konstrukcija', 'WPC dangos klojimas', 'Įmontuotas suolas', 'Kraštų apdaila'],
-    images: ['wpc-bench'],
-    demo: true,
+    extras: ['Turėklai'],
+    images: ['wpc-poilsio-zona', 'wpc-stalas'],
   },
   {
     slug: 'erdvi-lauko-poilsio-zona',
-    title: 'Erdvi lauko poilsio zona',
-    material: 'Maumedis',
-    type: 'Didelė lauko erdvė',
-    area: '≈ 120 m²',
-    duration: '≈ 3 savaitės',
+    title: 'Didelė terasa prieš namą',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'nauja',
+    area: 120,
     situation: 'prie-namo',
-    solution: 'Drenažas, ilgos lentų linijos ir žalia zona dideliam plotui suskaidyti',
-    tags: ['medines'],
-    summary: 'Didelė medinė aikštelė prieš namą, skirta šventėms ir buvimui lauke.',
-    description: [
-      'Didelio ploto terasa, kuri atstoja kiemą. Lentos klojamos ilgomis linijomis, kad erdvė atrodytų rami ir vientisa, o žalia zona viduryje suskaido plotą.',
-      'Esant tokiam plotui, ypač svarbus pagrindo lygumas ir vandens nutekėjimas – jiems skirta daugiausiai darbo.',
+    visible: 'Didelio ploto terasa su takeliu į namą. Viduryje paliktas žalias plotas ir žemas suolas.',
+    scenario: [
+      'Didelis plotas dalijamas į atskirus karkaso laukus.',
+      'Prieš montuojant išlyginamas gruntas ir numatoma, kur nubėgs vanduo.',
+      'Aplink žalią plotą karkasas sutvirtinamas papildomomis lagėmis.',
     ],
-    scope: ['Pagrindo išlyginimas ir drenažas', 'Didelio ploto konstrukcija', 'Maumedžio danga', 'Žalios zonos įrėminimas'],
-    images: ['large-deck-house'],
-    demo: true,
+    images: ['didele-terasa'],
   },
   {
     slug: 'kompaktiska-sodo-terasa',
-    title: 'Kompaktiška sodo terasa',
-    material: 'Impregnuota pušis',
-    type: 'Nedidelė sodo terasa',
-    area: '≈ 12 m²',
-    duration: '≈ 2 darbo dienos',
+    title: 'Nedidelė terasa sode',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'nauja',
+    area: 12,
     situation: 'mazas-kiemas',
-    solution: 'Kelios atramos ant pamatų blokelių – veja ir šaknys beveik nepaliestos',
-    tags: ['medines'],
-    summary: 'Nedidelė terasa sodo gilumoje – vieta rytinei kavai ir skaitymui.',
-    description: [
-      'Ne kiekvienai terasai reikia daug vietos. Šis pavyzdys – nedidelė aikštelė sodo kampe, kur ilgiausiai būna saulės.',
-      'Konstrukcija remiasi į kelias atramas, todėl vejos ir medžių šaknų beveik nereikėjo liesti.',
+    visible: 'Žema terasa tarp krūmų, toliau nuo namo. Telpa suoliukas arba du krėslai.',
+    scenario: [
+      'Žemai terasai dažnai pakanka reguliuojamų atramų ant sutankinto pagrindo.',
+      'Po lentomis paliekamas tarpas orui judėti.',
+      'Atramos išdėstomos taip, kad nebūtų pažeistos medžių šaknys.',
     ],
-    scope: ['Atramos ant pamatų blokelių', 'Impregnuotos pušies danga', 'Apdorojimas aliejumi'],
-    images: ['garden-stool'],
-    demo: true,
+    images: ['sodo-terasa'],
   },
   {
     slug: 'terasa-su-suolu-prie-stikliniu-duru',
-    title: 'Terasa su įmontuotu suolu',
-    material: 'Maumedis',
-    type: 'Terasa prie namo',
-    area: '≈ 35 m²',
-    duration: '≈ 6 darbo dienos',
+    title: 'Terasa su pakyla prie durų',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'nauja',
+    area: 35,
     situation: 'prie-namo',
-    solution: 'Ilgas suolas prie krašto atlieka ir apsauginę funkciją',
-    tags: ['medines'],
-    summary: 'Medinė terasa prie svetainės durų su suolu, turėklais ir vaizdu į mišką.',
-    description: [
-      'Terasa įrengta prie miško esančio namo, išilgai stiklinio fasado. Prie krašto suformuotas ilgas suolas, kuris kartu atlieka ir apsauginę funkciją.',
-      'Turėklai pagaminti iš tos pačios medienos, kad visa terasa atrodytų vientisa.',
+    visible: 'Prie stiklinių durų įrengta pakyla, nuo jos nulipama į žemesnę terasos dalį. Miško pusėje – mediniai turėklai.',
+    scenario: [
+      'Pakyla išlygina durų slenksčio ir terasos aukščių skirtumą.',
+      'Jos karkasas montuojamas ant pagrindinio terasos karkaso.',
+      'Mediena alyvuojama, tarpai tarp lentų paliekami vandeniui nubėgti.',
     ],
-    scope: ['Pakelta konstrukcija', 'Maumedžio danga', 'Įmontuotas suolas', 'Mediniai turėklai'],
-    images: ['deck-glass-door'],
-    demo: true,
+    extras: ['Laiptai', 'Turėklai'],
+    images: ['pakyla-prie-namo'],
   },
   {
     slug: 'wpc-terasa-su-lauko-virtuve',
-    title: 'WPC terasa su lauko virtuvės zona',
-    material: 'WPC kompozitas',
-    type: 'Terasa vakaro poilsiui',
-    area: '≈ 25 m²',
-    duration: '≈ 5 darbo dienos',
+    title: 'Terasa su vieta kepsninei',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'nauja',
+    area: 25,
     situation: 'mazas-kiemas',
-    solution: 'Dvi zonos – grilis ir sėdimoji vieta, apšvietimo laidai paslėpti konstrukcijoje',
-    tags: ['wpc'],
-    summary: 'Tamsi kompozitinė terasa su griliu, lauko sofa ir šiltu apšvietimu.',
-    description: [
-      'Terasa, skirta vakarams: vienoje pusėje grilis, kitoje – minkšta sėdimoji zona. Tamsios WPC lentos atsparesnės riebalų dėmėms nei neapdorota mediena, tačiau jas būtina reguliariai valyti.',
-      'Apšvietimas numatytas dar montuojant konstrukciją, kad laidai būtų paslėpti.',
+    visible: 'Rudų lentų terasa su kepsnine, kampine lauko sofa ir lempučių girlianda. Kraštą juosia medinė tvorelė.',
+    scenario: [
+      'Vieta kepsninei numatoma atokiau nuo sienų ir baldų, pagal jos gamintojo nurodymus.',
+      'Apšvietimo kabeliai nutiesiami prieš klojant lentas.',
+      'Po kepsnine klojamas nedegus kilimėlis.',
     ],
-    scope: ['Pagrindo konstrukcija', 'WPC danga', 'Paslėpti apšvietimo laidai', 'Tvorelės apdaila'],
-    images: ['evening-grill'],
-    demo: true,
+    extras: ['Apšvietimas'],
+    images: ['vakaro-terasa'],
   },
   {
     slug: 'patamsejusios-terasos-atnaujinimas',
-    title: 'Patamsėjusios terasos atnaujinimas',
-    material: 'Impregnuota pušis',
-    type: 'Terasos atnaujinimas',
-    area: '≈ 28 m²',
-    duration: '≈ 3 darbo dienos',
+    title: 'Tamsi medinė terasa',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'atnaujinimas',
+    area: 28,
     situation: 'atnaujinimas',
-    solution: 'Išsaugota tvirta konstrukcija, pakeistos pažeistos lentos, paviršius nušlifuotas',
-    tags: ['atnaujinimas', 'medines'],
-    summary: 'Esama terasa su tvirta konstrukcija – pakeistos pažeistos lentos, paviršius nušlifuotas ir iš naujo apdorotas.',
-    description: [
-      'Apžiūrėjus terasą paaiškėjo, kad lagai ir atramos geros būklės, todėl ardyti visos terasos nereikėjo. Pakeistos kelios suskilusios lentos, visas paviršius nušlifuotas.',
-      'Po šlifavimo terasa apdorota tamsiu terasų aliejumi, kad naujos ir senos lentos atrodytų vienodai.',
+    visible: 'Tamsi medinė terasa su mediniais turėklais prie rąstinio namo. Terasa tik iš dalies dengta stogu.',
+    scenario: [
+      'Patikrinama, ar tvirtos lagės, atramos ir turėklai.',
+      'Pakeičiamos suskilusios arba supuvusios lentos.',
+      'Paviršius nuplaunamas, prireikus šlifuojamas ir alyvuojamas.',
     ],
-    scope: ['Būklės įvertinimas', 'Pažeistų lentų keitimas', 'Šlifavimas', 'Apdorojimas aliejumi'],
-    images: ['dark-timber-deck', 'sanding-detail'],
-    demo: true,
+    images: ['tamsi-terasa'],
   },
   {
     slug: 'terasos-dangos-ir-tureklu-keitimas',
-    title: 'Dangos ir turėklų keitimas',
-    material: 'Impregnuota pušis',
-    type: 'Terasos atnaujinimas',
-    area: '≈ 22 m²',
-    duration: '≈ 4 darbo dienos',
+    title: 'Pakelta terasa su turėklais',
+    cover: 'Medinės lentos',
+    material: 'medine',
+    work: 'atnaujinimas',
+    area: 22,
     situation: 'atnaujinimas',
-    solution: 'Sijos sustiprintos, turėklai tvirtinami prie konstrukcijos, o ne prie lentų',
-    tags: ['atnaujinimas', 'medines'],
-    summary: 'Pakeltos terasos danga ir turėklai pakeisti naujais, išsaugant esamas atramas.',
-    description: [
-      'Senoji danga buvo susidėvėjusi, o turėklai klibėjo. Atramos ir pagrindinės sijos išliko tvirtos, todėl jos sustiprintos, o visa kita pakeista.',
-      'Nauji turėklai pritvirtinti prie konstrukcijos, o ne prie dangos lentų, kad būtų tvirtesni.',
+    visible: 'Pakelta terasa prie vieno aukšto namo. Turėklai nudažyti šviesiai pilkai, po terasa auga žolė.',
+    scenario: [
+      'Nuimama sena danga ir įvertinamos sijos bei atramos.',
+      'Tvirtas karkasas paliekamas, silpnos vietos sustiprinamos arba keičiamos.',
+      'Klojama nauja danga, turėklai tvirtinami prie karkaso.',
     ],
-    scope: ['Senos dangos demontavimas', 'Sijų sustiprinimas', 'Nauja danga', 'Nauji turėklai'],
-    images: ['grey-house-railing'],
-    demo: true,
+    extras: ['Turėklai', 'Senos dangos išardymas'],
+    images: ['pakelta-terasa'],
   },
   {
     slug: 'medines-terasos-keitimas-wpc',
-    title: 'Medinės terasos keitimas WPC lentomis',
-    material: 'WPC kompozitas',
-    type: 'Terasos atnaujinimas',
-    area: '≈ 32 m²',
-    duration: '≈ 4 darbo dienos',
+    title: 'Rifliuotų lentų terasa',
+    cover: 'Rifliuotos medinės lentos',
+    material: 'medine',
+    work: 'atnaujinimas',
+    area: 32,
     situation: 'atnaujinimas',
-    solution: 'Esamas pagrindas pritaikytas WPC – sutankintas lagų žingsnis',
-    tags: ['atnaujinimas', 'wpc'],
-    summary: 'Sena medinė danga pakeista kompozitinėmis lentomis, pritaikius esamą pagrindą.',
-    description: [
-      'Savininkai nebenorėjo kasmet aliejuoti terasos. Įvertinus pagrindą, jis pritaikytas WPC lentoms: sutankintas lagų žingsnis pagal gamintojo reikalavimus.',
-      'Tokiu būdu išvengta visos terasos statybos iš naujo, o priežiūros poreikis sumažėjo.',
+    visible: 'Rusvos rifliuotos lentos prie lentomis apkaltos sienos. Terasos kampe kraštinė lenta paklota įstrižai.',
+    scenario: [
+      'Susidėvėjusios lentos keičiamos naujomis rifliuotomis medinėmis lentomis.',
+      'Patikrinama, ar atstumas tarp esamų lagių tinka pasirinktoms lentoms. Jei per didelis, lagių pridedama.',
+      'Naujos lentos alyvuojamos, kad saulėje lėčiau pilkėtų.',
     ],
-    scope: ['Senos dangos demontavimas', 'Lagų žingsnio pritaikymas', 'WPC dangos klojimas'],
-    images: ['wpc-table'],
-    demo: true,
+    extras: ['Senos dangos išardymas'],
+    images: ['lentos-seseliai'],
   },
 ]
 
-export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug)
-}
+export const getProject = (slug: string | null | undefined) => projects.find((p) => p.slug === slug)

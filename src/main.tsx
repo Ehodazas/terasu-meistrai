@@ -10,7 +10,7 @@ const app = (
   </StrictMode>
 )
 
-// Puslapiai iš anksto sugeneruoti į HTML – JavaScript jį tik „pažadina“ (hydrate).
-// Dev režime HTML tuščias, todėl tada atvaizduojama įprastai.
-if (root.hasChildNodes()) hydrateRoot(root, app)
+// Paruoštas HTML „pažadinamas“. Jei adrese yra filtras ar užklausos pasirinkimai (?…),
+// paruoštas HTML jų nežino, todėl puslapis atvaizduojamas iš naujo.
+if (root.hasChildNodes() && !window.location.search) hydrateRoot(root, app)
 else createRoot(root).render(app)

@@ -1,366 +1,307 @@
-import { ArrowLeft, ArrowRight, Check, Lightbulb } from 'lucide-react'
-import { useRef, useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Img } from '../components/Img'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Seo } from '../components/Seo'
-import type { ImageKey } from '../data/images'
+import { Arrow } from '../components/Ui'
 import { seo } from '../data/seo'
-import { gsap, MOTION_OK, useGSAP } from '../lib/motion'
-import type { TerraceType } from '../lib/validation'
+import { conditions, covers, enquiryQuery, extras, heights, quoteLink, readEnquiry, timings, works, type Enquiry, type Work } from '../lib/enquiry'
 
-type Work = 'nauja' | 'atnaujinimas' | 'konstrukcija'
-type Height = 'zeme' | 'iki50' | 'virs50'
+type StepId = 'darbai' | 'danga' | 'bukle' | 'dydis' | 'papildomai' | 'laikas' | 'santrauka'
+const titles: Record<StepId, string> = {
+  darbai: 'Kokių darbų reikia?',
+  danga: 'Kokias lentas norėtumėte?',
+  bukle: 'Kokia dabartinės terasos būklė?',
+  dydis: 'Koks terasos dydis?',
+  papildomai: 'Ar reikės papildomų darbų?',
+  laikas: 'Kada planuojate darbus?',
+  santrauka: 'Patikrinkite atsakymus',
+}
+const short: Record<StepId, string> = { darbai: 'Darbai', danga: 'Lentos', bukle: 'Būklė', dydis: 'Dydis', papildomai: 'Papildomi darbai', laikas: 'Laikas', santrauka: 'Santrauka' }
 
-interface Answers {
-  work: Work | null
-  material: TerraceType | null
-  area: number
-  height: Height | null
-  extras: string[]
-  timing: string | null
+/** Rodomi tik tam darbui prasmingi klausimai. */
+const flow: Record<Work, StepId[]> = {
+  nauja: ['darbai', 'danga', 'dydis', 'papildomai', 'laikas', 'santrauka'],
+  atnaujinimas: ['darbai', 'bukle', 'danga', 'dydis', 'papildomai', 'laikas', 'santrauka'],
+  konstrukcija: ['darbai', 'dydis', 'papildomai', 'laikas', 'santrauka'],
+}
+const extrasFor: Record<Work, string[]> = {
+  nauja: extras.filter((x) => x !== 'Senos dangos išardymas'),
+  atnaujinimas: extras.filter((x) => x !== 'Pergolė'),
+  konstrukcija: ['Laiptai', 'Pergolė', 'Senos dangos išardymas'],
 }
 
-const works: { value: Work; label: string; hint: string; image: ImageKey }[] = [
-  { value: 'nauja', label: 'Nauja terasa', hint: 'Statyba nuo pagrindo', image: 'hero-modern-house' },
-  { value: 'atnaujinimas', label: 'Esamos atnaujinimas', hint: 'Remontas, danga, apdaila', image: 'dark-timber-deck' },
-  { value: 'konstrukcija', label: 'Tik konstrukcija', hint: 'Lentas klosite patys', image: 'workers-building' },
-]
-const materialsOpts: { value: TerraceType; label: string; hint: string; image: ImageKey }[] = [
-  { value: 'medine', label: 'Medinė', hint: 'Pušis, maumedis, termomediena', image: 'plank-larch' },
-  { value: 'wpc', label: 'WPC kompozitas', hint: 'Mažiau priežiūros', image: 'wpc-grey-boards' },
-  { value: 'neapsisprendziau', label: 'Dar neapsisprendžiau', hint: 'Patarsime pagal situaciją', image: 'wpc-board-types' },
-]
-const heights: { value: Height; label: string }[] = [
-  { value: 'zeme', label: 'Prie pat žemės' },
-  { value: 'iki50', label: 'Iki ~50 cm' },
-  { value: 'virs50', label: 'Aukščiau nei 50 cm' },
-]
-const extrasOpts = ['Laiptai ar pakopos', 'Turėklai', 'Pergolė ar stogelis', 'Apšvietimas', 'Senos dangos demontavimas', 'Vieta lauko virtuvei']
-const timings = ['Kuo greičiau', 'Per 1–3 mėnesius', 'Šį sezoną', 'Kol kas tik planuoju']
-const areaPresets = [12, 25, 40, 60, 100]
+/** Pakeitus darbų rūšį pašalinami atsakymai, kurių naujame kelyje nebeklausiama. */
+function fit(e: Enquiry): Enquiry {
+  const w = e.work
+  if (!w) return e
+  const kept = e.extras?.filter((x) => extrasFor[w].includes(x))
+  return {
+    ...e,
+    project: undefined,
+    cover: w === 'konstrukcija' ? undefined : e.cover,
+    condition: w === 'atnaujinimas' ? e.condition : undefined,
+    height: w === 'atnaujinimas' ? undefined : e.height,
+    extras: kept?.length ? kept : undefined,
+  }
+}
 
-const workLabel = (w: Work | null) => works.find((x) => x.value === w)?.label ?? '—'
-const materialLabel = (m: TerraceType | null) => materialsOpts.find((x) => x.value === m)?.label ?? '—'
-const heightLabel = (h: Height | null) => heights.find((x) => x.value === h)?.label ?? '—'
-
-const STEPS = ['Darbai', 'Medžiaga', 'Dydis', 'Papildomai', 'Laikas']
+/** Serveryje useLayoutEffect neveikia ir rašo įspėjimą. */
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 export default function Planner() {
-  const navigate = useNavigate()
-  const ref = useRef<HTMLDivElement>(null)
-  const [step, setStep] = useState(0)
-  const [dir, setDir] = useState(1)
-  const [a, setA] = useState<Answers>({ work: null, material: null, area: 30, height: null, extras: [], timing: null })
-  const done = step >= STEPS.length
+  const [params, setParams] = useSearchParams()
+  const e = readEnquiry(params)
+  const steps = flow[e.work ?? 'nauja']
+  const wanted = steps.indexOf(params.get('zingsnis') as StepId)
+  const at = e.work ? Math.max(0, wanted) : 0
+  const step = steps[at]
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add(MOTION_OK, () => {
-        gsap.from('[data-step] > *', { x: 16 * dir, autoAlpha: 0, duration: 0.3, ease: 'power2.out' })
-      })
-    },
-    { scope: ref, dependencies: [step], revertOnUpdate: true },
-  )
-
-  const canNext = [!!a.work, !!a.material, !!a.height, true, !!a.timing][step] ?? true
-  const go = (d: number) => {
-    setDir(d)
-    setStep((s) => Math.max(0, Math.min(STEPS.length, s + d)))
-    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  // Atsakymai – adrese, žingsnis – naujas istorijos įrašas: naršyklės „Atgal“ grąžina per klausimą
+  const answer = (patch: Partial<Enquiry>) => {
+    const q = new URLSearchParams(enquiryQuery(fit({ ...e, ...patch })))
+    if (at) q.set('zingsnis', step)
+    setParams(q, { replace: true })
+  }
+  const goTo = (id: StepId) => {
+    const q = new URLSearchParams(enquiryQuery(fit(e)))
+    if (id !== 'darbai') q.set('zingsnis', id)
+    setParams(q)
   }
 
-  const tips: string[] = []
-  if (a.work === 'atnaujinimas') tips.push('Prie užklausos galėsite pridėti esamos terasos aprašymą – kelios nuotraukos padės greičiau įvertinti būklę.')
-  if (a.material === 'wpc') tips.push('Tamsios WPC spalvos saulėje įkaista labiau – atviroje pietinėje pusėje verta svarstyti šviesesnį atspalvį.')
-  if (a.material === 'medine') tips.push('Medinei terasai reikės periodinės priežiūros: valymo ir, norint išlaikyti spalvą, aliejavimo kas 1–2 metus.')
-  if (a.height === 'virs50' && !a.extras.includes('Turėklai')) tips.push('Pakeltai terasai saugumo sumetimais verta numatyti turėklus.')
-  if (a.area >= 80) tips.push('Didelio ploto terasai ypač svarbus pagrindo lygumas ir vandens nutekėjimas.')
+  const panel = useRef<HTMLDivElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const prev = useRef(at)
+  useIsoLayoutEffect(() => {
+    if (prev.current === at) return
+    const dir = at > prev.current ? 1 : -1
+    prev.current = at
+    heading.current?.focus({ preventScroll: true })
+    if (heading.current!.getBoundingClientRect().top < 90) window.scrollTo({ top: 0, behavior: 'instant' })
+    const el = panel.current!
+    el.getAnimations().forEach((a) => a.cancel())
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.animate([{ translate: `${dir * 28}px 0`, opacity: 0.4 }, { translate: '0 0', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
+    }
+  }, [at])
 
-  const finish = () => {
-    const message = [
-      'Užklausa iš terasos planuoklės:',
-      `– Darbai: ${workLabel(a.work)}`,
-      `– Medžiaga: ${materialLabel(a.material)}`,
-      `– Apytikslis plotas: ~${a.area} m²`,
-      `– Aukštis virš žemės: ${heightLabel(a.height)}`,
-      `– Papildomai: ${a.extras.length ? a.extras.join(', ') : 'nepasirinkta'}`,
-      `– Pageidaujama pradžia: ${a.timing ?? '—'}`,
-    ].join('\n')
-    navigate('/kontaktai#uzklausa', { state: { planner: { type: a.material ?? undefined, area: String(a.area), message } } })
-  }
+  const answered: Record<StepId, boolean> = { darbai: !!e.work, danga: !!e.cover, bukle: !!e.condition, dydis: !!(e.area || e.height), papildomai: !!e.extras, laikas: !!e.timing, santrauka: true }
 
   return (
-    <section className="pt-[var(--header-h)]">
+    <>
       <Seo entry={seo.planner} />
-      <div className="wrap pb-20 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <p className="eyebrow">Terasos planuoklė</p>
-            <h1 className="h-display mt-5 text-[2.4rem] sm:text-[3.2rem] lg:text-[3.6rem]">Užklausa per dvi minutes</h1>
-            <p className="lead mt-5">
-              Atsakykite į penkis klausimus apie planuojamą terasą. Pabaigoje užklausos forma bus užpildyta – liks įrašyti
-              kontaktus.
-            </p>
-            <p className="mt-4 text-sm text-muted">Planuoklė neskaičiuoja kainos – ją pateiksime įvertinę vietą.</p>
+      <div className="wrap grid gap-x-10 gap-y-8 pt-8 pb-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:content-start lg:pt-14 lg:pb-24">
+        <div className="lg:col-span-4">
+          <h1 className="!text-h2">Terasos užklausa</h1>
+          <p className="mt-3 max-w-[44ch] text-ink-2">Atsakykite į kelis klausimus apie planuojamą terasą ir pateikite užklausą. Klausimus galite praleisti.</p>
+          <Link to={quoteLink(fit(e))} className="link mt-1" data-testid="skip-guide">
+            Iškart rašyti užklausą
+          </Link>
 
-            {/* Žingsniai */}
-            <ol className="mt-10 hidden space-y-1 lg:block">
-              {STEPS.map((s, i) => (
-                <li key={s} className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition-colors ${i === step ? 'bg-paper-2 font-medium' : 'text-muted'}`}>
-                  <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full text-xs tabular-nums ${
-                      i < step || done ? 'bg-forest text-paper' : i === step ? 'bg-ink text-paper' : 'border border-line'
-                    }`}
-                  >
-                    {i < step || done ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : i + 1}
-                  </span>
-                  {s}
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div ref={ref} className="scroll-mt-28 lg:col-span-7 lg:col-start-6">
-            <div className="rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-8 lg:p-10">
-              <div className="mb-8">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium">{done ? 'Santrauka' : `${step + 1} žingsnis iš ${STEPS.length}`}</span>
-                  <span className="text-muted">{done ? '' : STEPS[step]}</span>
-                </div>
-                <div className="mt-3 h-1 overflow-hidden rounded-full bg-paper-2" role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length} aria-valuenow={Math.min(step, STEPS.length)} aria-label="Planuoklės eiga">
-                  <div className="h-full origin-left rounded-full bg-forest transition-transform duration-700 ease-out-soft" style={{ transform: `scaleX(${Math.min(step, STEPS.length) / STEPS.length || 0.04})` }} />
-                </div>
-              </div>
-
-              <div data-step key={step} aria-live="polite">
-                {step === 0 && (
-                  <Question title="Ką planuojate?">
-                    <div className="grid gap-3 sm:grid-cols-3">
-                      {works.map((o) => (
-                        <ImageOption key={o.value} {...o} selected={a.work === o.value} onSelect={() => setA((p) => ({ ...p, work: o.value }))} />
-                      ))}
-                    </div>
-                  </Question>
-                )}
-                {step === 1 && (
-                  <Question title="Kokia medžiaga domina?">
-                    <div className="grid gap-3 sm:grid-cols-3">
-                      {materialsOpts.map((o) => (
-                        <ImageOption key={o.value} {...o} selected={a.material === o.value} onSelect={() => setA((p) => ({ ...p, material: o.value }))} />
-                      ))}
-                    </div>
-                  </Question>
-                )}
-                {step === 2 && (
-                  <Question title="Koks apytikslis dydis ir aukštis?">
-                    <label htmlFor="area" className="flex items-baseline justify-between">
-                      <span className="text-sm font-medium">Plotas</span>
-                      <span className="font-display text-3xl font-medium tabular-nums">
-                        ~{a.area} <span className="text-lg text-muted">m²</span>
-                      </span>
-                    </label>
-                    <input
-                      id="area"
-                      type="range"
-                      min={5}
-                      max={200}
-                      step={1}
-                      value={a.area}
-                      onChange={(e) => setA((p) => ({ ...p, area: Number(e.target.value) }))}
-                      className="mt-4 w-full accent-forest"
-                    />
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {areaPresets.map((n) => (
-                        <Chip key={n} selected={a.area === n} onClick={() => setA((p) => ({ ...p, area: n }))}>
-                          {n} m²
-                        </Chip>
-                      ))}
-                    </div>
-                    <fieldset className="mt-9">
-                      <legend className="text-sm font-medium">Aukštis virš žemės</legend>
-                      <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                        {heights.map((h) => (
-                          <Chip key={h.value} block selected={a.height === h.value} onClick={() => setA((p) => ({ ...p, height: h.value }))} role="radio">
-                            {h.label}
-                          </Chip>
-                        ))}
-                      </div>
-                    </fieldset>
-                  </Question>
-                )}
-                {step === 3 && (
-                  <Question title="Ko dar reikės?" hint="Galite pasirinkti kelis arba praleisti.">
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {extrasOpts.map((x) => {
-                        const on = a.extras.includes(x)
-                        return (
-                          <Chip key={x} block selected={on} onClick={() => setA((p) => ({ ...p, extras: on ? p.extras.filter((e) => e !== x) : [...p.extras, x] }))} role="checkbox">
-                            {x}
-                          </Chip>
-                        )
-                      })}
-                    </div>
-                  </Question>
-                )}
-                {step === 4 && (
-                  <Question title="Kada norėtumėte pradėti?">
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {timings.map((t) => (
-                        <Chip key={t} block selected={a.timing === t} onClick={() => setA((p) => ({ ...p, timing: t }))} role="radio">
-                          {t}
-                        </Chip>
-                      ))}
-                    </div>
-                  </Question>
-                )}
-                {done && (
-                  <div>
-                    <h2 className="font-display text-2xl font-medium tracking-[-0.02em] sm:text-3xl">Jūsų terasa</h2>
-                    <dl className="mt-6 grid gap-x-6 sm:grid-cols-2">
-                      {[
-                        ['Darbai', workLabel(a.work)],
-                        ['Medžiaga', materialLabel(a.material)],
-                        ['Plotas', `~${a.area} m²`],
-                        ['Aukštis', heightLabel(a.height)],
-                        ['Papildomai', a.extras.length ? a.extras.join(', ') : 'Nepasirinkta'],
-                        ['Pradžia', a.timing ?? '—'],
-                      ].map(([k, v]) => (
-                        <div key={k} className="border-b border-line py-3.5">
-                          <dt className="text-sm text-muted">{k}</dt>
-                          <dd className="mt-0.5 font-medium">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    {tips.length > 0 && (
-                      <div className="mt-8 rounded-2xl bg-paper-2 p-5">
-                        <p className="flex items-center gap-2 font-medium">
-                          <Lightbulb className="h-4 w-4 text-wood-dark" aria-hidden="true" />
-                          Į ką atkreipti dėmesį
-                        </p>
-                        <ul className="mt-3 space-y-2 text-ink-2">
-                          {tips.map((t) => (
-                            <li key={t} className="flex gap-3 leading-relaxed">
-                              <span className="mt-[0.6em] h-px w-3 shrink-0 bg-wood" aria-hidden="true" />
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-10 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          {/* Kelias laipteliais: kiekvienas atsakytas klausimas – pakopa */}
+          <ol className="mt-6 hidden lg:block" aria-label="Klausimai">
+            {steps.map((s, i) => (
+              <li key={s} style={{ marginLeft: `${i * 0.9}rem` }} className={`border-l-2 ${i <= at ? 'border-ink' : 'border-line'}`}>
                 <button
                   type="button"
-                  onClick={() => go(-1)}
-                  disabled={step === 0}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 font-medium text-ink transition-colors hover:bg-paper-2 disabled:invisible"
+                  disabled={!e.work && i > 0}
+                  aria-current={i === at ? 'step' : undefined}
+                  onClick={() => goTo(s)}
+                  className={`min-h-11 border-b-2 px-3 text-left disabled:cursor-default ${i === at ? 'border-larch-2 font-semibold' : i < at ? 'border-ink' : 'border-line text-ink-2'}`}
                 >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  Atgal
+                  {short[s]}
                 </button>
-                {done ? (
-                  <button
-                    type="button"
-                    onClick={finish}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest px-7 font-medium text-paper transition-colors hover:bg-forest-dark"
-                  >
-                    Tęsti užklausą
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => go(1)}
-                    disabled={!canNext}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-7 font-medium text-paper transition-colors hover:bg-forest disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    {step === 3 && a.extras.length === 0 ? 'Praleisti' : 'Toliau'}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-              {!canNext && !done && <p className="mt-3 text-right text-sm text-muted">Pasirinkite atsakymą, kad galėtumėte tęsti.</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="lg:col-span-8">
+          <p className="text-ink-2" data-testid="step-count">
+            {step === 'santrauka' ? 'Santrauka' : `${at + 1} klausimas iš ${steps.length - 1}`}
+          </p>
+          <div aria-hidden="true" className="mt-2 flex h-1.5 gap-1">
+            {steps.map((s, i) => (
+              <span key={s} className={`flex-1 transition-colors duration-200 ${i <= at ? 'bg-larch-2' : 'bg-line'}`} />
+            ))}
+          </div>
+
+          <div ref={panel} className="mt-7 min-h-[19rem]">
+            <h2 ref={heading} tabIndex={-1} className="!text-h2 outline-none">
+              {titles[step]}
+            </h2>
+            <div className="mt-6">
+              {step === 'darbai' && <Choice name="darbai" options={works} value={e.work} onPick={(work) => answer({ work })} notes={{ konstrukcija: 'Atramos, sijos ir lagės. Lentas klosite patys.' }} />}
+              {step === 'danga' && <Choice name="danga" options={covers} value={e.cover} onPick={(cover) => answer({ cover })} notes={{ medine: 'Impregnuota pušis, maumedis, termomediena', wpc: 'Medienos plaušų ir polimerų lentos' }} />}
+              {step === 'bukle' && <Choice name="bukle" options={conditions} value={e.condition} onPick={(condition) => answer({ condition })} />}
+              {step === 'dydis' && (
+                <>
+                  <Size area={e.area} onChange={(area) => answer({ area })} />
+                  {e.work !== 'atnaujinimas' && (
+                    <div className="mt-8">
+                      <h3 className="mb-3 !text-lg">Terasos aukštis nuo žemės</h3>
+                      <Choice name="aukstis" options={heights} value={e.height} onPick={(height) => answer({ height })} />
+                    </div>
+                  )}
+                </>
+              )}
+              {step === 'papildomai' && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {extrasFor[e.work!].map((x) => {
+                    const on = e.extras?.includes(x) ?? false
+                    return (
+                      <Option key={x} type="checkbox" name="papildomai" checked={on} onChange={() => answer({ extras: on ? e.extras!.filter((y) => y !== x) : [...(e.extras ?? []), x] })}>
+                        {x}
+                      </Option>
+                    )
+                  })}
+                </div>
+              )}
+              {step === 'laikas' && <Choice name="laikas" options={timings} value={e.timing} onPick={(timing) => answer({ timing })} />}
+              {step === 'santrauka' && <Summary e={e} steps={steps} goTo={goTo} />}
             </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            {at > 0 && (
+              <button type="button" onClick={() => goTo(steps[at - 1])} className="btn btn-line">
+                Atgal
+              </button>
+            )}
+            {step === 'santrauka' ? (
+              <Link to={quoteLink(fit(e))} className="btn btn-main" data-testid="to-form">
+                Toliau į užklausos formą <Arrow />
+              </Link>
+            ) : (
+              <button type="button" onClick={() => goTo(steps[at + 1])} disabled={!e.work} className="btn btn-main disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-2 disabled:shadow-none">
+                {answered[step] || !e.work ? 'Toliau' : 'Praleisti'}
+              </button>
+            )}
           </div>
         </div>
       </div>
-    </section>
-  )
-}
-
-function Question({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
-  return (
-    <>
-      <h2 className="font-display text-2xl font-medium tracking-[-0.02em] sm:text-3xl">{title}</h2>
-      {hint && <p className="mt-2 text-muted">{hint}</p>}
-      <div className="mt-7">{children}</div>
     </>
   )
 }
 
-function ImageOption({ label, hint, image, selected, onSelect }: { label: string; hint: string; image: ImageKey; selected: boolean; onSelect: () => void }) {
+function Option({ type, name, checked, onChange, children, note }: { type: 'radio' | 'checkbox'; name: string; checked: boolean; onChange: () => void; children: ReactNode; note?: string }) {
   return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={selected}
-      onClick={onSelect}
-      className={`group overflow-hidden rounded-2xl border text-left transition-all duration-300 ${
-        selected ? 'border-forest ring-2 ring-forest/25' : 'border-line hover:border-ink/40'
-      }`}
-    >
-      <span className="img-zoom relative block aspect-[4/3] overflow-hidden bg-sand sm:aspect-[5/4]">
-        <Img name={image} sizes="(min-width: 640px) 220px, 100vw" alt="" />
-        <span
-          className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full transition-all ${
-            selected ? 'scale-100 bg-forest text-paper' : 'scale-90 bg-paper/80 text-transparent'
-          }`}
-        >
-          <Check className="h-4 w-4" aria-hidden="true" />
-        </span>
+    <label className={`flex min-h-16 items-center gap-4 border-2 px-4 py-3 transition-colors duration-150 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-larch-deep ${checked ? 'border-ink bg-white' : 'border-line hover:border-ink-2'}`}>
+      <input type={type} name={name} checked={checked} onChange={onChange} className="h-5 w-5 shrink-0 accent-ink outline-none" />
+      <span>
+        <span className="block font-semibold">{children}</span>
+        {note && <span className="block text-sm text-ink-2">{note}</span>}
       </span>
-      <span className="block p-4">
-        <span className="block font-medium">{label}</span>
-        <span className="mt-0.5 block text-sm text-muted">{hint}</span>
-      </span>
-    </button>
+    </label>
   )
 }
 
-function Chip({
-  selected,
-  onClick,
-  children,
-  block = false,
-  role,
-}: {
-  selected: boolean
-  onClick: () => void
-  children: ReactNode
-  block?: boolean
-  role?: 'radio' | 'checkbox'
-}) {
+function Choice<K extends string>({ name, options, value, onPick, notes = {} }: { name: string; options: Record<K, string>; value?: K; onPick: (k: K) => void; notes?: Partial<Record<K, string>> }) {
   return (
-    <button
-      type="button"
-      role={role}
-      aria-checked={role ? selected : undefined}
-      aria-pressed={role ? undefined : selected}
-      onClick={onClick}
-      className={`inline-flex min-h-12 items-center gap-3 rounded-full border px-5 text-left text-[0.9375rem] transition-colors duration-300 ${block ? 'w-full' : ''} ${
-        selected ? 'border-forest bg-forest text-paper' : 'border-line hover:border-ink/40'
-      }`}
-    >
-      {block && (
-        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${selected ? 'border-paper bg-paper text-forest' : 'border-ink/25'}`}>
-          {selected && <Check className="h-3 w-3" aria-hidden="true" />}
-        </span>
+    <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
+      {(Object.keys(options) as K[]).map((k) => (
+        <Option key={k} type="radio" name={name} checked={value === k} onChange={() => onPick(k)} note={notes[k]}>
+          {options[k]}
+        </Option>
+      ))}
+    </div>
+  )
+}
+
+const num = (s: string) => {
+  const n = Number(s.trim().replace(',', '.'))
+  return s.trim() && Number.isFinite(n) && n > 0 ? n : undefined
+}
+const lt = (n: number) => String(Math.round(n * 10) / 10).replace('.', ',')
+
+/** Plotas, matmenys arba „nežinau“. Kol lankytojas nieko neįvedė, plotas neperduodamas. */
+function Size({ area, onChange }: { area?: number; onChange: (a?: number) => void }) {
+  const [mode, setMode] = useState<'plotas' | 'matmenys' | 'nezinau'>('plotas')
+  const [a, setA] = useState(area ? lt(area) : '')
+  const [l, setL] = useState('')
+  const [w, setW] = useState('')
+  const okArea = (n?: number) => (n && n >= 1 && n <= 2000 ? n : undefined)
+  const bad = mode === 'plotas' && a.trim() !== '' && !okArea(num(a))
+  const both = num(l) && num(w) ? num(l)! * num(w)! : undefined
+  const tooBig = mode === 'matmenys' && both !== undefined && !okArea(both)
+
+  const field = (id: string, label: string, value: string, change: (s: string) => void, unit: string) => (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block font-semibold">
+        {label}, {unit}
+      </label>
+      <input id={id} inputMode="decimal" autoComplete="off" value={value} onChange={(e) => change(e.target.value)} aria-invalid={bad || tooBig || undefined} aria-describedby={bad || tooBig ? 'dydis-klaida' : undefined} className="field !w-32" />
+    </div>
+  )
+  return (
+    <div>
+      <div role="radiogroup" aria-label="Kaip nurodysite dydį" className="flex flex-wrap gap-x-7">
+        {(
+          [
+            ['plotas', 'Žinau plotą'],
+            ['matmenys', 'Žinau ilgį ir plotį'],
+            ['nezinau', 'Ploto dar nežinau'],
+          ] as const
+        ).map(([k, t]) => (
+          <label key={k} className="flex min-h-11 items-center gap-2.5">
+            <input
+              type="radio"
+              name="dydis"
+              checked={mode === k}
+              onChange={() => {
+                setMode(k)
+                onChange(k === 'plotas' ? okArea(num(a)) : k === 'matmenys' ? okArea(both) : undefined)
+              }}
+              className="h-5 w-5 accent-ink"
+            />
+            {t}
+          </label>
+        ))}
+      </div>
+      <div className="mt-3 flex min-h-20 flex-wrap items-end gap-4">
+        {mode === 'plotas' && field('plotas', 'Plotas', a, (s) => (setA(s), onChange(okArea(num(s)))), 'm²')}
+        {mode === 'matmenys' && (
+          <>
+            {field('ilgis', 'Ilgis', l, (s) => (setL(s), onChange(okArea(num(s) && num(w) ? num(s)! * num(w)! : undefined))), 'm')}
+            {field('plotis', 'Plotis', w, (s) => (setW(s), onChange(okArea(num(l) && num(s) ? num(l)! * num(s)! : undefined))), 'm')}
+            <p aria-live="polite" className="pb-3 font-semibold">
+              {okArea(both) && `Apie ${lt(both!)} m²`}
+            </p>
+          </>
+        )}
+        {mode === 'nezinau' && <p className="self-start text-ink-2">Plotą išmatuosime apžiūros metu.</p>}
+      </div>
+      {(bad || tooBig) && (
+        <p id="dydis-klaida" className="mt-1.5 text-sm font-semibold text-error">
+          Įveskite plotą nuo 1 iki 2000 m².
+        </p>
       )}
-      {children}
-    </button>
+    </div>
+  )
+}
+
+function Summary({ e, steps, goTo }: { e: Enquiry; steps: StepId[]; goTo: (s: StepId) => void }) {
+  const none = 'Nenurodyta'
+  const value: Record<StepId, string> = {
+    darbai: e.work ? works[e.work] : none,
+    danga: e.cover ? covers[e.cover] : none,
+    bukle: e.condition ? conditions[e.condition] : none,
+    dydis: [e.area ? `apie ${lt(e.area)} m²` : 'plotas nenurodytas', e.height && `aukštis: ${heights[e.height].toLowerCase()}`].filter(Boolean).join(', '),
+    papildomai: e.extras?.join(', ') ?? 'Nereikia',
+    laikas: e.timing ? timings[e.timing] : none,
+    santrauka: '',
+  }
+  return (
+    <dl data-testid="summary" className="border-t-2 border-ink">
+      {steps.slice(0, -1).map((s) => (
+        <div key={s} className="grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-line py-1 sm:grid-cols-[11rem_1fr_auto]">
+          <dt className="text-ink-2">{short[s]}</dt>
+          <dd className="col-start-1 font-semibold first-letter:uppercase sm:col-start-2">{value[s]}</dd>
+          <dd className="col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1">
+            <button type="button" onClick={() => goTo(s)} aria-label={`Keisti: ${short[s]}`} className="min-h-11 underline underline-offset-4">
+              Keisti
+            </button>
+          </dd>
+        </div>
+      ))}
+    </dl>
   )
 }

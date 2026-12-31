@@ -1,38 +1,47 @@
-/**
- * DAŽNAI UŽDUODAMI KLAUSIMAI.
- * Atsakymai bendro pobūdžio – be konkrečių kainų, terminų ar garantijų, kurių įmonė dar nėra patvirtinusi.
- */
-export const faq: { q: string; a: string }[] = [
+/** Klausimai suskirstyti pagal puslapį, kad atsakymai nesikartotų. */
+export interface Question { q: string; a: string }
+
+export const faqHome: Question[] = [
   {
     q: 'Kiek kainuoja terasos įrengimas?',
-    a: 'Kaina priklauso nuo ploto, pasirinktos medžiagos, pagrindo tipo, aukščio virš žemės ir papildomų elementų – laiptų, turėklų, apšvietimo. Todėl tikslų pasiūlymą parengiame apžiūrėję vietą. Preliminariai situaciją galite aprašyti terasos planuoklėje.',
+    a: 'Kainą sudaro medžiagos ir montavimo darbai. Ji priklauso nuo ploto, lentų, karkaso, terasos aukščio ir papildomų darbų. Tikslią sumą nurodome pasiūlyme, kai apžiūrime vietą.',
   },
   {
     q: 'Kiek laiko trunka darbai?',
-    a: 'Tai priklauso nuo terasos dydžio, sudėtingumo ir medžiagų pristatymo. Nedidelę terasą ant lygaus pagrindo dažnai galima įrengti per kelias darbo dienas, kelių lygių ar pakeltos terasos užtrunka ilgiau. Tikslų terminą nurodome pasiūlyme.',
+    a: 'Trukmė priklauso nuo ploto, aukščio, grunto, oro sąlygų ir medžiagų pristatymo. Darbų pradžią ir trukmę įrašome į pasiūlymą.',
   },
   {
-    q: 'Kokį pagrindą geriausia rinktis?',
-    a: 'Dažniausiai naudojami sraigtiniai poliai, betoniniai pamatai arba atramos ant pamatų blokelių. Pasirinkimas priklauso nuo grunto, aukščių skirtumo ir apkrovų. Atramų tipą rekomenduojame apžiūrėję sklypą.',
+    q: 'Kokias medžiagas galima pasirinkti?',
+    a: 'Impregnuotą medieną, maumedį, termomedieną arba WPC lentas. Pasirinkti padeda trys dalykai: biudžetas, terasos vieta ir tai, ar norite terasą alyvuoti.',
   },
   {
-    q: 'Ar WPC terasai tikrai nereikia priežiūros?',
-    a: 'WPC lentų nereikia aliejuoti ar dažyti, tačiau jas būtina reguliariai valyti – nuo lapų, dulkių, riebalų ir samanų. Visiškai priežiūros nereikalaujančių terasų nėra.',
+    q: 'Ar galima atnaujinti esamą terasą?',
+    a: 'Taip, jei tvirtas karkasas. Tada pakanka pakeisti pažeistas lentas ir atnaujinti paviršių arba pakloti naują dangą. Jei supuvusios lagės ar atramos, jas reikia keisti.',
+  },
+]
+
+export const faqServices: Question[] = [
+  {
+    q: 'Ar galite įrengti tik karkasą?',
+    a: 'Taip. Įrengiame atramas ir karkasą, o lentas galite pakloti patys. Prieš montuojant reikia žinoti, kokias lentas pasirinksite, nes nuo jų priklauso atstumas tarp lagių.',
   },
   {
-    q: 'Kaip dažnai reikia aliejuoti medinę terasą?',
-    a: 'Dažniausiai kas vienus–dvejus metus, priklausomai nuo saulės, drėgmės ir to, kaip intensyviai terasa naudojama. Jei leidžiate medienai natūraliai papilkėti, aliejuoti nebūtina, tačiau valyti vis tiek reikia.',
+    q: 'Ar įrengiate terasas kavinėms ir kitiems verslo objektams?',
+    a: 'Taip. Prieš darbus suderiname numatomą apkrovą, reikalavimus objektui ir laiką, kada montavimas mažiausiai trukdytų.',
   },
   {
-    q: 'Ar terasai reikia statybos leidimo?',
-    a: 'Daugeliu atvejų nedidelei terasai prie gyvenamojo namo leidimas nereikalingas, tačiau tai priklauso nuo jos dydžio, aukščio, sklypo paskirties ir vietos (pvz., saugomose teritorijose). Prieš pradedant darbus rekomenduojame pasitikslinti savivaldybėje – padėsime suformuluoti klausimus.',
+    q: 'Ar terasai reikia statybą leidžiančio dokumento?',
+    a: 'Tai priklauso nuo terasos ploto ir aukščio, jos ryšio su pastatu ir sklypo vietos. Prieš pradėdami darbus pasitikslinkite savivaldybės administracijoje arba su projektuotoju.',
+  },
+]
+
+export const faqMaterials: Question[] = [
+  {
+    q: 'Kaip dažnai alyvuoti medinę terasą?',
+    a: 'Pagal alyvos gamintojo nurodymus ir paviršiaus būklę. Saulėtoje, dažnai naudojamoje terasoje alyva nusidėvi greičiau. Jei vanduo nebesilaiko lašais, o greitai įsigeria, terasą laikas alyvuoti.',
   },
   {
-    q: 'Ar galite įrengti tik konstrukciją, o lentas paklosime patys?',
-    a: 'Taip. Galime atlikti atskirą darbų etapą – pavyzdžiui, įrengti pagrindą ir lagus, o dangą paklosite patys. Tokiu atveju patarsime, kokį lagų žingsnį ir tarpus pasirinkti jūsų lentoms.',
-  },
-  {
-    q: 'Ar dirbate su verslo klientais?',
-    a: 'Taip, įrengiame terasas kavinėms, restoranams, poilsio ir kitiems komerciniams objektams. Tokiems projektams svarbu iš anksto suderinti darbų laiką, kad būtų kuo mažiau trukdoma veiklai.',
+    q: 'Ar WPC terasą reikia prižiūrėti?',
+    a: 'Alyvuoti ir dažyti nereikia, bet plauti būtina. Lapai, riebalai ir samanos palieka dėmių ant bet kokios dangos.',
   },
 ]

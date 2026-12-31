@@ -12,77 +12,59 @@ const brand = 'Terasų meistrai'
 export const seo = {
   home: {
     path: '/',
-    title: `Terasų įrengimas ir montavimas – medinės ir WPC terasos | ${brand}`,
-    description:
-      'Projektuojame ir įrengiame medines bei WPC kompozitines terasas: konstrukcijos, laiptai, turėklai ir senų terasų atnaujinimas. Gaukite pasiūlymą savo terasai.',
+    title: `Medinių ir WPC terasų įrengimas | ${brand}`,
+    description: 'Įrengiame medines ir WPC terasas, montuojame karkasus, laiptus ir turėklus, atnaujiname esamas terasas. Projektai, medžiagos, kainos sudedamosios dalys.',
   },
   services: {
     path: '/paslaugos',
-    title: `Paslaugos – terasų montavimas, gamyba ir renovacija | ${brand}`,
-    description:
-      'Medinių ir WPC terasų įrengimas, terasų konstrukcijų montavimas, senų terasų renovacija, laiptų ir turėklų montavimas. Sužinokite, ką atliekame.',
+    title: `Terasų įrengimo paslaugos | ${brand}`,
+    description: 'Medinių ir WPC terasų įrengimas, konstrukcijų, laiptų ir turėklų montavimas, senų terasų atnaujinimas ir priežiūra.',
   },
   materials: {
     path: '/terasu-tipai',
-    title: `Terasų tipai – impregnuota mediena, maumedis, termomediena, WPC | ${brand}`,
-    description:
-      'Palyginkite terasų medžiagas: impregnuotą medieną, maumedį, termomedieną ir WPC kompozitą. Privalumai, trūkumai, priežiūra ir lyginamoji lentelė.',
+    title: `Terasų medžiagos: mediena ir WPC lentos | ${brand}`,
+    description: 'Impregnuotos medienos, maumedžio, termomedienos ir WPC lentų palyginimas: išvaizda, priežiūra, atnaujinimas, kaina ir montavimas.',
   },
   projects: {
     path: '/atlikti-darbai',
-    title: `Atlikti darbai – medinių ir WPC terasų pavyzdžiai | ${brand}`,
-    description:
-      'Medinių terasų, WPC terasų ir terasų atnaujinimo pavyzdžiai: terasos su laiptais, pergolėmis, sodo terasos ir didelės lauko erdvės.',
+    title: `Terasų projektai | ${brand}`,
+    description: 'Medinių ir WPC terasų pavyzdžiai prie namo, mažame kieme, sklype su nuolydžiu ir atnaujinant seną terasą.',
   },
   about: {
     path: '/apie-mus',
-    title: `Apie mus – požiūris į kokybę ir darbą | ${brand}`,
-    description:
-      'Kaip dirbame: kruopšti konstrukcija, sąžiningai parinktos medžiagos, aiški komunikacija ir darbų perdavimas su priežiūros rekomendacijomis.',
+    title: `Apie mus | ${brand}`,
+    description: 'Kokius terasų įrengimo darbus atliekame, kam dirbame, kaip parenkame medžiagas ir ką suderiname prieš pradėdami montuoti.',
   },
   contact: {
     path: '/kontaktai',
-    title: `Kontaktai – užklausa terasos įrengimui | ${brand}`,
-    description:
-      'Susisiekite dėl terasos įrengimo ar renovacijos. Užpildykite užklausos formą – aptarsime jūsų terasą ir parengsime pasiūlymą.',
+    title: `Kontaktai ir užklausa | ${brand}`,
+    description: 'Pateikite užklausą dėl terasos įrengimo arba atnaujinimo. Telefonas, el. paštas, darbo laikas ir aptarnaujama teritorija.',
   },
   privacy: {
     path: '/privatumo-politika',
     title: `Privatumo politika | ${brand}`,
-    description: 'Kaip tvarkome per svetainės užklausos formą pateiktus asmens duomenis.',
+    description: 'Kokius duomenis įvedate užklausos formoje ir kas su jais daroma demonstracinėje svetainėje.',
   },
   advice: {
     path: '/patarimai',
-    title: `Patarimai – terasų priežiūra, medžiagos ir konstrukcija | ${brand}`,
-    description:
-      'Praktiniai patarimai apie terasas: kaip pasirinkti tarp medinės ir WPC terasos, kaip prižiūrėti medinę terasą ir kokį pagrindą rinktis.',
+    title: `Patarimai apie terasas | ${brand}`,
+    description: 'Medinės ir WPC terasos palyginimas, medinės terasos priežiūra pagal sezoną, terasos atramų parinkimas.',
   },
   planner: {
     path: '/terasos-planuokle',
-    title: `Terasos planuoklė – užklausa per 2 minutes | ${brand}`,
-    description:
-      'Atsakykite į kelis klausimus apie planuojamą terasą: darbų tipą, medžiagą, dydį ir papildomus elementus. Užklausą gausime su visa reikalinga informacija.',
+    title: `Terasos užklausa | ${brand}`,
+    description: 'Atsakykite į kelis klausimus apie planuojamą terasą. Atsakymai bus perkelti į užklausos formą, kur juos galėsite pakeisti.',
   },
 } satisfies Record<string, SeoEntry>
 
 export function projectSeo(slug: string): SeoEntry | undefined {
   const p = projects.find((x) => x.slug === slug)
-  if (!p) return undefined
-  return {
-    path: `/atlikti-darbai/${p.slug}`,
-    title: `${p.title} – ${p.material} | ${brand}`,
-    description: `${p.summary} Projekto tipas: ${p.type.toLowerCase()}. Demonstracinis projekto pavyzdys.`,
-  }
+  return p && { path: `/atlikti-darbai/${p.slug}`, title: `${p.title} | ${brand}`, description: `${p.visible.split('. ')[0]}. Terasos pavyzdys su iliustracine nuotrauka.` }
 }
 
 export function articleSeo(slug: string): SeoEntry | undefined {
   const a = articles.find((x) => x.slug === slug)
-  if (!a) return undefined
-  return { path: `/patarimai/${a.slug}`, title: `${a.title} | ${brand}`, description: a.excerpt }
+  return a && { path: `/patarimai/${a.slug}`, title: `${a.title} | ${brand}`, description: `${a.excerpt} Praktiniai patarimai planuojantiems arba jau turintiems terasą.` }
 }
 
-export const allSeoRoutes: SeoEntry[] = [
-  ...Object.values(seo),
-  ...projects.map((p) => projectSeo(p.slug)!),
-  ...articles.map((a) => articleSeo(a.slug)!),
-]
+export const allSeoRoutes: SeoEntry[] = [...Object.values(seo), ...projects.map((p) => projectSeo(p.slug)!), ...articles.map((a) => articleSeo(a.slug)!)]

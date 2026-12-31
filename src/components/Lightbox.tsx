@@ -1,8 +1,7 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useCallback, useEffect, useRef } from 'react'
-import { createPortal } from 'react-dom'
+import { useEffect, useRef } from 'react'
 import { images, type ImageKey } from '../data/images'
-import { gsap, useGSAP } from '../lib/motion'
+import { imageUrl } from './Img'
+import { Arrow } from './Ui'
 
 interface Props {
   items: ImageKey[]
@@ -10,135 +9,73 @@ interface Props {
   onChange: (i: number | null) => void
 }
 
-const base = import.meta.env.BASE_URL
-
-/** Nuotraukų peržiūra per visą ekraną: rodyklės, Escape, braukimas, fokusas lieka viduje. */
+/** Nuotraukos per visą ekraną. Naršyklės <dialog>: fokusas, Escape ir fono išjungimas – savaime. */
 export function Lightbox({ items, index, onChange }: Props) {
-  const ref = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  const returnFocus = useRef<HTMLElement | null>(null)
-  const touchX = useRef<number | null>(null)
+  const ref = useRef<HTMLDialogElement>(null)
+  const touch = useRef<number | null>(null)
   const open = index !== null
-  const count = items.length
-
-  const go = useCallback(
-    (d: number) => {
-      if (index === null) return
-      onChange((index + d + count) % count)
-    },
-    [index, count, onChange],
-  )
+  const many = items.length > 1
+  const go = (d: number) => index !== null && onChange((index + d + items.length) % items.length)
 
   useEffect(() => {
-    if (!open) return
-    returnFocus.current = document.activeElement as HTMLElement
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-    return () => {
-      document.body.style.overflow = overflow
-      returnFocus.current?.focus()
-    }
+    const d = ref.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+    document.documentElement.classList.toggle('overflow-hidden', open)
+    return () => document.documentElement.classList.remove('overflow-hidden')
   }, [open])
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onChange(null)
-      if (e.key === 'ArrowRight') go(1)
-      if (e.key === 'ArrowLeft') go(-1)
-      if (e.key === 'Tab' && ref.current) {
-        const f = Array.from(ref.current.querySelectorAll<HTMLElement>('button'))
-        const first = f[0]
-        const last = f[f.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open, go, onChange])
-
-  useGSAP(
-    () => {
-      if (!open) return
-      gsap.fromTo('[data-lb-img]', { autoAlpha: 0, scale: 0.97 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power3.out' })
-    },
-    { scope: ref, dependencies: [index], revertOnUpdate: true },
-  )
-
-  if (!open) return null
-  const name = items[index]
-  const img = images[name]
-
-  return createPortal(
-    <div
+  const name = items[index ?? 0]
+  const p = images[name]
+  const btn = 'grid h-12 w-12 place-items-center bg-paper text-ink hover:bg-larch'
+  return (
+    <dialog
       ref={ref}
-      role="dialog"
-      aria-modal="true"
       aria-label="Nuotraukų peržiūra"
-      className="fade-in fixed inset-0 z-[70] flex flex-col bg-ink/95 text-paper backdrop-blur-sm"
+      onClose={() => onChange(null)}
       onClick={(e) => e.target === e.currentTarget && onChange(null)}
-      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        if (touchX.current === null) return
-        const dx = e.changedTouches[0].clientX - touchX.current
-        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
-        touchX.current = null
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') go(1)
+        if (e.key === 'ArrowLeft') go(-1)
       }}
+      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - (touch.current ?? 0)
+        if (many && touch.current !== null && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
+        touch.current = null
+      }}
+      className="on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-ink text-paper backdrop:bg-ink"
     >
-      <div className="flex items-center justify-between px-4 py-4 sm:px-6">
-        <p className="text-sm tabular-nums text-paper/70" aria-live="polite">
-          {index + 1} / {count}
-        </p>
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={() => onChange(null)}
-          aria-label="Uždaryti peržiūrą"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
-        >
-          <X className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-6 sm:px-20" onClick={(e) => e.target === e.currentTarget && onChange(null)}>
-        <img
-          data-lb-img
-          key={name}
-          src={`${base}images/${name}-1600.webp`}
-          width={img.w}
-          height={img.h}
-          alt={img.alt}
-          className="max-h-full max-w-full rounded-[var(--radius-img)] object-contain"
-        />
-        {count > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Ankstesnė nuotrauka"
-              className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 sm:left-5"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Kita nuotrauka"
-              className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 sm:right-5"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </>
-        )}
-      </div>
-      <p className="px-6 pb-5 text-center text-sm text-paper/60">{img.alt}</p>
-    </div>,
-    document.body,
+      {open && (
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between gap-4 p-3 sm:px-6">
+            <p aria-live="polite">{many ? `Nuotrauka ${index + 1} iš ${items.length}` : 'Nuotrauka'}</p>
+            <div className="flex gap-2">
+              {many && (
+                <>
+                  <button type="button" onClick={() => go(-1)} aria-label="Ankstesnė nuotrauka" className={btn}>
+                    <Arrow back />
+                  </button>
+                  <button type="button" onClick={() => go(1)} aria-label="Kita nuotrauka" className={btn}>
+                    <Arrow />
+                  </button>
+                </>
+              )}
+              <button type="button" onClick={() => onChange(null)} aria-label="Uždaryti" className={btn}>
+                <svg viewBox="0 0 20 20" aria-hidden="true" className="h-5 w-5" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M3 3l14 14M17 3L3 17" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div className="grid min-h-0 flex-1 place-items-center px-3 sm:px-6">
+            {/* Kol kraunasi didelė, rodoma suliejusi peržiūra toje pačioje vietoje */}
+            <img key={name} src={imageUrl(name, 1600)} width={p.w} height={p.h} alt={p.alt} style={{ backgroundImage: `url(${p.blur})` }} className="max-h-full w-auto max-w-full bg-cover object-contain" />
+          </div>
+          <p className="p-4 text-center text-sm">{p.alt}</p>
+        </div>
+      )}
+    </dialog>
   )
 }

@@ -1,7 +1,9 @@
 # Terasų meistrai – svetainė
 
 Daugiapuslapė terasų įrengimo įmonės svetainė lietuvių kalba.
-React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router · GSAP (tik keli animuoti momentai) · Lucide ikonos.
+React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router.
+
+Dizaino sprendimai: [DESIGN.md](DESIGN.md) · tekstai: [TEKSTU-AUDITAS.md](TEKSTU-AUDITAS.md) · problemos: [PROBLEMU-REGISTRAS.md](PROBLEMU-REGISTRAS.md)
 
 > **Svarbu.** „Terasų meistrai“ – išgalvota įmonė. Kontaktai, darbo zona ir projektai yra **pavyzdiniai**,
 > o užklausos forma veikia **demonstraciniu režimu**, kol neprijungiamas siuntimo servisas. Prieš paleidžiant
@@ -19,87 +21,63 @@ npm run dev          # http://localhost:5173
 npm run build        # gamybinė versija į dist/
 npm run preview      # peržiūrėti dist/ versiją
 npm run lint         # oxlint patikra
+npm run gate         # tarpinė patikra (testai, prieinamumas)
+npm run gate:final   # galutinė patikra: build, Chromium ir WebKit, Lighthouse
 ```
 
 ## 2. Struktūra
 
 ```
-public/
-  images/            optimizuotos WebP nuotraukos (<raktas>-800.webp, <raktas>-1600.webp)
-  favicon.svg, _redirects (Netlify)
-src/
-  data/              VISAS turinys ir nustatymai
-    site.ts          įmonės kontaktai, darbo laikas, darbo zona, svetainės URL
-    services.ts      paslaugos
-    materials.ts     medžiagos, lyginamoji lentelė ir palyginimas pagal priežiūrą, saulę ir pojūtį basomis (materialFeel)
-    projects.ts      DEMONSTRACINIAI projektai (pažymėti DEMO_PROJECTS / demo: true)
-    situations.ts    situacijos (prie namo, mažas kiemas, nuolydis, atnaujinimas) – darbų grupavimas
-    faq.ts           dažnai užduodami klausimai (DUK)
-    articles.ts      patarimų straipsniai (/patarimai)
-    content.ts       navigacija, darbų eigos žingsniai
-    images.ts        nuotraukų registras (matmenys, alt tekstai lietuviškai, šaltinis)
-    seo.ts           puslapių pavadinimai ir aprašymai
-  components/        Header, Footer, QuoteForm, Img, PageHero, ProcessSteps ir kt.
-  pages/             Home, Services, Materials, Projects, ProjectDetail, About, Contact, Privacy, NotFound
-  lib/               validation.ts (formos taisyklės), motion.ts (GSAP registracija)
-vite.config.ts       build: statinės SEO žymos kiekvienam puslapiui, sitemap.xml, robots.txt, 404.html
+src/data/        visas turinys
+  site.ts        kontaktai, darbo laikas, teritorija, svetainės adresas
+  services.ts    šešios paslaugos
+  materials.ts   keturios medžiagos ir palyginimo eilutės
+  projects.ts    projektai (dabar pavyzdiniai)
+  situations.ts  projektų filtro situacijos
+  faq.ts         klausimai pagal puslapius
+  articles.ts    patarimai
+  content.ts     meniu, užsakymo eiga, kainos dalys, konstrukcijos dalys
+  photos.json    nuotraukos: aprašas, matmenys, šaltinis
+  seo.ts         puslapių pavadinimai ir aprašymai
+src/lib/         enquiry.ts (užklausos pasirinkimai adrese), validation.ts, flip.ts
+src/components/  Header, Footer, QuoteForm, DeckDrawing, ProjectTile, Price ir kt.
+src/pages/       puslapiai
+tests/           Playwright testai
 ```
 
-Maršrutai: `/`, `/paslaugos`, `/terasu-tipai`, `/atlikti-darbai`, `/atlikti-darbai/:projektas`, `/apie-mus`,
-`/patarimai`, `/patarimai/:straipsnis`, `/terasos-planuokle`, `/kontaktai`, `/privatumo-politika`, kiti – 404 puslapis.
-
-### Funkcijos
-
-- **Terasos planuoklė** (`src/pages/Planner.tsx`) – 5 žingsnių klausimynas (darbai, medžiaga, plotas ir aukštis,
-  papildomi elementai, laikas). Pabaigoje atsakymai perkeliami į užklausos formą kontaktų puslapyje. Kainos
-  neskaičiuoja.
-- **DUK** – `src/data/faq.ts`, rodoma pagrindiniame ir paslaugų puslapiuose (su FAQPage struktūriniais duomenimis).
-- **Patarimai** – straipsniai `src/data/articles.ts`; nauji automatiškai patenka į sitemap.
-- **Nuotraukų peržiūra** projektų puslapiuose (rodyklės, Escape, braukimas).
-- **Mobili veiksmų juosta** (Skambinti / Gauti pasiūlymą) telefonuose.
-
-### Animacijos
-
-GSAP (`src/components/PageReveal.tsx`): elementams pridėkite `data-reveal` (iškyla), `data-reveal="img"`
-(nuotrauka atsiveria), `data-split` (antraštės žodžiai iškyla po vieną) arba `data-parallax`. Pagrindiniame
-puslapyje – skaidrių hero, bėganti juosta ir kompiuteryje prisegama horizontali projektų galerija. Pasirinkus
-„sumažinti judesį“ animacijos išjungiamos.
+Užklausos pasirinkimai (projektas, lentos, plotas) laikomi tik puslapio adrese, todėl veikia „Atgal“ ir puslapio
+perkrovimas. Vardo ir kontaktų adrese nėra.
 
 ## 3. Įmonės informacijos keitimas
 
 Atidarykite `src/data/site.ts`:
 
-- `phone`, `phoneHref`, `email`, `address`, `hours`, `regionSummary`, `serviceArea` – įrašykite tikrus duomenis;
-- `url` – tikras domenas (naudojamas canonical, Open Graph, sitemap);
-- `isPlaceholder: false` – paslėps žymas „Pavyzdiniai kontaktiniai duomenys“.
+- `phone`, `phoneHref`, `email`, `hours`, `region`, `serviceArea` – tikri duomenys;
+- `url` – tikras domenas (canonical, Open Graph, sitemap);
+- `isPlaceholder: false` – paslepia žymas „pavyzdinis“.
 
-Tekstai puslapiuose yra `src/pages/*.tsx`, paslaugos ir medžiagos – `src/data/`. Privatumo politikos šablone
-(`src/pages/Privacy.tsx`) užpildykite laukus laužtiniuose skliaustuose `[...]`.
+Jei kainos rėžiai nebereikalingi arba turite savo, pakeiskite `marketPrice` faile `content.ts`.
+
+Tekstai puslapiuose yra `src/pages/*.tsx`, paslaugos ir medžiagos – `src/data/`. Privatumo politika
+(`src/pages/Privacy.tsx`) aprašo demonstracinę svetainę – prijungus formą ją reikia perrašyti.
 
 ## 4. Nuotraukų keitimas
 
 Visos dabartinės nuotraukos – iliustracinės, iš [Unsplash](https://unsplash.com/license) (nemokamos komercinei
-veiklai, autoriaus nurodyti nebūtina). Jų ID nurodyti `src/data/images.ts` (`unsplash` laukas).
+veiklai, autoriaus nurodyti nebūtina). Jų ID nurodyti `src/data/photos.json` (`unsplash` laukas).
 Jos **nėra** įmonės darbai, todėl prieš paleidžiant rekomenduojama naudoti savo objektų nuotraukas.
 
-**Greičiausias būdas** – pakeisti failus tais pačiais pavadinimais:
+1. Originalą (bent 1600 px pločio) įdėkite į `.qa/orig/<raktas>.jpg`.
+2. `src/data/photos.json` pridėkite arba pataisykite įrašą su lietuvišku `alt`.
+3. Paleiskite `npm run img` – bus sukurtos AVIF ir WebP versijos.
 
-1. Paruoškite nuotrauką dviem pločiais: ~800 px ir ~1600 px (WebP, kokybė ~70).
-   Pvz., su [Squoosh](https://squoosh.app) arba `cwebp -q 70 -resize 1600 0 foto.jpg -o pergola-1600.webp`.
-2. Įkelkite į `public/images/` kaip `<raktas>-800.webp` ir `<raktas>-1600.webp`.
-3. `src/data/images.ts` atnaujinkite `w`, `h` (1600 px versijos matmenys) ir `alt` tekstą.
-
-**Nauja nuotrauka** – pridėkite naują įrašą į `images.ts` ir naudokite jo raktą turinyje (pvz., projekto `images`).
 Socialinių tinklų paveikslėlis – `public/images/og-image.jpg` (1200×630).
 
 ## 5. Projektų (atliktų darbų) keitimas
 
-`src/data/projects.ts`: pakeiskite demonstracinius įrašus tikrais projektais. Kiekvienas projektas turi
-`slug` (URL dalis), `title`, `material`, `type`, `area`, `duration` (darbų trukmė), `situation` (situacija), `solution` (trumpas sprendimo aprašymas), `tags` (`medines` / `wpc` / `atnaujinimas` – filtrai),
-aprašymą, darbų sąrašą ir nuotraukų raktus. Kai neliks demonstracinių projektų, nustatykite
-`DEMO_PROJECTS = false`, o `Project` tipe pašalinkite `demo: true` ir su juo susijusias „Pavyzdys“ /
-„Demonstracinis projektas“ žymas (`ProjectCard.tsx`, `ProjectDetail.tsx`, `Home.tsx`).
-Puslapiai, sitemap ir SEO žymos naujiems projektams sugeneruojami automatiškai.
+`src/data/projects.ts`: pakeiskite pavyzdinius įrašus tikrais. `visible` – kas matoma nuotraukoje, `scenario` –
+kaip įrengta. Pakeitus visus projektus nustatykite `DEMO_PROJECTS = false` – pastabos apie pavyzdžius dings.
+Puslapiai, sitemap ir paieškos žymos sukuriami automatiškai.
 
 ## 6. Užklausos formos prijungimas
 
@@ -115,12 +93,10 @@ Forma siunčia JSON `POST` užklausą į adresą iš `VITE_FORM_ENDPOINT`. Su [F
    ```
 3. Talpinimo platformoje (Netlify / Vercel / GitHub Actions secrets) nurodykite tą patį kintamąjį ir perkurkite svetainę.
 
-Siunčiami laukai: `vardas`, `telefonas`, `el_pastas`, `miestas`, `terasos_tipas`, `plotas_m2`, `informacija`,
-`_subject`. Tinka ir kiti servisai, priimantys JSON (Getform, Basin, savas API ar serverless funkcija, siunčianti
-laišką per Resend / SendGrid / SMTP) – jei reikia kitokio formato, keiskite `onSubmit` faile
-`src/components/QuoteForm.tsx`.
+Siunčiami laukai: `vardas`, `telefonas` arba `email`, `vieta`, `danga`, `plotas_m2`, `zinute` ir pasirinkimai iš
+projekto ar klausimų. Tinka bet kuris servisas, priimantis JSON. Serveryje laukus būtina patikrinti dar kartą.
 
-Apsauga nuo šlamšto: paslėptas laukas `_gotcha` (Formspree jį atpažįsta), minimalus pildymo laikas (2,5 s),
+Apsauga nuo šlamšto: paslėptas laukas `_gotcha` (Formspree jį atpažįsta), 
 kliento pusės validacija. Esant dideliam šlamšto kiekiui, įjunkite servisų siūlomą apsaugą
 (pvz., Formspree reCAPTCHA / Cloudflare Turnstile) – tada atnaujinkite privatumo politiką.
 
@@ -150,7 +126,7 @@ GitHub Pages, o `404.html` naudojamas nežinomiems adresams.
 - **Puslapiai iš anksto sugeneruoti (SSG):** `npm run build` kiekvieną maršrutą atvaizduoja į pilną HTML
   (`src/entry-server.tsx`, `scripts/prerender.mjs`). Turinys matomas ir be JavaScript – paieškos sistemoms,
   AI įrankiams ir nuorodų peržiūroms. Naršyklėje React šį HTML tik „pažadina“ (hydrate). Kode, kuris vykdomas
-  atvaizduojant, nenaudokite `window` ar `document` – tik `useEffect` viduje arba per `src/lib/browser.ts`.
+  atvaizduojant, nenaudokite `window` ar `document` – tik `useEffect` viduje.
 - Unikalūs `<title>`, `meta description`, canonical ir Open Graph – `src/data/seo.ts`, statiškai įrašomi į kiekvieno
   maršruto HTML build metu ir atnaujinami naršant.
 - `sitemap.xml` ir `robots.txt` generuojami automatiškai (`vite.config.ts`).
@@ -176,5 +152,5 @@ formos klaidos susietos su laukais (`aria-describedby`). Animacijos išjungiamos
 - [ ] `VITE_FORM_ENDPOINT` nustatytas ir išbandytas tikru pateikimu
 - [ ] Demonstraciniai projektai pakeisti tikrais, `DEMO_PROJECTS = false`
 - [ ] Nuotraukos pakeistos savomis (ypač projektų)
-- [ ] Privatumo politikos `[...]` laukai užpildyti
+- [ ] Privatumo politika perrašyta pagal tikrą duomenų tvarkymą
 - [ ] `VITE_SITE_URL` nustatytas talpinimo platformoje

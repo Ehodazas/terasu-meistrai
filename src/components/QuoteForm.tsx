@@ -1,467 +1,303 @@
-import { AlertCircle, Check, Info, Loader2 } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { site } from '../data/site'
-import {
-  emptyQuote,
-  MESSAGE_MAX,
-  normalizePhone,
-  validateAll,
-  validateField,
-  type QuoteErrors,
-  type QuoteValues,
-  type TerraceType,
-} from '../lib/validation'
+import { getProject } from '../data/projects'
+import { covers, enquiryQuery, enquiryRows, readEnquiry, type Cover, type Enquiry } from '../lib/enquiry'
+import { MESSAGE_MAX, parseArea, validateQuote, type QuoteErrors, type QuoteValues } from '../lib/validation'
 
 /**
- * Užklausos siuntimo adresas. Jei nenurodytas – forma veikia demonstraciniu
- * režimu ir NIEKO NESIUNČIA. Žr. README „Formos prijungimas“.
+ * Siuntimo adresas: VITE_FORM_ENDPOINT arba <meta name="form-endpoint" content="…">.
+ * Nenurodžius forma demonstracinė: patikrina laukus, bet nieko nesiunčia (README 6 skyrius).
  */
-const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT as string | undefined
-/** Minimalus laikas (ms) nuo formos atvaizdavimo iki pateikimo – paprasta apsauga nuo robotų. */
-const MIN_FILL_TIME = 2500
+const endpoint = () => import.meta.env.VITE_FORM_ENDPOINT || document.querySelector<HTMLMetaElement>('meta[name="form-endpoint"]')?.content || ''
 
-type Status = 'idle' | 'submitting' | 'success' | 'error' | 'demo' | 'too-fast'
+const empty: QuoteValues = { name: '', contactBy: 'telefonas', phone: '', email: '', city: '', cover: '', area: '', areaUnknown: false, message: '', consent: false }
 
-const typeOptions: { value: TerraceType; label: string; hint: string }[] = [
-  { value: 'medine', label: 'Medinė', hint: 'Pušis, maumedis, termomediena' },
-  { value: 'wpc', label: 'WPC', hint: 'Kompozitinės lentos' },
-  { value: 'neapsisprendziau', label: 'Dar neapsisprendžiau', hint: 'Patarsime' },
-]
+/** Kol skirtukas atidarytas, įvesti kontaktai išlieka pereinant į kitą projektą. Naršyklėje nesaugoma. */
+let draft: QuoteValues | null = null
 
-const fieldOrder: (keyof QuoteValues)[] = ['name', 'phone', 'email', 'city', 'type', 'area', 'message', 'consent']
+const fromEnquiry = (e: Enquiry) => ({ cover: e.cover ?? ('' as const), area: e.area ? String(e.area).replace('.', ',') : '', areaUnknown: false })
 
-export function QuoteForm({ defaultType, initial }: { defaultType?: TerraceType; initial?: Partial<QuoteValues> }) {
-  const uid = useId()
-  const id = (k: string) => `${uid}-${k}`
-  const [values, setValues] = useState<QuoteValues>({ ...emptyQuote, type: defaultType ?? '', ...initial })
+type Status = 'idle' | 'sending' | 'sent' | 'demo' | 'error'
+
+export function QuoteForm() {
+  const { key, search } = useLocation()
+  const navigate = useNavigate()
+  const enquiry = readEnquiry(new URLSearchParams(search))
+  const id = useId()
+  const [v, setV] = useState<QuoteValues>(() => ({ ...(draft ?? empty), ...fromEnquiry(enquiry) }))
   const [errors, setErrors] = useState<QuoteErrors>({})
-  const [touched, setTouched] = useState<Partial<Record<keyof QuoteValues, boolean>>>({})
   const [status, setStatus] = useState<Status>('idle')
-  const mountedAt = useRef(0)
-  const honeypot = useRef<HTMLInputElement>(null)
-  const formRef = useRef<HTMLFormElement>(null)
-  const statusRef = useRef<HTMLDivElement>(null)
+  const form = useRef<HTMLFormElement>(null)
+  const result = useRef<HTMLDivElement>(null)
+  // Būsena atsinaujina tik po perpiešimo, todėl greitus pakartotinius paspaudimus sustabdo ref
+  const busy = useRef(false)
+  const trap = useRef<HTMLInputElement>(null)
+
+  // Atėjus iš kito projekto ar grįžus „Atgal“ danga ir plotas atnaujinami pagal adresą, kontaktai lieka
+  const [seen, setSeen] = useState({ key, search })
+  if (seen.key !== key) {
+    setSeen({ key, search })
+    if (seen.search !== search) {
+      setV((x) => ({ ...x, ...fromEnquiry(enquiry) }))
+      setStatus('idle')
+    }
+  }
 
   useEffect(() => {
-    mountedAt.current = Date.now()
-  }, [])
-
+    draft = v
+  }, [v])
   useEffect(() => {
-    if (status !== 'idle' && status !== 'submitting') statusRef.current?.focus()
+    if (status === 'sent' || status === 'demo' || status === 'error') result.current?.focus()
   }, [status])
 
-  const update = <K extends keyof QuoteValues>(key: K, value: QuoteValues[K]) => {
-    const next = { ...values, [key]: value }
-    setValues(next)
-    if (touched[key] || errors[key]) setErrors((e) => ({ ...e, [key]: validateField(key, next) }))
-    if (status === 'demo' || status === 'error' || status === 'too-fast') setStatus('idle')
+  const set = <K extends keyof QuoteValues>(k: K, value: QuoteValues[K]) => {
+    const next = { ...v, [k]: value }
+    setV(next)
+    if (errors[k]) setErrors((e) => ({ ...e, [k]: validateQuote(next)[k] }))
+    if (status === 'error') setStatus('idle')
+  }
+  const check = (k: keyof QuoteValues) => () => v[k] && setErrors((e) => ({ ...e, [k]: validateQuote(v)[k] }))
+
+  /** Keičia perkeltus pasirinkimus adrese, nepridėdama naujo įrašo naršyklės istorijoje. */
+  const drop = (k: keyof Enquiry | 'all') => {
+    const example = getProject(enquiry.project)?.area
+    const kept: Enquiry = k === 'all' ? {} : { ...enquiry, cover: v.cover || undefined, area: v.areaUnknown ? undefined : parseArea(v.area) || undefined, [k]: undefined }
+    // Pavyzdinis projekto plotas pašalinamas kartu su projektu
+    if (k === 'project' && kept.area === example) kept.area = undefined
+    navigate(`/kontaktai${enquiryQuery(kept)}`, { replace: true, preventScrollReset: true })
   }
 
-  const onText = (key: 'name' | 'phone' | 'email' | 'city' | 'area' | 'message') => (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => update(key, e.target.value)
+  const rows = enquiryRows(enquiry)
 
-  const onBlur = (key: keyof QuoteValues) => () => {
-    setTouched((t) => ({ ...t, [key]: true }))
-    setErrors((e) => ({ ...e, [key]: validateField(key, values) }))
-  }
-
-  const onSubmit = async (e: FormEvent) => {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault()
-    const found = validateAll(values)
+    if (busy.current) return
+    const found = validateQuote(v)
     setErrors(found)
-    setTouched(Object.fromEntries(fieldOrder.map((k) => [k, true])))
-    const firstInvalid = fieldOrder.find((k) => found[k])
-    if (firstInvalid) {
-      const el = formRef.current?.querySelector<HTMLElement>(`[data-field="${firstInvalid}"]`)
-      el?.focus()
+    const first = (Object.keys(empty) as (keyof QuoteValues)[]).find((k) => found[k])
+    if (first) {
+      form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
-    // Užpildytas paslėptas laukas – greičiausiai robotas. Nieko nesiunčiame.
-    if (honeypot.current?.value) return
-    if (Date.now() - mountedAt.current < MIN_FILL_TIME) {
-      setStatus('too-fast')
-      return
-    }
-    if (!ENDPOINT) {
-      setStatus('demo')
-      return
-    }
+    if (trap.current?.value) return
+    const url = endpoint()
+    if (!url) return setStatus('demo')
 
-    setStatus('submitting')
+    busy.current = true
+    setStatus('sending')
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
-          vardas: values.name.trim(),
-          telefonas: normalizePhone(values.phone),
-          el_pastas: values.email.trim(),
-          miestas: values.city.trim(),
-          terasos_tipas: typeOptions.find((o) => o.value === values.type)?.label,
-          plotas_m2: values.area.trim(),
-          informacija: values.message.trim(),
-          _subject: `Nauja užklausa: ${values.name.trim()}, ${values.city.trim()}`,
+          vardas: v.name.trim(),
+          ...(v.contactBy === 'telefonas' ? { telefonas: v.phone.trim() } : { email: v.email.trim() }),
+          vieta: v.city.trim(),
+          danga: v.cover ? covers[v.cover] : '',
+          plotas_m2: v.areaUnknown ? 'nežino' : v.area.trim(),
+          ...Object.fromEntries(rows.map((r) => [r.label, r.value])),
+          zinute: v.message.trim(),
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
-      setStatus('success')
-      setValues({ ...emptyQuote })
-      setTouched({})
-      setErrors({})
+      draft = null
+      setStatus('sent')
     } catch {
       setStatus('error')
+    } finally {
+      busy.current = false
     }
   }
 
-  const err = (k: keyof QuoteValues) => (touched[k] ? errors[k] : undefined)
-  const describedBy = (k: keyof QuoteValues, extra?: string) =>
-    [err(k) ? id(`${k}-err`) : null, extra].filter(Boolean).join(' ') || undefined
-
-  if (status === 'success') {
+  if (status === 'sent' || status === 'demo') {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[var(--radius-card)] border border-forest/25 bg-white p-8 outline-none sm:p-10">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-forest text-paper">
-          <Check className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <h3 className="mt-6 text-2xl font-medium">Ačiū, užklausa gauta</h3>
-        <p className="mt-3 leading-relaxed text-ink-2">
-          Susisieksime su jumis artimiausiomis darbo dienomis, kad aptartume terasą ir suderintume apžiūros laiką.
+      <div ref={result} tabIndex={-1} role="status" data-testid="form-result" className="border-l-8 border-larch bg-white p-6 outline-none sm:p-9">
+        <h3>{status === 'sent' ? 'Užklausą gavome' : 'Forma užpildyta, bet užklausa neišsiųsta'}</h3>
+        <p className="mt-3 max-w-[56ch]">
+          {status === 'sent'
+            ? `Susisieksime ${v.contactBy === 'telefonas' ? `telefonu ${v.phone}` : `el. paštu ${v.email}`}.`
+            : 'Tai demonstracinė svetainė, todėl duomenys niekur neperduodami. Tikroje svetainėje čia matytumėte patvirtinimą, kad užklausa gauta.'}
         </p>
         <button
           type="button"
-          onClick={() => setStatus('idle')}
-          className="mt-6 min-h-11 font-medium text-forest underline underline-offset-4"
+          className="link mt-3"
+          onClick={() => {
+            if (status === 'sent') setV({ ...empty })
+            setStatus('idle')
+          }}
         >
-          Pateikti kitą užklausą
+          {status === 'sent' ? 'Rašyti kitą užklausą' : 'Grįžti į formą'}
         </button>
       </div>
     )
   }
 
+  const f = (k: keyof QuoteValues) => ({ id: `${id}${k}`, name: k, 'aria-invalid': errors[k] ? true : undefined, 'aria-describedby': errors[k] ? `${id}${k}-e` : undefined })
+  const err = (k: keyof QuoteValues) =>
+    errors[k] && (
+      <p id={`${id}${k}-e`} data-testid="form-error" className="mt-1.5 text-sm font-semibold text-error">
+        {errors[k]}
+      </p>
+    )
+  const label = (k: keyof QuoteValues, text: ReactNode, optional = false) => (
+    <label htmlFor={`${id}${k}`} className="mb-1.5 block font-semibold">
+      {text} {optional && <span className="font-normal text-ink-2">(neprivaloma)</span>}
+    </label>
+  )
+
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} className="relative rounded-[var(--radius-card)] bg-white p-6 sm:p-9" aria-describedby={id('req')}>
-      {!ENDPOINT && (
-        <div className="mb-7 flex gap-3 border-l-2 border-wood bg-paper-2 px-4 py-3 text-sm leading-relaxed text-ink-2">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-wood-dark" aria-hidden="true" />
-          <p>
-            <strong className="font-semibold text-ink">Demonstracinė forma.</strong> Užklausos siuntimo paslauga dar
-            neprijungta, todėl duomenys niekur nesiunčiami.
+    <form ref={form} noValidate onSubmit={onSubmit} data-testid="contact-form" className="grid gap-6 bg-lichen p-5 sm:p-8">
+      {!import.meta.env.VITE_FORM_ENDPOINT && (
+        <p data-testid="demo-note" className="border-l-4 border-larch pl-4 text-sm">
+          Demonstracinė forma: laukai tikrinami, bet užklausa niekur nesiunčiama.
+        </p>
+      )}
+
+      {rows.length > 0 && (
+        <section aria-labelledby={`${id}ctx`} data-testid="enquiry-context" className="bg-paper p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-5">
+            <h3 id={`${id}ctx`} className="!text-lg">
+              {enquiry.project ? 'Užklausa pagal projektą' : 'Jūsų pasirinkimai'}
+            </h3>
+            <button type="button" onClick={() => drop('all')} className="min-h-11 text-sm underline underline-offset-4">
+              Išvalyti viską
+            </button>
+          </div>
+          <dl className="mt-1 border-t border-line">
+            {rows.map((r) => (
+              <div key={r.key} className="grid grid-cols-[1fr_auto] items-center gap-x-3 border-b border-line sm:grid-cols-[11rem_1fr_auto]">
+                <dt className="pt-2 text-sm text-ink-2 sm:py-2">{r.label}</dt>
+                <dd className="col-start-1 pb-2 font-semibold sm:col-start-2 sm:py-2">{r.value}</dd>
+                <dd className="col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1">
+                  <button type="button" onClick={() => drop(r.key)} aria-label={`Pašalinti: ${r.label}`} className="min-h-11 text-sm underline underline-offset-4">
+                    Pašalinti
+                  </button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <div>
+        {label('name', 'Vardas')}
+        <input {...f('name')} value={v.name} onChange={(e) => set('name', e.target.value)} onBlur={check('name')} autoComplete="given-name" className="field" />
+        {err('name')}
+      </div>
+
+      <fieldset>
+        <legend className="mb-1.5 font-semibold">Kaip su jumis susisiekti?</legend>
+        <div className="flex gap-6">
+          {(['telefonas', 'pastas'] as const).map((c) => (
+            <label key={c} className="flex min-h-11 items-center gap-2.5">
+              <input type="radio" name="contactBy" value={c} checked={v.contactBy === c} onChange={() => set('contactBy', c)} className="h-5 w-5 accent-ink" />
+              {c === 'telefonas' ? 'Telefonu' : 'El. paštu'}
+            </label>
+          ))}
+        </div>
+        {v.contactBy === 'telefonas' ? (
+          <div className="mt-1">
+            <label htmlFor={`${id}phone`} className="sr-only">
+              Telefono numeris
+            </label>
+            <input {...f('phone')} type="tel" value={v.phone} onChange={(e) => set('phone', e.target.value)} onBlur={check('phone')} autoComplete="tel" placeholder="+370 6…" className="field" />
+            {err('phone')}
+          </div>
+        ) : (
+          <div className="mt-1">
+            <label htmlFor={`${id}email`} className="sr-only">
+              El. pašto adresas
+            </label>
+            <input {...f('email')} type="email" value={v.email} onChange={(e) => set('email', e.target.value)} onBlur={check('email')} autoComplete="email" placeholder="vardas@gmail.com" className="field" />
+            {err('email')}
+          </div>
+        )}
+      </fieldset>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          {label('cover', 'Terasos lentos', true)}
+          <select {...f('cover')} value={v.cover} onChange={(e) => set('cover', e.target.value as Cover | '')} className="field">
+            <option value="">Nepasirinkta</option>
+            {Object.entries(covers).map(([k, t]) => (
+              <option key={k} value={k}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          {label('city', 'Miestas arba rajonas', true)}
+          <input {...f('city')} value={v.city} onChange={(e) => set('city', e.target.value)} autoComplete="address-level2" className="field" />
+        </div>
+      </div>
+
+      <div>
+        {label('area', 'Apytikslis plotas, m²', true)}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <input
+            {...f('area')}
+            inputMode="decimal"
+            value={v.areaUnknown ? '' : v.area}
+            disabled={v.areaUnknown}
+            onChange={(e) => set('area', e.target.value)}
+            onBlur={check('area')}
+            className="field !w-32 disabled:bg-lichen"
+          />
+          <label className="flex min-h-11 items-center gap-2.5">
+            <input type="checkbox" name="areaUnknown" checked={v.areaUnknown} onChange={(e) => set('areaUnknown', e.target.checked)} className="h-5 w-5 accent-ink" />
+            Ploto dar nežinau
+          </label>
+        </div>
+        {enquiry.project && !v.areaUnknown && v.area && parseArea(v.area) === getProject(enquiry.project)?.area && (
+          <p data-testid="area-hint" className="mt-1.5 text-sm text-ink-2">
+            Tai pavyzdinio projekto plotas. Įrašykite savo terasos plotą.
           </p>
+        )}
+        {err('area')}
+      </div>
+
+      <div>
+        {label('message', 'Žinutė', true)}
+        <textarea
+          {...f('message')}
+          rows={4}
+          maxLength={MESSAGE_MAX}
+          value={v.message}
+          onChange={(e) => set('message', e.target.value)}
+          placeholder="Kur bus terasa, koks jos aukštis, ar reikia laiptų"
+          className="field py-3"
+        />
+      </div>
+
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <input ref={trap} name="_gotcha" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <div>
+        <label className="flex items-start gap-3">
+          <input {...f('consent')} type="checkbox" checked={v.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-ink" />
+          <span>
+            Sutinku, kad mano duomenys būtų naudojami atsakyti į užklausą.{' '}
+            <Link to="/privatumo-politika" className="underline">
+              Privatumo politika
+            </Link>
+          </span>
+        </label>
+        {err('consent')}
+      </div>
+
+      {status === 'error' && (
+        <div ref={result} tabIndex={-1} role="alert" data-testid="form-alert" className="border-l-4 border-error bg-paper p-4 outline-none">
+          <strong>Užklausos išsiųsti nepavyko.</strong> Įvesti duomenys išliko. Bandykite dar kartą arba skambinkite {site.phone}.
         </div>
       )}
 
-      <p id={id('req')} className="mb-6 text-sm text-muted">
-        Laukai, pažymėti <span className="text-wood-dark">*</span>, yra privalomi.
-      </p>
-
-      <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-        <Field label="Vardas" required htmlFor={id('name')} error={err('name')} errorId={id('name-err')}>
-          <input
-            id={id('name')}
-            data-field="name"
-            name="name"
-            type="text"
-            autoComplete="given-name"
-            value={values.name}
-            onChange={onText('name')}
-            onBlur={onBlur('name')}
-            aria-invalid={!!err('name')}
-            aria-describedby={describedBy('name')}
-            aria-required="true"
-            className={inputClass(!!err('name'))}
-          />
-        </Field>
-
-        <Field label="Telefono numeris" required htmlFor={id('phone')} error={err('phone')} errorId={id('phone-err')}>
-          <input
-            id={id('phone')}
-            data-field="phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="+370 6__ _____"
-            value={values.phone}
-            onChange={onText('phone')}
-            onBlur={onBlur('phone')}
-            aria-invalid={!!err('phone')}
-            aria-describedby={describedBy('phone')}
-            aria-required="true"
-            className={inputClass(!!err('phone'))}
-          />
-        </Field>
-
-        <Field label="El. paštas" htmlFor={id('email')} error={err('email')} errorId={id('email-err')}>
-          <input
-            id={id('email')}
-            data-field="email"
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            value={values.email}
-            onChange={onText('email')}
-            onBlur={onBlur('email')}
-            aria-invalid={!!err('email')}
-            aria-describedby={describedBy('email')}
-            className={inputClass(!!err('email'))}
-          />
-        </Field>
-
-        <Field label="Miestas / rajonas" required htmlFor={id('city')} error={err('city')} errorId={id('city-err')}>
-          <input
-            id={id('city')}
-            data-field="city"
-            name="city"
-            type="text"
-            autoComplete="address-level2"
-            value={values.city}
-            onChange={onText('city')}
-            onBlur={onBlur('city')}
-            aria-invalid={!!err('city')}
-            aria-describedby={describedBy('city')}
-            aria-required="true"
-            className={inputClass(!!err('city'))}
-          />
-        </Field>
-
-        <fieldset className="sm:col-span-2" aria-describedby={err('type') ? id('type-err') : undefined}>
-          <legend className="mb-2 text-sm font-medium text-ink">
-            Terasos tipas <span className="text-wood-dark" aria-hidden="true">*</span>
-            <span className="sr-only">(privalomas)</span>
-          </legend>
-          <div className="grid gap-2 sm:grid-cols-3">
-            {typeOptions.map((o, i) => {
-              const checked = values.type === o.value
-              return (
-                <label
-                  key={o.value}
-                  className={`relative flex min-h-[64px] cursor-pointer flex-col rounded-xl justify-center border px-4 py-3 transition-colors duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-wood ${
-                    checked ? 'border-forest bg-forest/[0.06]' : err('type') ? 'border-error/60' : 'border-line hover:border-ink/40'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name={id('type')}
-                    value={o.value}
-                    checked={checked}
-                    data-field={i === 0 ? 'type' : undefined}
-                    onChange={() => {
-                      update('type', o.value)
-                      setTouched((t) => ({ ...t, type: true }))
-                      setErrors((e) => ({ ...e, type: undefined }))
-                    }}
-                    className="sr-only"
-                  />
-                  <span className="flex items-center justify-between gap-2 font-medium">
-                    {o.label}
-                    <span
-                      aria-hidden="true"
-                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                        checked ? 'border-forest' : 'border-ink/30'
-                      }`}
-                    >
-                      {checked && <span className="h-2 w-2 rounded-full bg-forest" />}
-                    </span>
-                  </span>
-                  <span className="mt-0.5 text-[0.8125rem] text-muted">{o.hint}</span>
-                </label>
-              )
-            })}
-          </div>
-          {err('type') && <ErrorText id={id('type-err')}>{err('type')}</ErrorText>}
-        </fieldset>
-
-        <Field
-          label="Apytikslis terasos plotas (m²)"
-          htmlFor={id('area')}
-          error={err('area')}
-          errorId={id('area-err')}
-          className="sm:col-span-2 sm:max-w-[50%] sm:pr-2.5"
-        >
-          <input
-            id={id('area')}
-            data-field="area"
-            name="area"
-            type="text"
-            inputMode="decimal"
-            placeholder="pvz., 30"
-            value={values.area}
-            onChange={onText('area')}
-            onBlur={onBlur('area')}
-            aria-invalid={!!err('area')}
-            aria-describedby={describedBy('area')}
-            className={inputClass(!!err('area'))}
-          />
-        </Field>
-
-        <Field
-          label="Papildoma informacija"
-          htmlFor={id('message')}
-          error={err('message')}
-          errorId={id('message-err')}
-          className="sm:col-span-2"
-        >
-          <textarea
-            id={id('message')}
-            data-field="message"
-            name="message"
-            rows={5}
-            maxLength={MESSAGE_MAX}
-            placeholder="Pvz., terasos vieta, aukštis nuo žemės, ar reikia laiptų, pageidaujamas laikas."
-            value={values.message}
-            onChange={onText('message')}
-            onBlur={onBlur('message')}
-            aria-invalid={!!err('message')}
-            aria-describedby={describedBy('message', id('message-count'))}
-            className={`${inputClass(!!err('message'))} min-h-[132px] resize-y py-3`}
-          />
-          <span id={id('message-count')} className="mt-1.5 block text-right text-xs text-muted">
-            {values.message.length} / {MESSAGE_MAX}
-          </span>
-        </Field>
-
-        {/* Apsauga nuo robotų: laukas paslėptas nuo žmonių ir ekrano skaitytuvų */}
-        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label htmlFor={id('company')}>Įmonės svetainė</label>
-          <input ref={honeypot} id={id('company')} name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
-        </div>
-
-        <div className="sm:col-span-2">
-          <label className="flex cursor-pointer gap-3 text-[0.9375rem] leading-relaxed text-ink-2">
-            <input
-              type="checkbox"
-              data-field="consent"
-              checked={values.consent}
-              onChange={(e) => {
-                update('consent', e.target.checked)
-                setTouched((t) => ({ ...t, consent: true }))
-              }}
-              aria-invalid={!!err('consent')}
-              aria-describedby={err('consent') ? id('consent-err') : undefined}
-              aria-required="true"
-              className="mt-1 h-[18px] w-[18px] shrink-0 cursor-pointer accent-forest"
-            />
-            <span>
-              Sutinku, kad mano pateikti duomenys būtų naudojami atsakyti į užklausą, kaip aprašyta{' '}
-              <Link to="/privatumo-politika" target="_blank" rel="noopener" className="text-ink underline underline-offset-2">
-                privatumo politikoje
-              </Link>
-              . <span className="text-wood-dark" aria-hidden="true">*</span>
-            </span>
-          </label>
-          {err('consent') && <ErrorText id={id('consent-err')}>{err('consent')}</ErrorText>}
-        </div>
-      </div>
-
-      <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
-        {status === 'demo' && (
-          <Notice tone="info" title="Užklausa nebuvo išsiųsta">
-            Tai demonstracinė forma – duomenys patikrinti, bet niekur neperduoti. Kol forma neprijungta, susisiekite{' '}
-            <a href={site.phoneHref} className="underline underline-offset-2">
-              telefonu
-            </a>{' '}
-            arba{' '}
-            <a href={`mailto:${site.email}`} className="underline underline-offset-2">
-              el. paštu
-            </a>
-            .
-          </Notice>
-        )}
-        {status === 'error' && (
-          <Notice tone="error" title="Užklausos išsiųsti nepavyko">
-            Įvyko ryšio klaida. Jūsų įvesti duomenys išliko – bandykite dar kartą arba skambinkite {site.phone}.
-          </Notice>
-        )}
-        {status === 'too-fast' && (
-          <Notice tone="error" title="Forma pateikta per greitai">
-            Patikrinkite įvestus duomenis ir po kelių sekundžių bandykite dar kartą.
-          </Notice>
-        )}
-      </div>
-
-      <button
-        type="submit"
-        disabled={status === 'submitting'}
-        className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-forest px-7 font-medium text-paper transition-colors duration-300 hover:bg-forest-dark disabled:cursor-wait disabled:opacity-75 sm:w-auto"
-      >
-        {status === 'submitting' ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            Siunčiama…
-          </>
-        ) : (
-          'Pateikti užklausą'
-        )}
+      <button type="submit" aria-disabled={status === 'sending'} className="btn btn-main justify-self-start max-sm:w-full">
+        {status === 'sending' ? 'Siunčiama…' : 'Pateikti užklausą'}
       </button>
     </form>
-  )
-}
-
-function inputClass(invalid: boolean) {
-  return `block min-h-12 w-full rounded-xl border bg-paper/60 px-3.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-200 focus:bg-white focus:outline-2 focus:outline-offset-0 ${
-    invalid ? 'border-error focus:outline-error' : 'border-line hover:border-ink/35 focus:border-forest focus:outline-forest'
-  }`
-}
-
-function Field({
-  label,
-  required,
-  htmlFor,
-  error,
-  errorId,
-  className = '',
-  children,
-}: {
-  label: string
-  required?: boolean
-  htmlFor: string
-  error?: string
-  errorId: string
-  className?: string
-  children: ReactNode
-}) {
-  return (
-    <div className={className}>
-      <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-ink">
-        {label}
-        {required && (
-          <>
-            {' '}
-            <span className="text-wood-dark" aria-hidden="true">
-              *
-            </span>
-            <span className="sr-only">(privalomas)</span>
-          </>
-        )}
-      </label>
-      {children}
-      {error && <ErrorText id={errorId}>{error}</ErrorText>}
-    </div>
-  )
-}
-
-function ErrorText({ id, children }: { id: string; children: ReactNode }) {
-  return (
-    <p id={id} className="mt-2 flex items-start gap-1.5 text-sm text-error">
-      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      {children}
-    </p>
-  )
-}
-
-function Notice({ tone, title, children }: { tone: 'info' | 'error'; title: string; children: ReactNode }) {
-  return (
-    <div
-      role={tone === 'error' ? 'alert' : 'status'}
-      className={`mt-7 border-l-2 px-4 py-3.5 text-sm leading-relaxed ${
-        tone === 'error' ? 'border-error bg-error/[0.06] text-ink' : 'border-wood bg-paper-2 text-ink'
-      }`}
-    >
-      <p className="font-semibold">{title}</p>
-      <p className="mt-1 text-ink-2">{children}</p>
-    </div>
   )
 }

@@ -1,22 +1,22 @@
-import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import About from './pages/About'
+import Advice from './pages/Advice'
+import AdviceArticle from './pages/AdviceArticle'
+import Contact from './pages/Contact'
 import Home from './pages/Home'
+import Materials from './pages/Materials'
+import NotFound from './pages/NotFound'
+import Planner from './pages/Planner'
+import Privacy from './pages/Privacy'
+import ProjectDetail from './pages/ProjectDetail'
+import Projects from './pages/Projects'
+import Services from './pages/Services'
 
-// Vidiniai puslapiai įkeliami tik juos atidarius – mažesnis pradinis JS kiekis.
-// Build metu visi puslapiai iš anksto sugeneruojami į HTML (žr. scripts/prerender.mjs).
-const Services = lazy(() => import('./pages/Services'))
-const Materials = lazy(() => import('./pages/Materials'))
-const Projects = lazy(() => import('./pages/Projects'))
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
-const About = lazy(() => import('./pages/About'))
-const Contact = lazy(() => import('./pages/Contact'))
-const Privacy = lazy(() => import('./pages/Privacy'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-const Advice = lazy(() => import('./pages/Advice'))
-const AdviceArticle = lazy(() => import('./pages/AdviceArticle'))
-const Planner = lazy(() => import('./pages/Planner'))
-
+/*
+ * Visi puslapiai viename faile sąmoningai: jų kodas mažas, o atskirai kraunami puslapiai
+ * rodydavo „Įkeliama…“. Adresai nekeičiami – senos nuorodos turi veikti.
+ */
 export function AppRoutes() {
   return (
     <Routes>

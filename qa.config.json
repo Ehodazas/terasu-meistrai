@@ -1,0 +1,79 @@
+{
+  "mode": "demo",
+  "basePath": "/",
+  "pages": [
+    "",
+    "paslaugos/",
+    "terasu-tipai/",
+    "atlikti-darbai/",
+    "atlikti-darbai/daugiapakope-sodo-terasa/",
+    "terasos-planuokle/",
+    "kontaktai/",
+    "patarimai/",
+    "patarimai/medine-ar-wpc-terasa/",
+    "apie-mus/",
+    "privatumo-politika/"
+  ],
+  "requiredFeatures": [
+    "@navigation",
+    "@filters",
+    "@enquiry",
+    "@guide",
+    "@contact-form",
+    "@gallery",
+    "@drawing",
+    "@loading",
+    "@reduced-motion",
+    "@a11y"
+  ],
+  "integrationFeatures": [],
+  "preview": {
+    "build": "npm run build",
+    "serve": "node scripts/serve.mjs dist 4174",
+    "url": "http://127.0.0.1:4174"
+  },
+  "lighthouseRuns": 3,
+  "lighthouseMin": {
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 90,
+    "seo": 90
+  },
+  "sourceDirs": [
+    "src"
+  ],
+  "primaryCta": {
+    "selector": "[data-testid=primary-cta]",
+    "pages": [
+      ""
+    ]
+  },
+  "fonts": {
+    "system": []
+  },
+  "noJs": {
+    "exempt": []
+  },
+  "smallText": {
+    "allow": []
+  },
+  "a11y": {
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "disableRules": [],
+    "exclude": []
+  },
+  "seo": {
+    "lang": "lt",
+    "langOverrides": {},
+    "monolingual": [],
+    "indexing": "public",
+    "localBusiness": null,
+    "siteUrl": "https://ehodazas.github.io/terasu-meistrai"
+  }
+}

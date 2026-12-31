@@ -1,50 +1,43 @@
+import type { CSSProperties } from 'react'
 import { images, type ImageKey } from '../data/images'
-
-interface ImgProps {
-  name: ImageKey
-  /** CSS `sizes` atributas – kiek vietos nuotrauka užima ekrane. */
-  sizes?: string
-  className?: string
-  /** Virš ekrano linijos esančioms nuotraukoms – įkeliama iškart. */
-  priority?: boolean
-  alt?: string
-}
 
 const base = import.meta.env.BASE_URL
 
-function imageSrc(name: ImageKey, width: 800 | 1600 = 1600) {
-  return `${base}images/${name}-${width}.webp`
+const srcSet = (name: ImageKey, ext: 'avif' | 'webp') => images[name].widths.map((w) => `${base}images/${name}-${w}.${ext} ${w}w`).join(', ')
+export const imageUrl = (name: ImageKey, width: number) => `${base}images/${name}-${width}.webp`
+
+interface Props {
+  name: ImageKey
+  sizes: string
+  className?: string
+  style?: CSSProperties
+  /** Pagrindinė pirmo ekrano nuotrauka – po vieną puslapyje. */
+  priority?: boolean
+  /** Pirmame ekrane, bet ne pagrindinė. */
+  eager?: boolean
+  /** Tuščias, kai šalia yra tas pats pavadinimas. */
+  alt?: string
 }
 
-/**
- * Optimizuota nuotrauka: WebP, srcset, aiškūs matmenys (be maketo šuolių).
- * Tėvinis elementas turėtų nustatyti proporcijas (pvz. aspect-[4/3]), o
- * nuotrauka jį užpildo `object-cover`.
- */
-export function Img({ name, sizes = '100vw', className = '', priority = false, alt }: ImgProps) {
-  const img = images[name]
-  const xl = 'xl' in img && img.xl
-  const srcSet = [
-    // mažesnis failas sumažintas į 800×900 rėmą
-    `${base}images/${name}-800.webp ${Math.round(Math.min(800, (900 * img.w) / img.h))}w`,
-    `${base}images/${name}-1600.webp ${img.w}w`,
-    xl ? `${base}images/${name}-2400.webp 2400w` : null,
-  ]
-    .filter(Boolean)
-    .join(', ')
-
+/** AVIF + WebP, tikslūs matmenys ir 16 px suliejusi peržiūra, kol nuotrauka kraunasi. */
+export function Img({ name, sizes, className = '', style, priority, eager, alt }: Props) {
+  const p = images[name]
   return (
-    <img
-      src={imageSrc(name)}
-      srcSet={srcSet}
-      sizes={sizes}
-      width={img.w}
-      height={img.h}
-      alt={alt ?? img.alt}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
-      fetchPriority={priority ? 'high' : 'auto'}
-      className={`h-full w-full object-cover ${className}`}
-    />
+    <picture className="contents">
+      <source type="image/avif" srcSet={srcSet(name, 'avif')} sizes={sizes} />
+      <img
+        src={imageUrl(name, 800)}
+        srcSet={srcSet(name, 'webp')}
+        sizes={sizes}
+        width={p.w}
+        height={p.h}
+        alt={alt ?? p.alt}
+        loading={priority || eager ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding={priority ? 'sync' : 'async'}
+        className={`h-full w-full bg-lichen bg-cover bg-center object-cover text-sm ${className}`}
+        style={{ backgroundImage: p.blur && `url(${p.blur})`, ...style }}
+      />
+    </picture>
   )
 }

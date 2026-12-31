@@ -1,136 +1,117 @@
 import type { ImageKey } from './images.ts'
 
 export interface Article {
+  /** Naudojamas adresuose – nekeisti. */
   slug: string
   title: string
   excerpt: string
-  category: string
-  readingMinutes: number
   image: ImageKey
   sections: { heading: string; paragraphs: string[]; list?: string[] }[]
 }
 
-/** Patarimų straipsniai. Bendro pobūdžio informacija – be gamintojų reklamos ir konkrečių kainų. */
 export const articles: Article[] = [
   {
     slug: 'medine-ar-wpc-terasa',
-    title: 'Medinė ar WPC terasa: kaip pasirinkti',
-    excerpt: 'Natūrali mediena ar kompozitas? Palyginame išvaizdą, priežiūrą, elgseną saulėje ir tai, į ką verta atkreipti dėmesį renkantis.',
-    category: 'Medžiagos',
-    readingMinutes: 5,
-    image: 'wpc-board-types',
+    title: 'Medinė ar WPC terasa?',
+    excerpt: 'Kuo skiriasi priežiūra, atnaujinimas ir lentų elgsena lauke.',
+    image: 'wpc-rifliuotos',
     sections: [
       {
-        heading: 'Pradėkite nuo to, kaip naudosite terasą',
+        heading: 'Priežiūra',
         paragraphs: [
-          'Dažnai renkamasi pagal nuotrauką ar kaimyno terasą, tačiau svarbiau įvertinti savo situaciją: kiek laiko norite skirti priežiūrai, ar terasa bus saulėtoje vietoje, ar ja vaikščios vaikai ir augintiniai, ar šalia bus baseinas.',
+          'Medinę terasą reikia plauti ir alyvuoti. Nealyvuota mediena saulėje papilkėja. Tai nėra gedimas, tačiau paviršius gali greičiau skilinėti.',
+          'WPC lentas pakanka plauti. Jų spalva laikui bėgant taip pat gali šiek tiek pasikeisti – kiek, nurodo gamintojas.',
         ],
       },
       {
-        heading: 'Natūrali mediena',
+        heading: 'Paviršiaus atnaujinimas',
         paragraphs: [
-          'Mediena – šilta, maloni liesti ir laikui bėgant įgauna savitą išvaizdą. Impregnuota pušis yra prieinamiausias variantas, maumedis išsiskiria ryškia tekstūra, o termomediena – geresniu matmenų stabilumu.',
-          'Medinę terasą reikia periodiškai valyti ir, jei norite išlaikyti spalvą, aliejuoti. Didelis privalumas – paviršių galima nušlifuoti ir atnaujinti.',
+          'Įbrėžtą arba papilkėjusią medieną galima nušlifuoti ir alyvuoti iš naujo. WPC lentos paprastai nešlifuojamos, todėl stipriai pažeistą lentą tenka keisti.',
         ],
-        list: ['Natūrali išvaizda ir tekstūra', 'Mažiau įkaista saulėje', 'Paviršių galima atnaujinti', 'Reikia periodinės priežiūros'],
       },
       {
-        heading: 'WPC kompozitas',
+        heading: 'Drėgmė ir šiluma',
         paragraphs: [
-          'Kompozitinės lentos gaminamos iš medienos plaušų ir polimerų. Jų nereikia aliejuoti, spalva ilgiau išlieka vienoda, nėra atplaišų. Tačiau jos labiau įkaista saulėje, plečiasi nuo temperatūros, o pigesni gaminiai gali blukti.',
-          'Renkantis WPC verta domėtis, ar lenta pilnavidurė, ar turi apsauginį sluoksnį (koekstruzija), ir kokios gamintojo montavimo bei garantijos sąlygos.',
+          'Mediena brinksta ir traukiasi nuo drėgmės, WPC plečiasi nuo šilumos. Abiem atvejais tarp lentų paliekami tarpai. Jų dydį nurodo gamintojas.',
+          'Tamsios lentos saulėje įkaista labiau už šviesias. Jei terasa bus pietinėje pusėje, paprašykite pavyzdžio ir palaikykite jį saulėje.',
         ],
-        list: ['Nereikia aliejuoti', 'Vienoda spalva ir paviršius', 'Labiau įkaista saulėje', 'Kokybė labai skiriasi tarp gamintojų'],
       },
       {
-        heading: 'Trumpai',
-        paragraphs: [
-          'Jei vertinate natūralumą ir nebijote sezoninės priežiūros – rinkitės medieną. Jei svarbiausia mažiau rūpesčių ir vienoda išvaizda – svarstykite kokybišką WPC. Abiem atvejais terasos ilgaamžiškumą labiausiai lemia tinkamai įrengta konstrukcija.',
+        heading: 'Ką palyginti prieš perkant',
+        paragraphs: ['Lygindami pasiūlymus žiūrėkite ne tik lentų kainą:'],
+        list: [
+          'koks atstumas tarp lagių reikalingas pasirinktoms lentoms',
+          'ar į kainą įtrauktas karkasas ir tvirtinimo detalės',
+          'ar WPC lenta pilnavidurė, ar turi apsauginį sluoksnį',
+          'kokiomis sąlygomis galioja gamintojo garantija',
         ],
       },
     ],
   },
   {
     slug: 'medines-terasos-prieziura',
-    title: 'Medinės terasos priežiūra: sezoninis planas',
-    excerpt: 'Ką daryti pavasarį, vasarą, rudenį ir žiemą, kad medinė terasa ilgiau išliktų graži ir tvirta.',
-    category: 'Priežiūra',
-    readingMinutes: 4,
-    image: 'frost-planks',
+    title: 'Medinės terasos priežiūra',
+    excerpt: 'Darbai pavasarį, vasarą, rudenį ir žiemą.',
+    image: 'serksnas',
     sections: [
       {
-        heading: 'Pavasaris: apžiūra ir valymas',
+        heading: 'Pavasarį – patikrinti ir nuplauti',
         paragraphs: [
-          'Pirmiausia apžiūrėkite terasą: ar nėra klibančių lentų, išsikišusių varžtų, pažeistų vietų. Nuvalykite nešvarumus ir samanas specialia terasų valymo priemone ir šepečiu. Aukšto slėgio plovikliu naudokitės atsargiai – per stipri srovė gali pažeisti medienos paviršių.',
-        ],
-        list: ['Patikrinkite tvirtinimą ir lentų būklę', 'Išvalykite tarpus tarp lentų', 'Nuplaukite paviršių ir leiskite išdžiūti'],
-      },
-      {
-        heading: 'Vasaros pradžia: apsauga',
-        paragraphs: [
-          'Kai mediena gerai išdžiūvusi, ją galima apdoroti terasų aliejumi ar dažyve. Dažniausiai tai daroma kas vienus–dvejus metus, priklausomai nuo saulės ir apkrovos. Aliejų tepkite plonu sluoksniu, o perteklių nuvalykite.',
+          'Patikrinkite, ar nejuda lentos, ar neišlindę varžtai, ar tvirtai laikosi turėklai. Išvalykite tarpus tarp lentų ir nuplaukite terasą vandeniu, šepečiu ir medienai skirta priemone.',
+          'Aukšto slėgio plovykla gali pakelti medienos plaušą. Jei ją naudojate, pasirinkite mažą slėgį ir laikykite antgalį toliau nuo lentų.',
         ],
       },
       {
-        heading: 'Ruduo: lapai ir drėgmė',
+        heading: 'Vasarą – alyvuoti',
         paragraphs: [
-          'Ant terasos paliktų lapų krūvos sulaiko drėgmę ir palieka dėmes. Reguliariai juos nušluokite, o prieš žiemą įsitikinkite, kad vanduo gali laisvai nutekėti, o po terasa – vėdintis.',
+          'Alyvuojama sausa ir švari mediena, kai kelias dienas nenumatoma lietaus. Alyva tepama plonu sluoksniu išilgai rievių, neįsigėręs perteklius nušluostomas.',
+          'Alyva suvilgytos šluostės gali savaime užsidegti. Išskleiskite jas džiūti lauke arba laikykite sandariame metaliniame inde su vandeniu.',
         ],
       },
       {
-        heading: 'Žiema: be druskos ir metalinių kastuvų',
-        paragraphs: [
-          'Sniegą šalinkite plastikiniu kastuvu, judėdami išilgai lentų. Druska ir agresyvios ledo tirpinimo priemonės gali pažeisti paviršių bei tvirtinimo detales.',
-        ],
+        heading: 'Rudenį – nušluoti lapus',
+        paragraphs: ['Šlapi lapai palieka dėmių ir sulaiko drėgmę. Nušluokite juos nuo lentų ir iš tarpų, patraukite vazonus ir kilimėlius.'],
+      },
+      {
+        heading: 'Žiemą – atsargiai valyti sniegą',
+        paragraphs: ['Naudokite plastikinį arba medinį kastuvą ir stumkite sniegą išilgai lentų. Prieš barstydami druską pasitikrinkite, ar ją leidžia lentų ir tvirtinimo detalių gamintojai.'],
       },
     ],
   },
   {
     slug: 'terasos-pagrindas',
-    title: 'Terasos pagrindas: poliai, pamatai ar blokeliai',
-    excerpt: 'Nuo pagrindo priklauso, ar terasa po kelerių metų neįlinks ir nepradės pūti. Apžvelgiame dažniausius sprendimus.',
-    category: 'Konstrukcija',
-    readingMinutes: 4,
-    image: 'workers-building',
+    title: 'Kaip parenkamos terasos atramos',
+    excerpt: 'Sraigtiniai poliai, betoniniai pamatai ir reguliuojamos atramos.',
+    image: 'karkaso-lentos',
     sections: [
       {
-        heading: 'Kodėl pagrindas svarbiausias',
-        paragraphs: [
-          'Dauguma terasų problemų – įlinkusios lentos, stovintis vanduo, pūvantys lagai – atsiranda dėl netinkamo pagrindo ar per retai sumontuotų lagų. Danga matoma, bet ilgaamžiškumą lemia tai, kas po ja.',
-        ],
+        heading: 'Nuo ko priklauso pasirinkimas',
+        paragraphs: ['Atramos parenkamos pagal gruntą, terasos aukštį ir numatomą apkrovą. Todėl prieš siūlant sprendimą vietą reikia apžiūrėti.'],
       },
       {
         heading: 'Sraigtiniai poliai',
-        paragraphs: [
-          'Įsukami į gruntą be didelių žemės darbų, todėl mažiau pažeidžia aplinką ir tinka nelygiems sklypams. Tinkamumas priklauso nuo grunto – kartais reikia patikrinti, kaip giliai polis turi būti įsuktas.',
-        ],
+        paragraphs: ['Metaliniai poliai įsukami į gruntą, todėl nereikia kasti ir laukti, kol sukietės betonas. Juos gali būti sunku įsukti ten, kur daug akmenų, šaknų ar statybinio laužo.'],
       },
       {
         heading: 'Betoniniai pamatai',
-        paragraphs: [
-          'Tradicinis, patikimas sprendimas didesnėms apkrovoms ar pakeltoms terasoms. Reikia daugiau darbų ir laiko betonui sukietėti.',
-        ],
+        paragraphs: ['Tinka, kai atramoms tenka didelė apkrova, pavyzdžiui, prie laiptų ar pergolės kolonų. Reikia kasimo darbų ir laiko betonui sukietėti. Pamatų gylis derinamas su grunto įšalu.'],
       },
       {
-        heading: 'Pamatų blokeliai',
-        paragraphs: [
-          'Tinka nedidelėms, žemoms terasoms ant stabilaus, sutankinto pagrindo. Būtina gerai paruošti pagrindą ir užtikrinti vandens nutekėjimą.',
-        ],
+        heading: 'Reguliuojamos atramos',
+        paragraphs: ['Plastikinės atramos statomos ant tvirto pagrindo: betono, trinkelių ar sutankintos skaldos. Jų aukštis reguliuojamas, todėl patogu išlyginti nedidelius nelygumus.'],
       },
       {
-        heading: 'Nepamirškite',
-        paragraphs: ['Nepriklausomai nuo pasirinkto atramų tipo, svarbu:'],
+        heading: 'Ką patikrinti prieš klojant lentas',
+        paragraphs: ['Vėliau šias vietas pasiekti sunku:'],
         list: [
-          'Lagų žingsnis turi atitikti lentų gamintojo reikalavimus',
-          'Po terasa turi būti vėdinimas',
-          'Paviršiui reikia nedidelio nuolydžio vandeniui nutekėti',
-          'Po terasa verta pakloti geotekstilę nuo piktžolių',
+          'ar atstumas tarp lagių atitinka lentų gamintojo reikalavimą',
+          'ar po terasa gali judėti oras',
+          'ar vanduo nubėga nuo namo',
+          'ar po terasa paklota geotekstilė, neleidžianti augti piktžolėms',
         ],
       },
     ],
   },
 ]
 
-export function getArticle(slug: string) {
-  return articles.find((a) => a.slug === slug)
-}
+export const getArticle = (slug: string) => articles.find((a) => a.slug === slug)

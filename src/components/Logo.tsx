@@ -1,26 +1,21 @@
-/**
- * Logotipo ženklas: terasos lentos iš viršaus suapvalintame kvadrate.
- * (Ankstesnės trys horizontalios linijos buvo panašios į meniu mygtuką.)
- */
-export function LogoMark({ className = '', inverted = false }: { className?: string; inverted?: boolean }) {
+/** Ženklas – trys terasos pakopos. */
+export function LogoMark({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect width="32" height="32" rx="9" fill={inverted ? '#F7F5F0' : '#34483B'} />
-      <g fill={inverted ? '#34483B' : '#F7F5F0'}>
-        <rect x="7.5" y="7" width="3.6" height="18" rx="1" />
-        <rect x="14.2" y="10" width="3.6" height="15" rx="1" fill="#A67C52" />
-        <rect x="20.9" y="7" width="3.6" height="18" rx="1" />
-      </g>
+    <svg viewBox="0 0 36 30" aria-hidden="true" className={className}>
+      <path d="M0 0h12v30H0z" fill="currentColor" />
+      <path d="M12 10h12v20H12z" fill="currentColor" opacity=".72" />
+      <path d="M24 20h12v10H24z" fill="#e6a653" />
     </svg>
   )
 }
 
-export function Logo({ inverted = false }: { inverted?: boolean }) {
+export function Logo() {
   return (
-    <span className={`flex items-center gap-2.5 ${inverted ? 'text-paper' : 'text-ink'}`}>
-      <LogoMark className="h-8 w-8 shrink-0" inverted={inverted} />
-      <span className="whitespace-nowrap font-display text-[0.95rem] font-bold uppercase leading-none tracking-[0.14em]">
-        Terasų meistrai
+    <span className="flex items-center gap-3">
+      <LogoMark className="h-7 w-auto shrink-0" />
+      <span className="text-[1.05rem] leading-[1.05] font-bold tracking-[-0.02em] sm:whitespace-nowrap">
+        Terasų <br className="sm:hidden" />
+        meistrai
       </span>
     </span>
   )

@@ -1,159 +1,239 @@
-@import '@fontsource-variable/manrope';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/schibsted-grotesk';
 @import 'tailwindcss';
 
+/*
+ * Dizaino sistema „Terasos lygiai“: skiltys ir nuotraukos jungiasi pakopomis,
+ * mygtukai ir medžiagų pavyzdžiai turi lentos proporcijas ir stačius kampus.
+ */
 @theme {
-  --color-paper: #f7f5f0;
-  --color-paper-2: #efebe3;
-  --color-sand: #e6dfd2;
-  --color-line: #ddd6c8;
-  --color-ink: #252923;
-  --color-ink-2: #4b4f47;
-  --color-muted: #6c6f66;
-  --color-wood: #a67c52;
-  --color-wood-dark: #8a6440;
-  --color-wood-light: #e2c69c;
-  --color-forest: #34483b;
-  --color-forest-dark: #26352b;
-  --color-error: #a4372a;
+  --color-paper: #f3f4ef;
+  --color-lichen: #e2e7db;
+  --color-line: #c9d0c0;
+  --color-ink: #18221d;
+  --color-ink-2: #47524b;
+  --color-spruce: #20332a;
+  --color-spruce-2: #2c4438;
+  --color-larch: #e6a653;
+  --color-larch-2: #d8923a;
+  --color-larch-deep: #87500f;
+  --color-error: #a3271b;
 
-  --font-display: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-h3: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+  --text-h3--line-height: 1.2;
+  --text-h2: clamp(1.85rem, 1.45rem + 1.7vw, 2.9rem);
+  --text-h2--line-height: 1.12;
+  --text-h1: clamp(2.25rem, 1.55rem + 3.1vw, 4.5rem);
+  --text-h1--line-height: 1.06;
 
-:root {
-  /* Fiksuotos antraštės aukštis (mobiliuose – be viršutinės juostos) */
-  --header-h: 72px;
-  --radius-img: 14px;
-  --radius-card: 20px;
-}
-@media (min-width: 1024px) {
-  :root {
-    --header-h: 124px;
-    --radius-img: 18px;
-  }
+  --ease-board: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    font-feature-settings: 'cv11', 'ss01';
-    text-rendering: optimizeLegibility;
+    @apply bg-paper font-sans text-base text-ink antialiased;
   }
   h1,
   h2,
-  h3,
-  h4 {
-    @apply font-display text-ink;
-    letter-spacing: -0.025em;
+  h3 {
     text-wrap: balance;
+  }
+  h1 {
+    @apply text-h1 font-semibold tracking-[-0.035em];
+  }
+  h2 {
+    @apply text-h2 font-semibold tracking-[-0.028em];
+  }
+  h3 {
+    @apply text-h3 font-semibold tracking-[-0.015em];
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-wood);
-    color: var(--color-paper);
+    background: var(--color-larch);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-wood);
+    outline: 3px solid var(--color-larch-deep);
     outline-offset: 3px;
   }
-  img {
-    max-width: 100%;
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-larch);
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  button,
+  summary,
+  label,
+  select {
+    cursor: pointer;
   }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
   }
-  .eyebrow {
-    @apply font-display text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-wood-dark;
+  .section {
+    @apply py-16 lg:py-24;
   }
-  .h-display {
-    @apply font-display font-medium leading-[1.02] tracking-[-0.035em];
+  /* Tekstinė nuoroda: linija visada matoma, užvedus sustorėja */
+  .link {
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-larch-2 decoration-2 transition-[text-decoration-thickness,text-underline-offset] duration-150;
   }
-  .h-section {
-    @apply font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[2.6rem] lg:text-[3.1rem];
+  .link:hover {
+    text-decoration-thickness: 4px;
   }
-  .lead {
-    @apply text-[1.0625rem] leading-[1.7] text-ink-2 sm:text-lg;
+  /* Mygtukas – lenta: stačiakampis, paspaudus „nusėda“ */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 text-base font-semibold whitespace-nowrap transition-[background-color,box-shadow,translate,color] duration-150;
   }
-  .rule {
-    @apply border-t border-line;
+  .btn-main {
+    @apply bg-larch text-ink;
+    box-shadow: 0 4px 0 var(--color-larch-deep);
   }
-  .link-underline {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.4s var(--ease-out-soft);
+  .btn-main:hover {
+    @apply bg-larch-2;
   }
-  .link-underline:hover,
-  .link-underline:focus-visible {
-    background-size: 100% 1px;
+  .btn-main:active {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 var(--color-larch-deep);
   }
-  .img-zoom img {
-    transition: transform 0.9s var(--ease-out-soft);
+  .btn-line {
+    box-shadow: inset 0 0 0 2px currentColor;
   }
-  .img-zoom:hover img,
-  .img-zoom:focus-visible img,
-  .group:hover .img-zoom img,
-  .group:focus-visible .img-zoom img {
-    transform: scale(1.03);
+  .btn-line:hover {
+    @apply bg-ink text-paper;
+    box-shadow: inset 0 0 0 2px var(--color-ink);
+  }
+  .field {
+    @apply block min-h-12 w-full border-2 border-[#7d897f] bg-white px-3.5 text-base text-ink placeholder:text-ink-2 focus:border-ink;
+    border-radius: 0;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-error;
+  }
+  .note {
+    @apply text-sm text-ink-2;
   }
 }
 
-/* Puslapio įėjimas keičiant maršrutą (tik permatomumas – nekeičia fixed elementų) */
-@keyframes page-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Nuotrauka rėme: užvedus kortelę šiek tiek priartėja */
+.zoom img {
+  transition: scale 0.3s var(--ease-board);
 }
-.page-in {
-  animation: page-in 0.2s ease-out both;
+@media (hover: hover) and (pointer: fine) {
+  a:hover .zoom img,
+  .zoom-host:hover .zoom img,
+  .zoom-host.zoom:hover img {
+    scale: 1.03;
+  }
 }
 
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Hero: šviesus blokas įkerpa nuotrauką pakopomis */
+.steps {
+  --step: clamp(1.75rem, 3.2vw, 3.25rem);
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@media (prefers-reduced-motion: no-preference) {
+  /* Pakopos pakyla į vietą po vieną; tekstas ir nuotrauka matomi iš karto */
+  @keyframes step-up {
+    from {
+      translate: 0 100%;
+    }
   }
-  to {
-    opacity: 1;
-    transform: none;
+  .step {
+    animation: step-up 0.6s var(--ease-board) backwards;
+  }
+  .step:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .step:nth-child(3) {
+    animation-delay: 0.13s;
+  }
+
+  /* Nuotraukos atidengiamos slenkant (tik kur naršyklė tai daro be JavaScript) */
+  @supports (animation-timeline: view()) {
+    @keyframes reveal {
+      from {
+        clip-path: inset(0 0 22% 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+
+  /* Klausimas išsiskleidžia nuo klausimo žemyn; nepalaikanti naršyklė atveria iš karto */
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow-y: clip;
+      transition:
+        height 0.2s var(--ease-board),
+        content-visibility 0.2s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+
+  /* Nuotraukų peržiūra */
+  dialog[open] {
+    transition: opacity 0.18s var(--ease-board);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* Schemos linijos nubrėžiamos vieną kartą, kai schema pasirodo ekrane */
+  .draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  .draw.drawn path {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    transition:
+      stroke-dashoffset 0.8s var(--ease-board) var(--d, 0s),
+      fill-opacity 0.4s linear calc(var(--d, 0s) + 0.35s);
   }
 }
-.fade-in {
-  animation: fade-in 0.55s var(--ease-out-soft) both;
+
+.layer {
+  transition: opacity 0.2s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
 }
