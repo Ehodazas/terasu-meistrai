@@ -7,7 +7,7 @@ import { getProject } from '../data/projects'
  */
 export const works = { nauja: 'Nauja terasa', atnaujinimas: 'Esamos terasos atnaujinimas', konstrukcija: 'Tik konstrukcija' } as const
 export const covers = { medine: 'Medinės lentos', wpc: 'WPC lentos', patarti: 'Reikia patarimo' } as const
-export const heights = { zema: 'Iki 20 cm', vidutine: '20–60 cm', auksta: 'Daugiau nei 60 cm', nezinau: 'Dar nežinau' } as const
+export const heights = { zema: 'Iki 20 cm', vidutine: '21–60 cm', auksta: 'Daugiau nei 60 cm', nezinau: 'Dar nežinau' } as const
 export const conditions = { danga: 'Nusidėvėjo tik lentos', karkasas: 'Pažeistas ir karkasas', nezinau: 'Reikia įvertinti vietoje' } as const
 export const timings = { netrukus: 'Per artimiausius 3 mėnesius', metai: 'Šiais arba kitais metais', planuoju: 'Kol kas renku informaciją' } as const
 export const extras = ['Laiptai', 'Turėklai', 'Pergolė', 'Apšvietimas', 'Senos dangos išardymas'] as const

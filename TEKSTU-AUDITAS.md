@@ -21,7 +21,7 @@ Peržiūrėti visi matomi tekstai: meniu, mygtukai, formos, klaidos, nuotraukų 
 | Klausimai | Terasos planuoklė | Terasos užklausa | Nieko neplanuoja, o surenka užklausą |
 | Klausimai | Užklausa per dvi minutes | Atsakykite į kelis klausimus apie planuojamą terasą ir pateikite užklausą. | Nepatikrintas pažadas |
 | Klausimai | Kokia medžiaga domina? | Kokias lentas norėtumėte? | Natūralesnis klausimas |
-| Klausimai | Prie pat žemės | Iki 20 cm; 20–60 cm; Daugiau nei 60 cm | Tikslios, nepersidengiančios ribos |
+| Klausimai | Prie pat žemės | Iki 20 cm; 21–60 cm; Daugiau nei 60 cm | Tikslios, nepersidengiančios ribos |
 | Meniu | Terasų tipai; Atlikti darbai | Medžiagos; Projektai | Projektai pavyzdiniai, todėl „atlikti“ klaidina |
 | Paslaugos | WPC kompozitinių terasų įrengimas | WPC terasų įrengimas | „C“ jau reiškia kompozitą |
 | Paslaugos | sijos, lagai | sijos ir lagės | 6 iš 9 peržiūrėtų LT svetainių vartoja „lagės“ |

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DeckDrawing } from '../components/DeckDrawing'
 import { Demo } from '../components/Demo'
@@ -16,11 +17,21 @@ import { seo } from '../data/seo'
 import { services } from '../data/services'
 import { site } from '../data/site'
 
+/** Ar svetainėje jau atvertas bent vienas puslapis (šiame skirtuke). */
+let visited = false
+
 export default function Home() {
+  // Pirmą kartą atvėrus skiltys žemiau ekrano išdėstomos tik prie jų priartėjus – telefonas greičiau reaguoja.
+  // Grįžtant į pradžią netaikoma: slinkimo vietai atkurti reikia tikslaus aukščio.
+  const [first] = useState(() => !visited)
+  useEffect(() => {
+    visited = true
+  }, [])
   return (
     <>
       <Seo entry={seo.home} />
       <Hero />
+      <div className={first ? 'later' : undefined}>
       <Services />
       <Projects />
       <Materials />
@@ -60,6 +71,7 @@ export default function Home() {
       </section>
 
       <QuoteCall />
+      </div>
     </>
   )
 }
@@ -178,10 +190,10 @@ function Materials() {
             Medžiagų palyginimas <Arrow />
           </Link>
         </div>
-        <ul className="mt-7 grid gap-1.5 lg:mt-9 lg:grid-cols-4 lg:items-start">
+        <ul className="mt-7 grid grid-cols-1 gap-1.5 lg:mt-9 lg:grid-cols-4 lg:items-start">
           {materials.map((m, i) => (
             <li key={m.slug}>
-              <Link to={`/terasu-tipai#${m.slug}`} className="group grid grid-cols-[38%_1fr] items-center gap-4 lg:block">
+              <Link to={`/terasu-tipai#${m.slug}`} className="group grid grid-cols-[38%_minmax(0,1fr)] items-center gap-4 lg:block">
                 <div className={`zoom reveal h-32 overflow-clip ${cut[i]}`}>
                   <Img name={m.image} sizes="(min-width:1024px) 24vw, 36vw" alt="" />
                 </div>

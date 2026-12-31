@@ -52,7 +52,7 @@ function Item({ s, i }: { s: Service; i: number }) {
   return (
     <section id={s.slug} tabIndex={-1} aria-labelledby={`${s.slug}-t`} className={`outline-none ${i < 3 ? 'sm:col-span-2' : ''} ${p.box}`}>
       <div className={`overflow-clip ${i ? 'reveal' : ''} ${p.photo}`}>
-        <Img name={s.image} sizes={p.sizes} priority={i === 0} className={s.image === 'laiptai-i-terasa' ? 'object-[50%_72%]' : ''} />
+        <Img name={s.image} sizes={p.sizes} priority={i === 0} eager={i < 2} className={s.image === 'laiptai-i-terasa' ? 'object-[50%_72%]' : ''} />
       </div>
       <div className="mt-5 lg:col-span-4">
         <h2 id={`${s.slug}-t`} className="!text-h3">

@@ -4,6 +4,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { join, normalize, extname, resolve, sep } from 'node:path';
 
 const dir = resolve(process.argv[2] || '.');
@@ -32,7 +33,14 @@ createServer(async (req, res) => {
   if (!target.startsWith(dir + sep) && target !== dir) { res.writeHead(403); return res.end(); }
   // GitHub Pages behaviour: /path → /path.html → /path/index.html → 404.html
   const found = (await file(target)) || (await file(target + '.html'));
-  if (found) { res.writeHead(200, { 'Content-Type': types[extname(found).toLowerCase()] || 'application/octet-stream' }); return res.end(await readFile(found)); }
+  if (found) {
+    const ext = extname(found).toLowerCase();
+    // Kaip „GitHub Pages“: tekstiniai failai siunčiami suspausti (tikrinta 2026-12-31: Content-Encoding: gzip)
+    const zip = /\.(html|css|js|mjs|json|svg|xml|txt)$/.test(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    const body = await readFile(found);
+    res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', Vary: 'Accept-Encoding', ...(zip && { 'Content-Encoding': 'gzip' }) });
+    return res.end(zip ? gzipSync(body) : body);
+  }
   const nf = await file(join(dir, '404.html'));
   res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(nf ? await readFile(nf) : 'Not found');
 }).listen(port, '127.0.0.1', () => console.log(`Serving ${dir} at http://127.0.0.1:${port}${base} (local only)`));

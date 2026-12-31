@@ -24,16 +24,16 @@ export function PageHead({ title, children }: { title: string; children?: ReactN
 export function QuoteCall({ title = 'Gaukite pasiūlymą', text = 'Parašykite, kur bus terasa ir ko norėtumėte. Jei dar nesate apsisprendę, atsakykite į kelis klausimus.' }: { title?: string; text?: string }) {
   return (
     <section aria-labelledby="kvietimas" className="bg-paper pt-6 lg:pt-10">
-      <div className="grid grid-cols-[1fr_12%_12%] items-end">
+      <div className="grid grid-cols-[minmax(0,1fr)_12%_12%] items-end">
         <div className="col-start-1 bg-larch">
           <div className="mx-auto max-w-[1440px] py-10 pr-5 pl-5 sm:pl-8 lg:py-14 lg:pl-14 2xl:mr-0">
             <h2 id="kvietimas">{title}</h2>
             <p className="mt-3 max-w-[52ch]">{text}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link to={QUOTE_LINK} className="btn bg-ink text-paper hover:bg-spruce-2">
+            <div className="mt-6 flex max-w-full flex-col gap-3 sm:flex-row">
+              <Link to={QUOTE_LINK} className="btn bg-ink text-paper hover:bg-spruce-2 max-sm:px-3">
                 Gauti pasiūlymą
               </Link>
-              <Link to={GUIDE_LINK} className="btn btn-line">
+              <Link to={GUIDE_LINK} className="btn btn-line max-sm:px-3">
                 Atsakyti į klausimus
               </Link>
             </div>

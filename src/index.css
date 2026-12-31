@@ -145,6 +145,12 @@
   }
 }
 
+/* Pradžios puslapio skiltys žemiau ekrano: išdėstomos priartėjus */
+.later > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
 /* Hero: šviesus blokas įkerpa nuotrauką pakopomis */
 .steps {
   --step: clamp(1.75rem, 3.2vw, 3.25rem);
@@ -167,7 +173,8 @@
     animation-delay: 0.13s;
   }
 
-  /* Nuotraukos atidengiamos slenkant (tik kur naršyklė tai daro be JavaScript) */
+  /* Nuotraukos atidengiamos slenkant (tik kur naršyklė tai daro be JavaScript).
+     Telefone išjungta: efekto beveik nematyti, o išdėstymas kainuoja apie ketvirtadalį procesoriaus laiko */
   @supports (animation-timeline: view()) {
     @keyframes reveal {
       from {
@@ -177,10 +184,12 @@
         clip-path: inset(0);
       }
     }
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+    @media (min-width: 1024px) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
     }
   }
 

@@ -83,6 +83,13 @@ export default function Planner() {
     }
   }, [at])
 
+  // Atsakymas, pažymėtas dar neįkėlus kodo
+  useEffect(() => {
+    const early = panel.current?.querySelector<HTMLInputElement>('input[name=darbai]:checked')
+    if (early && !e.work) answer({ work: early.value as Work })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const answered: Record<StepId, boolean> = { darbai: !!e.work, danga: !!e.cover, bukle: !!e.condition, dydis: !!(e.area || e.height), papildomai: !!e.extras, laikas: !!e.timing, santrauka: true }
 
   return (
@@ -92,6 +99,9 @@ export default function Planner() {
         <div className="lg:col-span-4">
           <h1 className="!text-h2">Terasos užklausa</h1>
           <p className="mt-3 max-w-[44ch] text-ink-2">Atsakykite į kelis klausimus apie planuojamą terasą ir pateikite užklausą. Klausimus galite praleisti.</p>
+          <noscript>
+            <p className="mt-3 border-l-4 border-error pl-4 font-semibold">Klausimams reikia JavaScript. Paskambinkite arba parašykite el. laišką – kontaktai puslapio apačioje.</p>
+          </noscript>
           <Link to={quoteLink(fit(e))} className="link mt-1" data-testid="skip-guide">
             Iškart rašyti užklausą
           </Link>
@@ -182,10 +192,10 @@ export default function Planner() {
   )
 }
 
-function Option({ type, name, checked, onChange, children, note }: { type: 'radio' | 'checkbox'; name: string; checked: boolean; onChange: () => void; children: ReactNode; note?: string }) {
+function Option({ type, name, value, checked, onChange, children, note }: { type: 'radio' | 'checkbox'; name: string; value?: string; checked: boolean; onChange: () => void; children: ReactNode; note?: string }) {
   return (
     <label className={`flex min-h-16 items-center gap-4 border-2 px-4 py-3 transition-colors duration-150 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-larch-deep ${checked ? 'border-ink bg-white' : 'border-line hover:border-ink-2'}`}>
-      <input type={type} name={name} checked={checked} onChange={onChange} className="h-5 w-5 shrink-0 accent-ink outline-none" />
+      <input type={type} name={name} value={value} checked={checked} onChange={onChange} className="h-5 w-5 shrink-0 accent-ink outline-none" />
       <span>
         <span className="block font-semibold">{children}</span>
         {note && <span className="block text-sm text-ink-2">{note}</span>}
@@ -198,7 +208,7 @@ function Choice<K extends string>({ name, options, value, onPick, notes = {} }: 
   return (
     <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
       {(Object.keys(options) as K[]).map((k) => (
-        <Option key={k} type="radio" name={name} checked={value === k} onChange={() => onPick(k)} note={notes[k]}>
+        <Option key={k} type="radio" name={name} value={k} checked={value === k} onChange={() => onPick(k)} note={notes[k]}>
           {options[k]}
         </Option>
       ))}

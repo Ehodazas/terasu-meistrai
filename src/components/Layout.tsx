@@ -17,7 +17,8 @@ function ScrollManager() {
 
   useEffect(() => {
     const save = () => positions.set(key, window.scrollY)
-    save()
+    // Pradinės vietos nematuojame (tai priverstų naršyklę perskaičiuoti visą puslapį): pajudėjus ją įrašys „scroll“
+    if (!positions.has(key)) positions.set(key, 0)
     window.addEventListener('scroll', save, { passive: true })
     return () => window.removeEventListener('scroll', save)
   }, [key])

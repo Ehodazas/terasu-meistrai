@@ -37,7 +37,7 @@ export function Header() {
 
   return (
     <header ref={header} className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="wrap flex h-16 items-center gap-3 lg:h-20 lg:gap-8">
+      <div className="wrap flex h-16 items-center gap-3 lg:h-20 lg:gap-5 xl:gap-8">
         <Link to="/" aria-label="Terasų meistrai, pradžia" className="-m-2 mr-auto p-2">
           <Logo />
         </Link>
@@ -50,7 +50,7 @@ export function Header() {
             open ? 'max-lg:visible' : 'max-lg:invisible max-lg:-translate-y-3 max-lg:opacity-0'
           }`}
         >
-          <ul className="lg:flex lg:items-center lg:gap-7">
+          <ul className="lg:flex lg:items-center lg:gap-5 xl:gap-7">
             {navigation.map((n) => (
               <li key={n.to} className="max-lg:border-b max-lg:border-line">
                 <NavLink
@@ -65,7 +65,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link to={QUOTE_LINK} className="btn btn-main !min-h-11 !px-3.5 text-sm max-[359px]:hidden lg:!px-5 lg:text-base">
+        <Link to={QUOTE_LINK} className="btn btn-main !min-h-11 !px-3.5 text-sm max-[359px]:hidden xl:!px-5 xl:text-base">
           Gauti pasiūlymą
         </Link>
 

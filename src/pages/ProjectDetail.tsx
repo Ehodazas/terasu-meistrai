@@ -27,7 +27,7 @@ export default function ProjectDetail() {
 
   const photo = (key: number, className: string, sizes: string, priority = false) => (
     <button type="button" onClick={() => setZoom(key)} aria-label={`Padidinti nuotrauką: ${images[p.images[key]].alt}`} className={`zoom zoom-host block w-full cursor-zoom-in overflow-clip ${className}`}>
-      <Img name={p.images[key]} sizes={sizes} priority={priority} />
+      <Img name={p.images[key]} sizes={sizes} priority={priority} eager />
     </button>
   )
 

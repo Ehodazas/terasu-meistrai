@@ -117,13 +117,13 @@ test.describe('užklausos klausimai @guide', () => {
     await page.getByLabel('Ilgis, m').fill('6');
     await page.getByLabel('Plotis, m').fill('3,5');
     await expect(page.getByText('Apie 21 m²')).toBeVisible();
-    await page.getByLabel('20–60 cm').check();
+    await page.getByLabel('21–60 cm').check();
     await page.getByRole('button', { name: 'Toliau' }).click();
     await page.getByLabel('Laiptai').check();
     await page.getByRole('button', { name: 'Toliau' }).click();
     await page.getByRole('button', { name: 'Praleisti' }).click();
     const sum = page.getByTestId('summary');
-    await expect(sum).toContainText('apie 21 m², aukštis: 20–60 cm');
+    await expect(sum).toContainText('apie 21 m², aukštis: 21–60 cm');
     await sum.getByRole('button', { name: 'Keisti: Lentos' }).click();
     await page.getByLabel(/Medinės lentos/).check();
     // Naršyklės „Atgal“ grąžina į santrauką, pakeitimas jau galioja tame pačiame žingsnyje
@@ -162,6 +162,18 @@ test.describe('užklausos klausimai @guide', () => {
 });
 
 test.describe('kontaktų forma @contact-form', () => {
+  test('tai, kas įvesta dar neįkėlus kodo, neišnyksta', async ({ page }) => {
+    await page.route(/assets\/.*\.js/, async r => { await new Promise(x => setTimeout(x, 1500)); await r.continue(); });
+    await page.goto('kontaktai/', { waitUntil: 'commit' });
+    await form(page).getByLabel('Vardas').fill('Testas');
+    await expect(submit(page)).toBeDisabled();
+    await form(page).getByRole('checkbox', { name: /sutinku/i }).check();
+    await expect(submit(page)).toBeEnabled();
+    await form(page).getByLabel('Telefono numeris').fill('+370 600 00000');
+    await submit(page).click();
+    await expect(page.getByTestId('form-result')).toContainText('užklausa neišsiųsta');
+  });
+
   test('klaidos lietuviškos, fokusas pirmame klaidingame lauke', async ({ page }) => {
     await page.goto('kontaktai/');
     await submit(page).click();

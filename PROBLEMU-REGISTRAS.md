@@ -22,3 +22,7 @@ Svarba: A – trukdo pateikti užklausą arba klaidina, B – aiškiai silpnina 
 | 16 | „Lagai“, „aliejuoti“, „žingsnis“ | B | Lagės, alyvuoti, atstumas | Tekstų auditas |
 | 17 | Galimai tikras el. pašto domenas | B | Rezervuotas `.example` adresas | Peržiūrėta |
 | 18 | Privatumo tekstas su neužpildytais laukais | B | Aprašo tai, ką svetainė iš tikrųjų daro | Palyginta su kodu |
+| 19 | Žyma „pavyzdinis“ per blanki | B | Pašalintas skaidrumas | Prieinamumo testas |
+| 20 | 320–360 ir 1024 px plotyje puslapis slinko į šoną | B | Pataisyti tinkleliai ir meniu tarpai | 9 pločiai × 9 puslapiai: 0 klaidų |
+| 21 | Neįsikėlus kodui forma galėjo įrašyti vardą ir telefoną į adresą | A | Mygtukas įjungiamas tik formai pasiruošus, be JavaScript rodomas paaiškinimas | Peržiūrėta be JavaScript |
+| 22 | Aukščio ribos persidengė ties 20 cm | C | Iki 20, 21–60, daugiau nei 60 cm | @guide |

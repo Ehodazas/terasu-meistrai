@@ -111,7 +111,7 @@ export default function Projects() {
           <ul ref={grid} data-testid="projects" className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-9 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-14">
             {list.map((p, i) => (
               <li key={p.slug} data-flip={p.slug} className={cells[i].span}>
-                <ProjectTile project={p} aspect={cells[i].aspect} sizes={cells[i].sizes} eager={i < 2} heading="h2" state={{ from: search }} />
+                <ProjectTile project={p} aspect={cells[i].aspect} sizes={cells[i].sizes} eager={i < 2} priority={i === 0} heading="h2" state={{ from: search }} />
               </li>
             ))}
           </ul>

@@ -28,6 +28,22 @@ export function QuoteForm() {
   const [v, setV] = useState<QuoteValues>(() => ({ ...(draft ?? empty), ...fromEnquiry(enquiry) }))
   const [errors, setErrors] = useState<QuoteErrors>({})
   const [status, setStatus] = useState<Status>('idle')
+  // Kol kodas neįkeltas, siųsti negalima: naršyklė pati įrašytų vardą ir telefoną į adresą
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    // Lėtame telefone lankytojas gali pradėti rašyti dar neįkėlus kodo – tai, kas įvesta, perimama iš laukų
+    const typed = new FormData(form.current ?? undefined)
+    setV((x) => {
+      const next = { ...x }
+      for (const k of ['name', 'phone', 'email', 'city', 'area', 'message'] as const) next[k] = String(typed.get(k) || x[k])
+      if (typed.get('cover') && !x.cover) next.cover = typed.get('cover') as Cover
+      if (typed.get('contactBy')) next.contactBy = typed.get('contactBy') as QuoteValues['contactBy']
+      next.areaUnknown ||= typed.has('areaUnknown')
+      next.consent ||= typed.has('consent')
+      return next
+    })
+    setReady(true)
+  }, [])
   const form = useRef<HTMLFormElement>(null)
   const result = useRef<HTMLDivElement>(null)
   // Būsena atsinaujina tik po perpiešimo, todėl greitus pakartotinius paspaudimus sustabdo ref
@@ -295,7 +311,10 @@ export function QuoteForm() {
         </div>
       )}
 
-      <button type="submit" aria-disabled={status === 'sending'} className="btn btn-main justify-self-start max-sm:w-full">
+      <noscript>
+        <p className="border-l-4 border-error pl-4 font-semibold">Formai reikia JavaScript. Paskambinkite arba parašykite el. laišką.</p>
+      </noscript>
+      <button type="submit" disabled={!ready} aria-disabled={status === 'sending'} className="btn btn-main justify-self-start max-sm:w-full">
         {status === 'sending' ? 'Siunčiama…' : 'Pateikti užklausą'}
       </button>
     </form>

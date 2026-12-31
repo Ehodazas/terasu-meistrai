@@ -7,7 +7,7 @@
  * Taip turinys matomas ir be JavaScript (paieškos sistemoms, AI įrankiams,
  * nuorodų peržiūroms), o naršyklėje React jį tik „pažadina“ (hydrate).
  */
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -19,12 +19,27 @@ const { render, routes } = await import(pathToFileURL(resolve(ssrDir, 'entry-ser
 
 const EMPTY_ROOT = '<div id="root"></div>'
 
+// Stiliai įrašomi į patį HTML, o abu šriftai (pagrindinis ir lietuviškos raidės) pradedami siųsti iš karto:
+// taip pirmam vaizdui nereikia papildomos kelionės į serverį ir tekstas neišdėstomas du kartus.
+const assets = readdirSync(resolve(dist, 'assets'))
+const css = readFileSync(resolve(dist, 'assets', assets.find((f) => f.endsWith('.css'))), 'utf8')
+const fonts = assets.filter((f) => /-latin(-ext)?-wght-normal-.*\.woff2$/.test(f))
+if (fonts.length !== 2) throw new Error(`Laukta 2 šriftų failų, rasta ${fonts.length}`)
+
+function speed(html) {
+  const link = html.match(/<link rel="stylesheet"[^>]*href="([^"]*\/)[^"/]+\.css">/)
+  if (!link) throw new Error('Nerasta stilių nuoroda')
+  const preload = fonts.map((f) => `<link rel="preload" href="${link[1]}${f}" as="font" type="font/woff2" crossorigin>`).join('')
+  // Funkcija vietoj teksto: „$“ ženklai stiliuose neturi specialios reikšmės
+  return html.replace(link[0], () => `${preload}<style>${css}</style>`)
+}
+
 async function fill(file, path) {
   if (!existsSync(file)) throw new Error(`Nerastas failas: ${file}`)
-  const template = readFileSync(file, 'utf8')
+  const template = speed(readFileSync(file, 'utf8'))
   if (!template.includes(EMPTY_ROOT)) throw new Error(`Faile ${file} nerastas ${EMPTY_ROOT}`)
   const html = await render(path)
-  writeFileSync(file, template.replace(EMPTY_ROOT, `<div id="root">${html}</div>`))
+  writeFileSync(file, template.replace(EMPTY_ROOT, () => `<div id="root">${html}</div>`))
   return html.length
 }
 

@@ -30,7 +30,7 @@ const n = Math.floor(WID / (BOARD + GAP))
 const boards = Array.from({ length: n }, (_, i) => {
   const y = i * (BOARD + GAP)
   const end = y < 130 ? LEN : y < 230 ? 300 : 150
-  return { b: box(0, end, y, y + BOARD, 0, 3), grain: [0.32, 0.68].map((k) => line([4, y + BOARD * k, 3], [end - 4, y + BOARD * k, 3])) }
+  return { b: box(0, end, y, y + BOARD, 0, 3), grain: [0.32, 0.68].map((k) => line([4, y + BOARD * k, 3], [end - 4, y + BOARD * k, 3])).join('') }
 })
 const joists = Array.from({ length: 11 }, (_, i) => {
   const x = 8 + i * 44
@@ -70,10 +70,13 @@ export function DeckDrawing() {
   // Linijos nubrėžiamos tik jei schema dar žemiau ekrano; be JavaScript ji matoma iš karto
   useEffect(() => {
     const el = svg.current
-    if (!el || el.getBoundingClientRect().top < window.innerHeight) return
-    el.classList.add('draw')
+    if (!el) return
+    let first = true
     const io = new IntersectionObserver(
       ([e]) => {
+        // Pirmas pranešimas ateina iškart: jei schema dar nematoma, paruošiama nubrėžti
+        if (first && !e.isIntersecting && e.boundingClientRect.top > 0) el.classList.add('draw')
+        first = false
         if (!e.isIntersecting) return
         el.classList.add('drawn')
         io.disconnect()
@@ -119,9 +122,7 @@ export function DeckDrawing() {
               {boards.map(({ b, grain }, i) => (
                 <g key={i}>
                   <Solid b={b} tones={[i % 3 === 1 ? '#eec78f' : i % 3 === 2 ? '#e3b678' : '#e9be83', '#c99a5e', '#b38347']} d={0.4 + i * 0.022} />
-                  {grain.map((g) => (
-                    <path key={g} pathLength={1} d={g} fill="none" stroke="#b98a50" strokeWidth=".7" style={{ '--d': `${0.55 + i * 0.022}s` } as React.CSSProperties} />
-                  ))}
+                  <path pathLength={1} d={grain} fill="none" stroke="#b98a50" strokeWidth=".7" style={{ '--d': `${0.55 + i * 0.022}s` } as React.CSSProperties} />
                 </g>
               ))}
             </g>

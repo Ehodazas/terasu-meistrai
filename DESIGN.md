@@ -120,7 +120,7 @@
 |---|---|---|---|---|
 | Hero pakopos | Trys pakopos pakyla iš eilės ir parodo puslapio idėją | įkėlimas, kartą | CSS 0,6 s, 0/80/130 ms | stovi vietoje |
 | Brėžinys | Dalys nubrėžiamos statybos tvarka | pasirodo ekrane, kartą | CSS stroke-dashoffset | nubrėžtas iš karto |
-| Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas | CSS view timeline | pilna nuotrauka |
+| Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas, tik nuo 1024 px | CSS view timeline | pilna nuotrauka |
 | Filtrai | Likę projektai nuslenka į naują vietą | pasirinkimas | WAAPI FLIP 280 ms | keičiasi iš karto |
 | Klausimų žingsnis | Pirmyn – iš dešinės, atgal – iš kairės | mygtukas | WAAPI 200 ms | keičiasi iš karto |
 | DUK, meniu, peržiūra, mygtukas | Parodo, kas pasikeitė | veiksmas | CSS 150–200 ms | be judesio |
@@ -138,6 +138,8 @@
 - 2026-12-31 – kainos orientyras iš vieno viešo šaltinio su data – savo įkainių demonstracinė įmonė neturi.
 - 2026-12-31 – demonstracinė svetainė lieka indeksuojama, kaip ir buvo – sprendimą dėl `noindex` priima savininkas.
 - 2026-12-31 – registro „vengtini“ sutapimai: „Gauti pasiūlymą“ ir užsakymo eiga palikti, nes nurodyti užduotyje.
+- 2026-12-31 – testų serveris suspaudžia tekstinius failus kaip „GitHub Pages“ – be to „Lighthouse“ matavo aplinką, kokios lankytojai negauna.
+- 2026-12-31 – puslapis hidratuojamas dalimis (`startTransition`) – telefone ilgiausios užduotys sutrumpėjo, greitis nuo 83 iki 91 (tas pats serveris).
 
 ## Skills log
 | Skill / reference | Step | Problem it solved | Benefit (evidence) | Cost |
