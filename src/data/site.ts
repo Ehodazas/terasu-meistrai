@@ -9,6 +9,11 @@ export const site = {
   url: 'https://ehodazas.github.io/terasu-meistrai',
   isPlaceholder: true,
 
+  /** Veiklos pradžios metai ir įgyvendintų projektų skaičius (rodoma pradžioje ir „Apie mus“). */
+  since: 2014,
+  /** PAVYZDINIS skaičius – pakeiskite tikru. */
+  projectsDone: 240,
+
   phone: '+370 600 00000',
   phoneHref: 'tel:+37060000000',
   email: 'info@terasu-meistrai.example',

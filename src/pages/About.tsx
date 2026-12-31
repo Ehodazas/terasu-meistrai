@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
+import { Numbers } from '../components/Numbers'
 import { Seo } from '../components/Seo'
 import { Arrow, PageHead, QuoteCall } from '../components/Ui'
 import { seo } from '../data/seo'
+import { site } from '../data/site'
 
 const agreed = [
   ['Terasos vieta ir matmenys', 'Plotas, forma, aukštis nuo žemės, durų slenksčio aukštis.'],
@@ -18,8 +20,13 @@ export default function About() {
     <>
       <Seo entry={seo.about} />
       <PageHead title="Apie Terasų meistrus">
-        <p>Įrengiame medines ir WPC terasas, montuojame jų konstrukcijas, laiptus ir turėklus, atnaujiname senas terasas.</p>
+        <p>Terasas įrengiame nuo {site.since} metų. Klojame medines ir WPC lentas, montuojame jų konstrukcijas, laiptus ir turėklus, atnaujiname senas terasas.</p>
       </PageHead>
+
+      <div className="wrap mb-14 lg:mb-20">
+        <Numbers />
+        {site.isPlaceholder && <p className="note mt-3">Skaičiai pavyzdiniai.</p>}
+      </div>
 
       <div className="wrap grid items-start gap-x-10 gap-y-10 lg:grid-cols-12">
         <div className="aspect-[4/5] overflow-clip lg:col-span-5">

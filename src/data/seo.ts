@@ -33,7 +33,7 @@ export const seo = {
   about: {
     path: '/apie-mus',
     title: `Apie mus | ${brand}`,
-    description: 'Kokius terasų įrengimo darbus atliekame, kam dirbame, kaip parenkame medžiagas ir ką suderiname prieš pradėdami montuoti.',
+    description: 'Terasas įrengiame nuo 2014 metų. Kokius darbus atliekame, kam dirbame, kaip parenkame medžiagas ir ką suderiname prieš pradėdami montuoti.',
   },
   contact: {
     path: '/kontaktai',

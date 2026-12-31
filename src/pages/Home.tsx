@@ -6,6 +6,7 @@ import { Demo } from '../components/Demo'
 import { Faq } from '../components/Faq'
 import { HeroVideo } from '../components/HeroMedia'
 import { Img } from '../components/Img'
+import { Numbers } from '../components/Numbers'
 import { QuickQuote } from '../components/QuickQuote'
 import { Seo } from '../components/Seo'
 import { Arrow } from '../components/Ui'
@@ -38,6 +39,7 @@ export default function Home() {
         <DeckAssembly />
         <Materials />
         <Flow />
+        <AboutUs />
         <section aria-labelledby="klausimai">
           <div className="wrap section grid gap-x-16 gap-y-14 lg:grid-cols-2">
             <div>
@@ -270,6 +272,32 @@ function Flow() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  )
+}
+
+/** Trumpai apie įmonę: nuotrauka, keli sakiniai ir du skaičiai. */
+function AboutUs() {
+  return (
+    <section aria-labelledby="apie" className="on-dark grid bg-spruce text-paper lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="zoom relative h-64 overflow-clip lg:h-auto">
+        <div className="absolute inset-0">
+          <Img name="karkaso-lentos" sizes="(min-width:1024px) 42vw, 100vw" className="object-[50%_60%]" />
+        </div>
+      </div>
+      <div>
+        <div className="px-5 py-14 sm:px-8 lg:py-20 lg:pr-14 lg:pl-16 2xl:pr-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
+          <h2 id="apie">Apie Terasų meistrus</h2>
+          <p className="mt-5 max-w-[56ch] text-paper/85 lg:text-lg">
+            Terasas įrengiame nuo {site.since} metų. Dirbame su namų ir sodybų savininkais, kavinėmis ir kitais verslo objektais: montuojame konstrukcijas, klojame medines ir WPC lentas, atnaujiname senas terasas.
+          </p>
+          <Link to="/apie-mus" className="link mt-3">
+            Daugiau apie mus <Arrow />
+          </Link>
+          {site.isPlaceholder && <p className="mt-5 text-sm text-paper/85">Skaičiai pavyzdiniai.</p>}
+        </div>
+        <Numbers />
       </div>
     </section>
   )

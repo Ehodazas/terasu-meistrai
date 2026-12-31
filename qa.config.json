@@ -29,7 +29,8 @@
     "@call",
     "@quick",
     "@responsive",
-    "@links"
+    "@links",
+    "@numbers"
   ],
   "integrationFeatures": [],
   "preview": {

@@ -424,3 +424,31 @@ test.describe('nuorodos @links', () => {
     expect(bad).toEqual([]);
   });
 });
+
+test.describe('įmonės skaičiai @numbers', () => {
+  for (const path of ['', 'apie-mus/']) {
+    test(`/${path}: suskaičiuoja iki galutinių reikšmių`, async ({ page }) => {
+      await page.goto(path);
+      const n = page.getByTestId('numbers');
+      await n.scrollIntoViewIfNeeded();
+      const values = () => n.getByTestId('count').allTextContents();
+      await expect.poll(values, { timeout: 8000 }).toEqual(['2014', '240']);
+      await expect(page.getByText('Terasas įrengiame nuo 2014 metų')).toBeVisible();
+    });
+  }
+  test('pradžioje skaičiuoja nuo mažesnės reikšmės', async ({ page }) => {
+    await page.goto('');
+    const last = page.getByTestId('numbers').getByTestId('count').last();
+    await expect.poll(() => last.textContent()).toBe('0');
+    await page.getByTestId('numbers').scrollIntoViewIfNeeded();
+    await expect(last).toHaveText('240', { timeout: 8000 });
+  });
+});
+
+test.describe('skaičiai be judesio @numbers @reduced-motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('iš karto galutiniai', async ({ page }) => {
+    await page.goto('');
+    await expect(page.getByTestId('numbers').getByTestId('count')).toHaveText(['2014', '240']);
+  });
+});
