@@ -72,7 +72,7 @@
 | Kontaktų forma | Vardas ir telefonas arba el. paštas; demo režime nesiunčia | `VITE_FORM_ENDPOINT` (tuščia) | @contact-form |
 | Nuotraukų peržiūra | Naršyklės `dialog`, rodyklės, braukimas, Escape | – | @gallery |
 | Konstrukcijos brėžinys | Numeris ar eilutė išryškina dalį; visi paaiškinimai matomi ir be to | `content.ts` | @drawing |
-- Skambinimo mygtukas (@call): telefone juodas ragelis apačioje dešinėje savo juostoje (`--bar`), puslapis baigiasi virš jos, todėl turinio neuždengia. Numeris iš `site.ts`.
+- Skambinimo mygtukas (@call): telefone vien juoda ragelio ikona apačioje dešinėje, be juostos ir numerio (savininko sprendimas). Numeris iš `site.ts`.
 - Atsisakyta: 3D planuoklės ir kainos skaičiuoklės (nėra tikrų įkainių), žemėlapio (nėra adreso), atsiliepimų ir skaičių juostos (nėra faktų), analitikos.
 
 ## Brand
@@ -81,7 +81,7 @@
 
 ## Concept
 - Sentence: svetainė sudėta iš lentų – nuotraukos ir medžiagos guli greta su siaurais tarpais, o viena terasa eina per visus puslapius: kontūru fone ir surenkama slenkant.
-- Hero: kairėje antraštė ir du veiksmai ant blankaus terasos brėžinio, dešinėje 18 s vaizdo montažas iki ekrano krašto. Pirmas kadras – lentų klojimas. Be rėmelio ir laiptelių; nedidelis pauzės mygtukas įrašo kampe.
+- Hero: kairėje antraštė ir du veiksmai ant blankaus terasos brėžinio, dešinėje 18 s vaizdo montažas iki ekrano krašto. Pirmas kadras – lentų klojimas. Be rėmelio ir laiptelių; įrašas sukasi nuolat, be valdymo.
 - Signature element: terasa, kuri slenkant surenkama – atramos → sijos → lagės → lentos → baigta terasa (`DeckAssembly.tsx`). Atsako į klausimą „už ką moku, jei lentų dar nematyti?“
 - Skirtumas nuo registro: iki šiol buvo tamsus foto hero, Manrope + Inter, skyriai 01–06. Visa tai pašalinta.
 
@@ -142,7 +142,7 @@
 - 2026-12-31 – testų serveris suspaudžia tekstinius failus kaip „GitHub Pages“ – be to „Lighthouse“ matavo aplinką, kokios lankytojai negauna.
 - 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
 - 2026-12-31 – eksperimentas šakoje `eksperimentas-judantis-hero`: išbandytos keičiamos nuotraukos (`/?hero=foto`), persidengiantis blokas ir plati juosta (atmesti). Pasirinkta kryptis – vaizdo montažas pagal savininko pavyzdį. TimberTech ir Deckorators taip pat rodo 14–15 s įrašą.
-- 2026-12-31 – banerio įrašui grąžintas nedidelis pauzės mygtukas (WCAG 2.2.2), savininkui sutikus.
+- 2026-12-31 – banerio įrašas be pauzės mygtuko, ragelis be juostos: galutinis savininko sprendimas. Žinomas nukrypimas nuo WCAG 2.2.2; pasirinkus mažiau judesio rodoma nuotrauka.
 - 2026-12-31 – pradžia perdaryta pagal savininko patvirtintą antrą maketą (`portfelis/maketas-2`): idėjos iš terasustatyba.lt, terasosirengimas.lt, emkoprojects.lt ir montis.lt, struktūra ir vaizdas savi. Išgalvoti skaičiai ir netikra „prieš“ nuotrauka neįkelti.
 - 2026-12-31 – laiptelių motyvas pašalintas visoje svetainėje (kvietimas, medžiagos, projektai, klausimai); liko tik ženkle. Nuotraukos suvienodintos ruošiant failus (`scripts/images.mjs`, `grade`), medžiagų pavyzdžių spalvos nekeistos.
 

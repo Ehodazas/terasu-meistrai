@@ -43,17 +43,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
-    scroll-padding-bottom: calc(var(--bar) + 1rem);
-    /* Skambinimo juostos aukštis telefone */
-    --bar: 0px;
-  }
-  @media (max-width: 767px) {
-    html {
-      --bar: calc(4.25rem + env(safe-area-inset-bottom));
-    }
   }
   body {
-    padding-bottom: var(--bar);
     @apply bg-paper font-sans text-base text-ink antialiased;
   }
   h1,
@@ -244,7 +235,7 @@
   .asm-in {
     position: sticky;
     top: 4rem;
-    height: calc(100svh - 4rem - var(--bar));
+    height: calc(100svh - 4rem);
     overflow: clip;
   }
   @media (max-width: 1023px) {
