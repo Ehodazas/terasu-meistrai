@@ -12,7 +12,7 @@ const port = Number(process.argv[3] || 4173);
 const base = (existsSync('qa.config.json') && JSON.parse(readFileSync('qa.config.json', 'utf8')).basePath) || '/';
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
-  '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain', '.xml': 'application/xml', '.pdf': 'application/pdf' };
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain', '.xml': 'application/xml', '.pdf': 'application/pdf' };
 
 // Never served: dotfiles/dirs, dependencies, QA/test infrastructure and project config.
 const PRIVATE_DIRS = new Set(['node_modules', 'tests']);

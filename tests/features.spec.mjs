@@ -314,3 +314,37 @@ test.describe('sumažintas judesys @reduced-motion', () => {
     expect(await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect.getComputedTiming().duration > 50 && !(a.timeline instanceof (window.ViewTimeline ?? class {}))).length)).toBe(0);
   });
 });
+
+test.describe('judantis pagrindinis baneris @hero', () => {
+  const at = page => page.getByTestId('hero-photos').getAttribute('data-at');
+  test('nuotrauka pasikeičia pati, pauzė ją sustabdo', async ({ page }) => {
+    await page.goto('');
+    await expect.poll(() => at(page), { timeout: 12000 }).toBe('1');
+    await page.getByTestId('hero-toggle').click();
+    await expect(page.getByTestId('hero-toggle')).toHaveAccessibleName(/Paleisti/);
+    await page.waitForTimeout(1500);
+    const now = await at(page);
+    await page.waitForTimeout(5000);
+    expect(await at(page)).toBe(now);
+  });
+
+  test('pasirinkus nuotrauką rodoma ji ir jos projektas', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'telefone lieka tik pauzės mygtukas');
+    await page.goto('');
+    await page.getByRole('button', { name: /3 nuotrauka/ }).click();
+    await expect.poll(() => at(page)).toBe('2');
+    await expect(page.getByRole('link', { name: /Projekto pavyzdys/ })).toHaveAttribute('href', /pilka-wpc-terasa/);
+    await page.waitForTimeout(5500);
+    expect(await at(page)).toBe('2');
+  });
+});
+
+test.describe('judantis baneris be judesio @hero @reduced-motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('savaime nesikeičia', async ({ page }) => {
+    await page.goto('');
+    await page.waitForTimeout(6500);
+    expect(await page.getByTestId('hero-photos').getAttribute('data-at')).toBe('0');
+    await expect(page.getByTestId('hero-toggle')).toHaveAccessibleName(/Paleisti/);
+  });
+});

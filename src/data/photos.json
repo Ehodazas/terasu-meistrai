@@ -30,9 +30,11 @@
       480,
       800,
       1200,
-      1600
+      1600,
+      2200
     ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsABABoJaACdH8AFwRFu5yugAD+zf5IHFgof1h+0wfID32Is4Fgw4tqe/j2EKB0J7TccQjMFgK/kfGNCU48LhOsSgAA"
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAsABABoJaACdAC91+SWUV0AAP7N/lMaNqw32+j76ey113aGiAFXKXE658VGRQcJxCx+SFN/AW9xXSBtvVHJLzOMowgA",
+    "xl": true
   },
   "keli-lygiai-2": {
     "unsplash": "1656646549607-8fda5837a4ca",
@@ -78,9 +80,11 @@
       480,
       800,
       1200,
-      1600
+      1600,
+      2200
     ],
-    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAsABABoJYgCdADc0cb3HBAA/qEkPhHAq2LsUSIOrgszu+gKRmFHiWz/XiMXbuj+hHqRihmo5XjE8AA="
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAgCdASoQAAsABABoJYgCdAELyOSCOmVHgAD+oSKdxhLC9Jxauh/tDRzq2jfGr+iuiqIImrvh8ORq7wTQiocKyghckAAA",
+    "xl": true
   },
   "tamsi-terasa": {
     "unsplash": "1792782418351-77a679ef408b",
@@ -136,9 +140,11 @@
       480,
       800,
       1200,
-      1600
+      1600,
+      2200
     ],
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAsABABoJYwCdADL6a9ZdzgAAPhabXQ4KDia+1FaS7w6rR4h0I3E4qhdtHBuxsD6ZCScDgZDikCjZcE1WAAA"
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsABABoJYwCdAC2JhZdzgAA+FptdqO3eWdJU6HkqRveALbG5pk3lsqn6atQ/44WT5cNZHp22g17WO04S9NSNbgAAA==",
+    "xl": true
   },
   "wpc-stalas": {
     "unsplash": "1613544723412-b331bda01e87",

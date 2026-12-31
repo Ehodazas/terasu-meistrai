@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { DeckDrawing } from '../components/DeckDrawing'
 import { Demo } from '../components/Demo'
 import { Faq } from '../components/Faq'
+import { HeroPhotos, HeroVideo } from '../components/HeroMedia'
 import { Img } from '../components/Img'
 import { OrderSteps } from '../components/OrderSteps'
 import { Price } from '../components/Price'
@@ -77,20 +78,15 @@ export default function Home() {
 }
 
 function Hero() {
-  const p = getProject('wpc-terasa-prie-namo-pusyne')!
+  // Eksperimentas: /?hero=video rodo vaizdo įrašą, be jo – besikeičiančios nuotraukos
+  const video = useSearchParams()[0].get('hero') === 'video'
   return (
     <section aria-labelledby="h1" className="steps relative overflow-clip lg:h-[calc(100svh-5rem)] lg:max-h-[860px] lg:min-h-[600px]">
       <div className="relative h-[43svh] max-h-[460px] min-h-[230px] overflow-clip lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
-        <Img name={p.images[0]} priority sizes="100vw" className="object-[46%_60%] lg:object-[50%_72%]" />
-        <Link
-          to={`/atlikti-darbai/${p.slug}`}
-          className="absolute right-0 bottom-0 hidden min-h-11 items-center gap-2 bg-paper px-4 text-sm font-medium underline-offset-4 hover:underline lg:flex"
-        >
-          Projekto pavyzdys: terasa prie stiklinio fasado, {p.cover}
-        </Link>
+        {video ? <HeroVideo /> : <HeroPhotos />}
       </div>
 
-      <div className="relative bg-paper lg:absolute lg:bottom-0 lg:left-0 lg:flex lg:w-full lg:items-end lg:bg-transparent">
+      <div className="relative bg-paper lg:absolute lg:bottom-0 lg:left-0 lg:flex lg:items-end lg:bg-transparent">
         {/* Telefone pakopos kyla virš teksto */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-full flex h-14 items-end overflow-hidden lg:hidden">
           <div className="step h-full w-[58%] bg-paper" />
