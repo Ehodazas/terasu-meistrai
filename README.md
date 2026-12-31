@@ -67,6 +67,8 @@ Visos dabartinės nuotraukos – iliustracinės, iš [Unsplash](https://unsplash
 veiklai, autoriaus nurodyti nebūtina). Jų ID nurodyti `src/data/photos.json` (`unsplash` laukas).
 Jos **nėra** įmonės darbai, todėl prieš paleidžiant rekomenduojama naudoti savo objektų nuotraukas.
 
+Visos aplinkos nuotraukos automatiškai suvienodinamos (šviesumas, sodrumas, tonas), medžiagų pavyzdžiai – ne.
+
 1. Originalą (bent 1600 px pločio) įdėkite į `.qa/orig/<raktas>.jpg`.
 2. `src/data/photos.json` pridėkite arba pataisykite įrašą su lietuvišku `alt`.
    (`"neutral": true` pašalina rausvą atspalvį.)
@@ -78,7 +80,7 @@ Socialinių tinklų paveikslėlis – `public/images/og-image.jpg` (1200×630).
 
 `public/video/terasos-960` (kompiuteriui) ir `terasos-640` (telefonui), po du formatus: WebM ir MP4. 18 s montažas be garso
 iš nemokamų [Pexels](https://www.pexels.com/license/) įrašų (ID 8820341, 8829710, 8829711, 8829530, 5973223, 10614138) ir dviejų
-projektų nuotraukų. Turėdami savo darbų filmuotą medžiagą, pakeiskite failus tais pačiais pavadinimais (5:4, iki ~3 MB).
+projektų nuotraukų. Pirmas kadras turi sutapti su nuotrauka `lentu-klojimas`. Turėdami savo darbų filmuotą medžiagą, pakeiskite failus tais pačiais pavadinimais (5:4, iki ~3 MB).
 
 ## 5. Projektų (atliktų darbų) keitimas
 

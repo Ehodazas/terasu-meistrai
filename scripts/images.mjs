@@ -29,6 +29,43 @@ async function neutral(img) {
   return sharp(data, { raw: info })
 }
 
+/** Medžiagų pavyzdžių spalvos nekeičiamos: lankytojas pagal jas renkasi lentas. „lentu-klojimas“ turi sutapti su vaizdo įrašu. */
+const isSample = (key) => /^(lenta|lentu-klojimas|pavyzdys|wpc-lentos|wpc-rifliuotos)/.test(key)
+
+/**
+ * Visoms aplinkos nuotraukoms – ta pati išvaizda: artimas šviesumas, ramesnis sodrumas, švelnesni šešėliai,
+ * šiek tiek šiltesni šviesūs tonai. Kiekviena koreguojama tiek, kiek nutolusi nuo bendro lygio.
+ */
+async function grade(img) {
+  const { data: d, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const lum = (r, g, b) => 0.3 * r + 0.59 * g + 0.11 * b
+  let [R, G, B, S, n] = [0, 0, 0, 0, 0]
+  for (let i = 0; i < d.length; i += 39) {
+    const [r, g, b] = [d[i], d[i + 1], d[i + 2]]
+    const l = lum(r, g, b)
+    if (l < 12 || l > 246) continue
+    R += r; G += g; B += b; S += Math.max(r, g, b) - Math.min(r, g, b); n++
+  }
+  R /= n; G /= n; B /= n; S /= n
+  const L = lum(R, G, B)
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
+  const balance = [R / 1.035, G, B / 0.93].map((c) => 1 + 0.35 * (L / c - 1))
+  const gamma = clamp(1 + 0.75 * (Math.log(118 / 255) / Math.log(L / 255) - 1), 0.78, 1.06)
+  const sat = clamp(1 + 0.7 * (30 / S - 1), 0.74, 0.98)
+  const curve = Array.from({ length: 256 }, (_, i) => 9 + 255 * (i / 255) ** gamma * (243 / 255))
+  for (let i = 0; i < d.length; i += 3) {
+    const r = curve[Math.min(255, d[i] * balance[0]) | 0]
+    const g = curve[Math.min(255, d[i + 1] * balance[1]) | 0]
+    const b = curve[Math.min(255, d[i + 2] * balance[2]) | 0]
+    const l = lum(r, g, b)
+    const warm = (l / 255) * 4 // šviesūs tonai šiltesni, šešėliai žalsvesni
+    d[i] = clamp(l + (r - l) * sat + warm - 1.5, 0, 255)
+    d[i + 1] = clamp(l + (g - l) * sat + 1, 0, 255)
+    d[i + 2] = clamp(l + (b - l) * sat - warm, 0, 255)
+  }
+  return sharp(d, { raw: info })
+}
+
 for (const [key, p] of Object.entries(photos)) {
   if (only.length ? !only.includes(key) : existsSync(`public/images/${key}-480.avif`)) continue
   const src = `.qa/orig/${key}.jpg`
@@ -46,6 +83,7 @@ for (const [key, p] of Object.entries(photos)) {
   }
   if (p.tone) img = img.modulate(p.tone) // pvz., { "saturation": 0.88 }
   if (p.neutral) img = await neutral(img)
+  if (!isSample(key)) img = await grade(img)
   const base = await img.jpeg({ quality: 95 }).toBuffer({ resolveWithObject: true })
   const widths = [480, 800, 1200, 1600, ...(p.xl ? [2200] : [])].filter((w) => w <= base.info.width)
   for (const w of widths) {

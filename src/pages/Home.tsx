@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { DeckAssembly, DeckOutline } from '../components/DeckAssembly'
+import { DeckAssembly } from '../components/DeckAssembly'
+import { DeckOutline } from '../components/DeckOutline'
 import { Demo } from '../components/Demo'
 import { Faq } from '../components/Faq'
 import { HeroVideo } from '../components/HeroMedia'
@@ -61,7 +62,7 @@ function Hero() {
         <HeroVideo />
       </div>
       <div className="relative overflow-clip px-5 pt-7 pb-6 sm:px-8 lg:flex lg:flex-col lg:justify-center lg:py-0 lg:pr-8 lg:pl-14 2xl:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
-        <DeckOutline className="absolute -bottom-60 -left-16 hidden w-[54rem] max-w-none opacity-45 lg:block" />
+        <DeckOutline className="absolute -bottom-80 -left-16 hidden w-[54rem] max-w-none opacity-45 lg:block" />
         <h1 id="h1" className="relative max-w-[12ch] !text-hero sm:max-w-none lg:max-w-[12ch]">
           Medinių ir WPC terasų įrengimas
         </h1>
@@ -74,7 +75,7 @@ function Hero() {
             Peržiūrėti projektus
           </Link>
         </div>
-        <p className="relative mt-5 text-sm text-ink-2 max-md:pr-16 lg:mt-8">
+        <p className="relative mt-5 text-sm text-ink-2 lg:mt-8">
           Dirbame {site.region} <Demo>pavyzdinis regionas</Demo>
         </p>
       </div>
@@ -100,7 +101,7 @@ function Types() {
           </Link>
         </div>
         {/* Trys skirtingo pločio „lentos“ su siaurais tarpais */}
-        <ul className="tone mt-7 grid grid-cols-2 gap-1.5 lg:mt-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,4fr)_minmax(0,4fr)]">
+        <ul className="mt-7 grid grid-cols-2 gap-1.5 lg:mt-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,4fr)_minmax(0,4fr)]">
           {types.map((t, i) => (
             <li key={t.title} className={i ? '' : 'max-lg:col-span-2'}>
               <Link to={t.to} className="group flex h-full flex-col bg-spruce text-paper">
@@ -117,7 +118,7 @@ function Types() {
             </li>
           ))}
         </ul>
-        <ul className="tone mt-1.5 grid grid-cols-3 gap-1.5 lg:grid-cols-5">
+        <ul className="mt-1.5 grid grid-cols-3 gap-1.5 lg:grid-cols-5">
           {picks.map((slug, i) => {
             const p = getProject(slug)!
             return (
@@ -150,7 +151,7 @@ const icons: ReactNode[] = [
 function Services() {
   return (
     <section aria-labelledby="paslaugos" className="grid bg-larch lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="tone relative h-60 lg:h-auto">
+      <div className="relative h-60 lg:h-auto">
         <div className="zoom absolute inset-0 overflow-clip">
           <Img name="terasos-montavimas" sizes="(min-width:1024px) 42vw, 100vw" className="object-[50%_70%]" />
         </div>
@@ -193,17 +194,24 @@ function Materials() {
         <ul className="mt-7 grid gap-6 lg:mt-10 lg:gap-1.5">
           {materials.map((m) => (
             <li key={m.slug}>
-              <Link to={`/terasu-tipai#${m.slug}`} className="group grid items-center gap-x-7 gap-y-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,7fr)]">
-                <h3 className="!text-lg decoration-larch-2 decoration-[3px] underline-offset-4 group-hover:underline">{m.name}</h3>
-                <p className="text-ink-2 max-lg:row-start-3">{m.short}</p>
-                <div className="zoom h-20 overflow-clip max-lg:row-start-1 lg:h-28">
-                  <Img name={planks[m.slug] ?? m.image} alt="" sizes="(min-width:1024px) 46vw, 92vw" className="object-[50%_42%]" />
+              <Link to={`/terasu-tipai#${m.slug}`} className="group grid items-stretch lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]">
+                <div className="zoom h-20 overflow-clip lg:h-full lg:min-h-36">
+                  <Img name={planks[m.slug] ?? m.image} alt="" sizes="(min-width:1024px) 58vw, 92vw" className="object-[50%_42%]" />
+                </div>
+                <div className="flex items-center justify-between gap-6 max-lg:pt-3 lg:bg-white lg:px-9 lg:py-5">
+                  <div>
+                    <h3 className="decoration-larch-2 decoration-[3px] underline-offset-4 group-hover:underline">{m.name}</h3>
+                    <p className="mt-1 max-w-[36ch] text-ink-2">{m.short}</p>
+                  </div>
+                  <span className="text-larch-deep transition-[translate] duration-200 group-hover:translate-x-1 max-lg:hidden">
+                    <Arrow />
+                  </span>
                 </div>
               </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-10 grid gap-x-7 gap-y-5 border-t-2 border-ink pt-7 lg:mt-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,7fr)]">
+        <div className="mt-10 grid gap-x-14 gap-y-5 border-t-2 border-ink pt-7 lg:mt-12 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
           {[
             [marketPrice.materials, 'medžiagos'],
             [marketPrice.labour, 'montavimo darbai'],

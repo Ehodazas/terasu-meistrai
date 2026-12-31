@@ -15,17 +15,14 @@ const mats: { value: Mat; label: string }[] = [
   { value: 'wpc', label: 'WPC' },
 ]
 
-/** Tinklelio pakopos pagal eilės vietą: 7/5, 4/4/4, 5/7. Likučiai užpildo eilę. */
+/** Eilės kaip skirtingo pločio lentos: 7/5, 4/4/4, 5/7. Eilėje visos plytelės vienodo aukščio. */
 type Cell = { span: string; aspect: string; sizes: string }
-const S = { l: '(min-width:1024px) 55vw, 92vw', m: '(min-width:1024px) 38vw, 92vw', s: '(min-width:1024px) 30vw, 45vw' }
-const big = (span: string, aspect: string): Cell => ({ span: `col-span-2 ${span}`, aspect, sizes: span.includes('5') ? S.m : S.l })
-const small = (extra = ''): Cell => ({ span: `lg:col-span-4 ${extra}`, aspect: 'aspect-[4/5]', sizes: S.s })
-const row2a = [big('lg:col-span-7', 'aspect-[3/2]'), big('lg:col-span-5 lg:mt-20', 'aspect-[3/2] lg:aspect-[5/4]')]
-const row3 = [small(), small('max-lg:mt-8 lg:mt-10'), { ...small('lg:mt-20'), span: 'max-lg:col-span-2 lg:col-span-4 lg:mt-20', aspect: 'aspect-[3/2] lg:aspect-[4/5]' }]
-const row2b: Cell[] = [
-  { span: 'lg:col-span-5 lg:mt-20', aspect: 'aspect-[4/5] lg:aspect-[5/4]', sizes: '(min-width:1024px) 38vw, 45vw' },
-  { span: 'max-lg:mt-8 lg:col-span-7', aspect: 'aspect-[4/5] lg:aspect-[3/2]', sizes: '(min-width:1024px) 55vw, 45vw' },
-]
+const wide = (span: string): Cell => ({ span: `col-span-2 ${span}`, aspect: 'h-60 sm:h-80 lg:h-[27rem]', sizes: '(min-width:1024px) 55vw, 92vw' })
+const half = (span: string): Cell => ({ span, aspect: 'h-44 sm:h-64 lg:h-[27rem]', sizes: '(min-width:1024px) 55vw, 46vw' })
+const third = (span = ''): Cell => ({ span: `lg:col-span-4 ${span}`, aspect: 'h-44 sm:h-64 lg:h-[21rem]', sizes: '(min-width:1024px) 31vw, 46vw' })
+const row2a = [wide('lg:col-span-7'), wide('lg:col-span-5')]
+const row3 = [third(), third(), { ...third('max-lg:col-span-2'), aspect: 'h-60 sm:h-80 lg:h-[21rem]', sizes: '(min-width:1024px) 31vw, 92vw' }]
+const row2b = [half('lg:col-span-5'), half('lg:col-span-7')]
 
 function layout(n: number): Cell[] {
   const out: Cell[] = []
@@ -34,7 +31,7 @@ function layout(n: number): Cell[] {
   for (let i = 0; left > 0; i++) {
     let row = rows[i % rows.length]
     // paskutinės eilės be tuščių vietų: 1 – plati, 2 – dvi, 4 – 2+2
-    if (left === 1) row = [big('lg:col-span-12', 'aspect-[3/2] lg:aspect-[21/9]')]
+    if (left === 1) row = [wide('lg:col-span-12')]
     else if (left === 3) row = row3
     else if (left === 2 || left === 4) row = i % 2 ? row2b : row2a
     out.push(...row)
@@ -108,7 +105,7 @@ export default function Projects() {
         </p>
 
         {list.length ? (
-          <ul ref={grid} data-testid="projects" className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-9 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-14">
+          <ul ref={grid} data-testid="projects" className="mt-6 grid grid-cols-2 gap-1.5 lg:grid-cols-12">
             {list.map((p, i) => (
               <li key={p.slug} data-flip={p.slug} className={cells[i].span}>
                 <ProjectTile project={p} aspect={cells[i].aspect} sizes={cells[i].sizes} eager={i < 2} priority={i === 0} heading="h2" state={{ from: search }} />

@@ -1,48 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { buildStages } from '../data/content'
+import { beams, boards, box, GROUND, joists, LEN, line, poly, posts, pt, WID, type Box, type V } from '../lib/deck'
 import { Img } from './Img'
 import { Arrow } from './Ui'
-
-/*
- * Terasos konstrukcijos aksonometrija. Visi taškai apskaičiuojami iš matmenų (cm),
- * todėl proporcijos tikros. Sluoksniai nuimti pakopomis: lentos → lagės → sijos → atramos.
- */
-type V = [number, number, number]
-const C = Math.cos(Math.PI / 6)
-const pt = ([x, y, z]: V) => [(x - y) * C, (x + y) * 0.5 - z] as const
-const poly = (...v: V[]) => 'M' + v.map((p) => pt(p).map((n) => n.toFixed(1)).join(' ')).join('L') + 'Z'
-const line = (...v: V[]) => 'M' + v.map((p) => pt(p).map((n) => n.toFixed(1)).join(' ')).join('L')
-
-/** Stačiakampis gretasienis: matomos trys briaunos – viršus, kairė (+y) ir dešinė (+x). */
-function box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
-  return {
-    top: poly([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]),
-    left: poly([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]),
-    right: poly([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]),
-  }
-}
-type Box = ReturnType<typeof box>
-
-const LEN = 460
-const WID = 330
-const BOARD = 14.5
-const GAP = 1.8
-const n = Math.floor(WID / (BOARD + GAP))
-/** Lentos trumpėja pakopomis artyn žiūrovo. */
-const boards = Array.from({ length: n }, (_, i) => {
-  const y = i * (BOARD + GAP)
-  const end = y < 130 ? LEN : y < 230 ? 300 : 150
-  return { b: box(0, end, y, y + BOARD, 0, 3), grain: [0.32, 0.68].map((k) => line([4, y + BOARD * k, 3], [end - 4, y + BOARD * k, 3])).join('') }
-})
-const joists = Array.from({ length: 11 }, (_, i) => {
-  const x = 8 + i * 44
-  const y1 = x > 380 ? 200 : x > 290 ? 268 : WID - 4
-  return box(x, x + 6, 0, y1, -16, 0)
-})
-const beams = [24, 164, 296].map((y) => box(0, LEN, y, y + 9, -36, -16))
-const posts = [24, 164, 296].flatMap((y) => [26, 222, 420].map((x) => ({ x, y: y + 4.5 })))
-const GROUND = -78
 
 function Solid({ b, tones }: { b: Box; tones: [string, string, string] }) {
   return (
@@ -62,16 +23,6 @@ const marks: { at: [number, number]; to: V }[] = [
   { at: [330, 118], to: [388, 190, 0] },
   { at: [-120, -52], to: [90, 60, 3] },
 ]
-
-/** Blankus brėžinio kontūras banerio fone – ta pati terasa, tik linijomis. */
-export function DeckOutline({ className = '' }: { className?: string }) {
-  const lines = [...boards.map(({ b }) => b.top + b.left), ...joists.map((b) => b.left), ...beams.map((b) => b.left + b.right), poly([0, -14, 3], [LEN, -14, 3], [LEN, -14, 66], [0, -14, 66])].join('')
-  return (
-    <svg viewBox="-345 -90 780 540" aria-hidden="true" className={className} fill="none" stroke="#c3cbb9" strokeWidth="1" strokeLinejoin="round">
-      <path d={lines} />
-    </svg>
-  )
-}
 
 /**
  * Terasa surenkama slenkant: atramos → sijos → lagės → lentos → baigta terasa.
@@ -123,7 +74,7 @@ export function DeckAssembly() {
   return (
     <section ref={root} aria-labelledby="konstrukcija" data-testid="assembly" data-stage={stage} className="asm on-dark bg-spruce text-paper">
       <div className="asm-in">
-        <div className="wrap grid content-center gap-y-4 py-10 lg:h-full lg:grid-cols-12 lg:gap-x-10 lg:gap-y-6 lg:py-8">
+        <div className="wrap grid content-center gap-y-2.5 py-4 lg:h-full lg:grid-cols-12 lg:gap-x-10 lg:gap-y-6 lg:py-8">
           <div className="lg:col-span-4 lg:self-center">
             <h2 id="konstrukcija">Kaip sukonstruota jūsų terasa</h2>
             <p className="mt-5 hidden max-w-[36ch] text-paper/85 lg:block">Slinkdami matote, kaip terasa surenkama nuo atramų iki lentų. Atramas ir atstumus kiekvienai terasai parenka specialistas.</p>
@@ -131,7 +82,7 @@ export function DeckAssembly() {
               Kaip parenkamos atramos <Arrow />
             </Link>
           </div>
-          <figure className="relative mx-auto w-full max-w-[min(100%,calc((100svh-17rem)*1.44))] lg:col-span-8">
+          <figure className="relative mx-auto w-full max-w-[min(100%,max(11rem,calc((100svh-32rem)*1.44)))] lg:col-span-8 lg:max-w-[min(100%,calc((100svh-17rem)*1.44))]">
             <svg viewBox="-345 -90 780 540" role="img" aria-labelledby="schema-t schema-d" className={`block h-auto w-full overflow-visible transition-opacity duration-500 ${stage === 4 ? 'opacity-0' : ''}`}>
               <title id="schema-t">Terasos konstrukcijos schema</title>
               <desc id="schema-d">Prie namo sienos ant atramų padėtos sijos, ant jų lagės, o ant lagių paklotos lentos. Dalis lentų nuimta, kad matytųsi karkasas.</desc>
@@ -195,7 +146,7 @@ export function DeckAssembly() {
             {buildStages.map((s, i) => (
               <li key={s.title} data-on={stage === i || undefined} className="group relative max-lg:pl-5 lg:pr-6">
                 <span aria-hidden="true" className="absolute h-3.5 w-3.5 bg-[#4a6455] transition-colors duration-200 group-data-on:bg-larch max-lg:top-2.5 max-lg:-left-2 lg:-top-2 lg:left-0" />
-                <button type="button" onClick={() => go(i)} aria-current={stage === i ? 'step' : undefined} className="block w-full pt-1 text-left opacity-75 transition-opacity duration-200 group-data-on:opacity-100 max-lg:min-h-8 lg:pt-4">
+                <button type="button" onClick={() => go(i)} aria-current={stage === i ? 'step' : undefined} className="block w-full pt-0.5 text-left opacity-75 transition-opacity duration-200 group-data-on:opacity-100 max-lg:min-h-8 lg:pt-4">
                   <span className="block font-semibold lg:text-lg">
                     {i + 1}. {s.title}
                   </span>

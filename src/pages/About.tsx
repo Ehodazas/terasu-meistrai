@@ -25,7 +25,7 @@ export default function About() {
         <div className="aspect-[4/5] overflow-clip lg:col-span-5">
           <Img name="terasos-montavimas" sizes="(min-width:1024px) 38vw, 92vw" priority className="object-[50%_70%]" />
         </div>
-        <div className="grid gap-10 lg:col-span-7 lg:mt-24">
+        <div className="grid gap-10 lg:col-span-7">
           <section>
             <h2 className="!text-h3">Kam įrengiame terasas</h2>
             <p className="mt-2 max-w-[60ch] text-ink-2">Namų ir sodybų savininkams, nekilnojamojo turto vystytojams, kavinėms ir kitiems verslo objektams. Galime atlikti visus darbus arba tik dalį, pavyzdžiui, sumontuoti karkasą.</p>

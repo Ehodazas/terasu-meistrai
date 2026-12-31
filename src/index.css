@@ -2,8 +2,8 @@
 @import 'tailwindcss';
 
 /*
- * Dizaino sistema „Terasos lygiai“: skiltys ir nuotraukos jungiasi pakopomis,
- * mygtukai ir medžiagų pavyzdžiai turi lentos proporcijas ir stačius kampus.
+ * Dizaino sistema „Terasos lentos“: nuotraukos ir medžiagos guli greta kaip lentos su siaurais tarpais (gap 6 px),
+ * puslapių fone – tos pačios terasos brėžinys, stačiakampiai mygtukai be šešėlių.
  */
 @theme {
   --color-paper: #f3f4ef;
@@ -43,8 +43,17 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
+    scroll-padding-bottom: calc(var(--bar) + 1rem);
+    /* Skambinimo juostos aukštis telefone */
+    --bar: 0px;
+  }
+  @media (max-width: 767px) {
+    html {
+      --bar: calc(4.25rem + env(safe-area-inset-bottom));
+    }
   }
   body {
+    padding-bottom: var(--bar);
     @apply bg-paper font-sans text-base text-ink antialiased;
   }
   h1,
@@ -212,11 +221,6 @@
 
 }
 
-/* Skirtingų nuotraukų spalvos suvienodinamos */
-.tone img {
-  filter: saturate(0.84) sepia(0.07) contrast(1.03);
-}
-
 /* Terasos surinkimas slenkant (DeckAssembly). „scripting“: be JavaScript skiltis lieka įprasto aukščio */
 .asm-layer,
 .asm-mark {
@@ -240,7 +244,7 @@
   .asm-in {
     position: sticky;
     top: 4rem;
-    height: calc(100svh - 4rem);
+    height: calc(100svh - 4rem - var(--bar));
     overflow: clip;
   }
   @media (max-width: 1023px) {

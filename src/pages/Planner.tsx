@@ -106,16 +106,17 @@ export default function Planner() {
             Iškart rašyti užklausą
           </Link>
 
-          {/* Kelias laipteliais: kiekvienas atsakytas klausimas – pakopa */}
-          <ol className="mt-6 hidden lg:block" aria-label="Klausimai">
+          {/* Klausimų kelias – ta pati linija su kvadratėliais kaip terasos surinkime */}
+          <ol className="mt-7 ml-2 hidden border-l-2 border-line lg:block" aria-label="Klausimai">
             {steps.map((s, i) => (
-              <li key={s} style={{ marginLeft: `${i * 0.9}rem` }} className={`border-l-2 ${i <= at ? 'border-ink' : 'border-line'}`}>
+              <li key={s} className="relative pl-6">
+                <span aria-hidden="true" className={`absolute top-[0.95rem] -left-2 h-3.5 w-3.5 transition-colors duration-200 ${i === at ? 'bg-larch-2' : i < at ? 'bg-ink' : 'bg-line'}`} />
                 <button
                   type="button"
                   disabled={!e.work && i > 0}
                   aria-current={i === at ? 'step' : undefined}
                   onClick={() => goTo(s)}
-                  className={`min-h-11 border-b-2 px-3 text-left disabled:cursor-default ${i === at ? 'border-larch-2 font-semibold' : i < at ? 'border-ink' : 'border-line text-ink-2'}`}
+                  className={`min-h-11 text-left underline-offset-4 enabled:hover:underline disabled:cursor-default ${i === at ? 'font-semibold' : i < at ? '' : 'text-ink-2'}`}
                 >
                   {short[s]}
                 </button>

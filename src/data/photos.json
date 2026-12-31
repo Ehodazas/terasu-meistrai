@@ -1,4 +1,17 @@
 {
+  "lentu-klojimas": {
+    "pexels": "8829711",
+    "alt": "Meistras tvirtina medines terasos lentas prie pušies",
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAA0ABABoJZACdAD6/Ug3+jrAAPpNNaz1ZCZWL2l9PjyBtfoALqNcB9dlVOCPlbwC9bw/cSpOYNdSRkjg8e40vpDlDIOSpye3UjDWLTrgAA==",
+    "w": 1800,
+    "h": 1440,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
   "namas-stiklinis-fasadas": {
     "unsplash": "1787491581050-46697aa48ab6",
     "xl": true,
@@ -15,7 +28,7 @@
       1600,
       2200
     ],
-    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsABABoJQAAYsMWXevbllefAAD9tC3hxk5h5BNGx/mSLkg/pDai9t6EOYuS5oPShKDJ5v2tfnG1Dd7WvtehYI9+uP6AAAA=",
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAsABABoJQAATVtY1F1QpiAA/bQreKaFUglrK97T4Tmg/pDai9t6EOYvHsP8qHoRs8jrpPlCToxWW9CwR7voAAA=",
     "neutral": true
   },
   "keli-lygiai-1": {
@@ -33,7 +46,7 @@
       1600,
       2200
     ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAsABABoJaACdAC91+SWUV0AAP7N/lMaNqw32+j76ey113aGiAFXKXE658VGRQcJxCx+SFN/AW9xXSBtvVHJLzOMowgA",
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsABABoJYgC7ADMJ60bNiAA/ryTsHRpC7TXGJ+Hl2NVOawxRx1qdMgB4GvELsyY+16znq0yjQ5xdZmSCoAA",
     "xl": true
   },
   "keli-lygiai-2": {
@@ -50,7 +63,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAsABABoJYwCdAD68N4sSaAAAP68OWq5uepsirV5YaH+VedHBNpsZ6sObHMwIv2/UV+JSTh5ndSNVKFukcIgu+kl5kOAAAA="
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAsABABoJQBdgB9eFIfS+yAA/nhdWnqM7SCUCUc35STBFEEEATHire7zUY+sREDz1ApBPC5TxLS+iW+VmHSYAAA="
   },
   "keli-lygiai-3": {
     "unsplash": "1656646549569-e3ad3ff8f9f9",
@@ -66,7 +79,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsABABoJQBOj+AC7VkrUNAA9moZpsm4u2CUp8E8wc2m78+yKX6ih2zv97QNSDj8Nhp40O82qZ6cQWpbaZjw1gBXvgAA"
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAsABABoJQBOj+AC+j3iW3mgAPZqGabIXOTntnob4rwmHoh504WYC9LnDvAFuPRjt5tQjg5USUc9q7b3lpZ5KX0AAA=="
   },
   "pakyla-prie-namo": {
     "unsplash": "1574120583586-de8847ae992c",
@@ -83,7 +96,7 @@
       1600,
       2200
     ],
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAgCdASoQAAsABABoJYgCdAELyOSCOmVHgAD+oSKdxhLC9Jxauh/tDRzq2jfGr+iuiqIImrvh8ORq7wTQiocKyghckAAA",
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAwAgCdASoQAAsABABoJQBWACFxyydrCP1MAAD+HqUSaDKb94/2ekVVabOvgLWfx9P4+KEw+0kEzhxpLTznf2kvgAA=",
     "xl": true
   },
   "tamsi-terasa": {
@@ -97,7 +110,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAsABABoJZwAAjxz5m+YAAD2vC/v1pqhKq6yPpOparASxmIxAvCzovw2rGbsznlReaMKA8fMQyg2z7TSiNWGf7Ba0HAA"
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsABABoJZwAAtvfTDQjUQAA+VD89ws28D3dMRru7y1MIBtP6FOn2biVW8iQEA64ZPNydsWyovnIx63MgAAA"
   },
   "laiptai-i-terasa": {
     "unsplash": "1783334418847-9e73a00865a3",
@@ -113,7 +126,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoQABgAPxFysFAsJqSisAgBgCIJZACdMoADSuJnAZyMGZAA/ujQ2csZWRK7xdrBqEikXNLsMcChJ04XRjgG9n8dSBVt0hFIV0qWgb/FGsV74+nRDuijfrFEAEWa3Zm+Ud5zLM4O7c3N1lK1F+SiwAAA"
+    "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwAwCdASoQABgAPxFysFAsJqSisAgBgCIJQBOgAwH7QmYgAP7ZpNoMk5hYcd0Kq0SPCb73h+SQwHH3eHO3cm4si8k0e6rmy1ryfT4+cgU6TDDifndfF9QECm/h+eUr/EKXZ/jL5Rk3xhIQHfqu3BgA"
   },
   "pakelta-terasa": {
     "unsplash": "1792630862573-ad495551bb59",
@@ -126,7 +139,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAsABABoJZgC7AC7BF10AP5wddboW+EUKZhaj/rjiZBAFtBcXgT9ZBPgFSrRkJgwap5XyAA="
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAsABABoJZAC7AECwdE0ZWAAAP5x5+FGD3v54axP4BS9mChDpapikF97VdWUGkBSvDjKtbAAAA=="
   },
   "wpc-poilsio-zona": {
     "unsplash": "1613544723371-23b514a78c85",
@@ -143,7 +156,7 @@
       1600,
       2200
     ],
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsABABoJYwCdAC2JhZdzgAA+FptdqO3eWdJU6HkqRveALbG5pk3lsqn6atQ/44WT5cNZHp22g17WO04S9NSNbgAAA==",
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAsABABoJYwAAizM+ZSquAD4Wm12o7d5Z0lhdhqK0rK/XzfoJ4ciLCb8shPQq2SuvbjDDgDa3y716FfQxgAA",
     "xl": true
   },
   "wpc-stalas": {
@@ -160,7 +173,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAQCdASoQAAsABABoJQBOgBEnkoAA/Wh98MWUkDAloMoMcTfPpAGmBI0JZxePlkLE1GVKT7JWLHjRyeS+VYLj+qHhhCVRxQAAAA=="
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsABABoJQBdgBZT6f9K/AAA/Wh98MWUkDAmAnNF6RjCwoCL18L7CxOKzSOYsErA5R9qpSRAblrzngAAAA=="
   },
   "wpc-lentos": {
     "unsplash": "1790633419052-d8a074f04c48",
@@ -199,7 +212,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoQABwAPxFysVCsJqSisAgBgCIJZQAD5DoOCxjuGc6lpQgAFZAA/tOE+4A8APQT2UkbAjs6oOifG2jNg7nKlAGmKraVNRPDoaDZGio4g1Ym6Z9ZrAl6TDsuyxcn3TbVofxcvaR7t0+32t1gvDc+RKHPfelLebCtkYFQqt1/X0its7sAAAA="
+    "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoQABwAPxFysVAsJqSisAgBgCIJYwAAW+82MlaNGaRGS0XUAP7ThQGM78cisMyu3TUDfeiO3hd2fG7PKrtxyVFr0NZd8XSdaxWDFpO4gxtcQRXl4zvTiqL+bf6Wh0KabEI2I8+exil7qe8ANu9MsLJSPxBObyZlxcV492q5Df4Nd6UogAA="
   },
   "karkaso-lentos": {
     "unsplash": "1773430272778-28c224216811",
@@ -212,7 +225,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoQABwAPxFwsFAsJiSisAgBgCIJYwCAAGUeMP/OFzUdImlAy/BRAAD+8oAffQTNbxuMmkqf3cXLW7EuhY/kCDbAddgL9lpVQrbRICII8cjFVhCWnys00sUyWJ6tzDHuj9FQswPTKWpZCh1A6cHnzfghF1+boYRQSIl9a7v4yK50VeAlvCtJk6MxBEEAAA=="
+    "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBACdASoQABwAPxFysFAsJqSisAgBgCIJYwCAABubMvKu8t3L24cXpYUAAP7ygD9w/xq8lh4x7YM4QDUAFujiwhomxnIHAsLy4L6sBVHFZiby/pDReLBi1X5DYLq5JbGAnOWvRl7E8/RT0HHpeyCZCiVYpEi+bE2FBDn3v8OTTRikpFx2vlU08XL+dONqQ8nMAA=="
   },
   "karkasas": {
     "unsplash": "1504149269576-9900c81eb84d",
@@ -229,7 +242,8 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAsABABoJQBOgB+C4YQ5gAD+RxCk1vFuX7Rf3jCZNM5UpPU9zVqme89tubbc+A7foXE8nYx6ZF+ZRZKwAAAA"
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAsABABoJYwCdAEQfKbzMAAA+3JDTWuKsBAp9CDTaVUQPLFcN+6BcT+MXSBtmH/dYUz3cwSL8AAA",
+    "neutral": true
   },
   "vakaro-terasa": {
     "unsplash": "1624409990662-03f19cc0e0cc",
@@ -242,7 +256,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoQABgAPxFysFAsJqSisAgBgCIJZQDE2CFdItU4VM6o7VCBwAD+01U4cVOs3fv2gPfBxxMEtEIK+B7SH0WQ0qEuFt9pYnKOdy//5S6GTpnAkVVLOO9ByQlB/z86muFRYSW6AAAA"
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoQABgAPxFysFAsJqSisAgBgCIJZQC/OCFU/aeiQWVk43QcsAAA/t6W87vkAf5C4SSzmztUGnUIVbup4BUHgULJ/a9l5Spz2cSc4NBubxgg96DgVHGjehLr3i49XaW67aAAAA=="
   },
   "didele-terasa": {
     "unsplash": "1622630930922-551cb3d15889",
@@ -258,7 +272,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoQAAwABABoJQBOgMXc1M/upW3oLwAA4ZW8PWplkigzjOzaTFFleXgnEVVfoF0NTcq3uOVkoeIfkZiQqjSs+EiSdaYJLZa0vaRU7ZIP7bQAAA=="
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAwABABoJYwCdAECiQLXtY4RAADh4m1AR+1g5mAv9oqIwxcIJPuIOAnEIfQ/w513z5YY798+GlxQwfy9nkAWsjwfXPJ5prmAAA=="
   },
   "metaline-pergole": {
     "unsplash": "1759751104723-db7134de4d5f",
@@ -271,7 +285,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAgCdASoQAAsABABoJaAC7AEXsvqMr7+sCAAA/u3usM5HsPGhK6Laz5wu/RXA6vfoVi6+LA4HG7RGPIgeNRTa4mxsqyxS1y2LjzdarU8JpruJlu1LBS7AAAA="
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsABABoJZgC7ACvpcDLEAD+7e6wpZuIHb/YatoPIKpQbIjVQj+nV+0oZhk24pzbFuNhnZlt8JNUgka0bO4kH5XW9nEAblHzk6VOwAA="
   },
   "lentos-seseliai": {
     "unsplash": "1488441200229-6a4be8f4013d",
@@ -284,7 +298,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoABABoJQBOgBt0vSdExeAA26QL78mKexKZ8QiN/EYWommGZRs0vfPSr6d6E2BnMBGugBVaeJeqLVxUAAAA"
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAoABABoJQBOgCB0MSQ96ybgAMk1PY4cnxe00MRRv4jBazL2YaEEDDh2iVm2NnLS3Brof+a/KAavMgAAAA=="
   },
   "serksnas": {
     "unsplash": "1760873586038-3d40d19e4ca5",
@@ -297,7 +311,7 @@
       1200,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQAAkABABoJZwCdADP2FJuBACewwGAwAZkj1uu1TFMbyYTUHQ0NvAA"
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABABoJaQAAgef7HAAAK2+lab2jwptA0dfmOWy8v9zmu3i4AAA"
   },
   "pavyzdys-pusis": {
     "unsplash": "1632359552106-2599db65f51c",
@@ -345,7 +359,7 @@
   "sodo-laiptai": {
     "unsplash": "1786295101790-6e921b44788a",
     "alt": "Akmeniniai laiptai į pakeltą medinę terasą sode",
-    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABUAPxFysFAsJqSisAgBgCIJYwDE2BguXNMqT+AdR0AA/uMDQZ77qGy83yPzGGlHgI7R0ZtElUHkmwqAzo6VhrrO0QktOclpc6FfOxEQxfUt4yt/g7EAAAA=",
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoQABUAPxFysFAsJqSisAgBgCIJYwDA3Bg8zDEYQKIC6AD+y6VE8sO+humi+UiAsvWhF04XMAV7hYcdTV8cP+ElC3lIWix4CP1VB2M4U9ExozDAYquAAA==",
     "w": 2400,
     "h": 3200,
     "widths": [

@@ -9,6 +9,7 @@ export type ImageKey = keyof typeof photos
 
 export interface Photo {
   unsplash?: string
+  pexels?: string
   alt: string
   w: number
   h: number

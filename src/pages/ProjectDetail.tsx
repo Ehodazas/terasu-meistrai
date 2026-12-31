@@ -43,7 +43,7 @@ export default function ProjectDetail() {
           <div className={`lg:row-span-2 lg:row-start-1 ${portrait ? 'lg:col-span-6' : 'lg:col-span-8'}`}>
             {photo(0, portrait ? 'aspect-[4/5]' : 'aspect-[3/2]', portrait ? '(min-width:1024px) 46vw, 92vw' : '(min-width:1024px) 62vw, 92vw', true)}
             {rest.length > 0 && (
-              <div className={`mt-4 grid gap-4 lg:mt-6 lg:gap-6 ${rest.length > 1 ? 'grid-cols-2' : ''}`}>
+              <div className={`mt-1.5 grid gap-1.5 ${rest.length > 1 ? 'grid-cols-2' : ''}`}>
                 {rest.map((k, n) => (
                   <div key={k}>{photo(n + 1, 'aspect-[3/2]', '(min-width:1024px) 31vw, 46vw')}</div>
                 ))}
@@ -63,14 +63,14 @@ export default function ProjectDetail() {
             <h2 id="sprendimas">Kaip įrengtume</h2>
             {DEMO_PROJECTS && <p className="note mt-3 max-w-[40ch]">Pavyzdinis sprendimas panašiai terasai, ne nuotraukoje matomos terasos aprašymas.</p>}
           </div>
-          <ul className="border-t-2 border-ink lg:col-span-8 lg:border-t-0">
+          <ol className="border-t-2 border-ink lg:col-span-8">
             {p.scenario.map((s, n) => (
-              // Kiekvienas žingsnis viena pakopa žemiau – kaip terasos lygiai
-              <li key={s} style={{ '--n': n } as React.CSSProperties} className="border-b-2 border-ink py-4 text-lg lg:ml-[calc(var(--n)*3.25rem)] lg:border-l-2 lg:pl-5">
+              <li key={s} className="grid grid-cols-[2.5rem_1fr] border-b border-ink/25 py-4 text-lg">
+                <span className="font-semibold text-larch-deep">{n + 1}</span>
                 {s}
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
@@ -78,10 +78,10 @@ export default function ProjectDetail() {
         <h2 id="kiti" className="!text-h3">
           Kiti projektai
         </h2>
-        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-x-6">
+        <div className="mt-6 grid grid-cols-2 gap-1.5 lg:grid-cols-3">
           {others.map((o, n) => (
             <div key={o.slug} className={n === 2 ? 'max-lg:hidden' : ''}>
-              <ProjectTile project={o} aspect="aspect-[4/3]" sizes="(min-width:1024px) 30vw, 45vw" state={{ from }} />
+              <ProjectTile project={o} aspect="h-40 sm:h-64 lg:h-72" sizes="(min-width:1024px) 30vw, 45vw" state={{ from }} />
             </div>
           ))}
         </div>

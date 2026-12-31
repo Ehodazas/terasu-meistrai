@@ -1,5 +1,8 @@
 // Svetainės funkcijos, žr. DESIGN.md „Business functionality“.
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const CFG = JSON.parse(readFileSync('qa.config.json', 'utf8'));
 
 const form = page => page.getByTestId('contact-form');
 const context = page => page.getByTestId('enquiry-context');
@@ -253,6 +256,25 @@ test.describe('terasos surinkimas @drawing', () => {
       await expect(box(page).getByRole('heading')).toBeInViewport();
     }
   });
+  test('mažame telefone visi etapai telpa virš skambinimo juostos', async ({ page }, info) => {
+    test.skip(info.project.name === 'desktop', 'telefono išdėstymas');
+    for (const [width, height] of [[360, 640], [390, 664], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('');
+      await box(page).scrollIntoViewIfNeeded();
+      for (const k of [0.1, 0.5, 0.95]) {
+        const gap = await page.evaluate(async k => {
+          const e = document.querySelector('[data-testid=assembly]');
+          for (let i = 0; i < 3; i++) {
+            scrollTo({ top: e.getBoundingClientRect().top + scrollY + k * (e.offsetHeight - innerHeight), behavior: 'instant' });
+            await new Promise(r => setTimeout(r, 150));
+          }
+          return document.querySelector('[data-testid=call-button]').getBoundingClientRect().top - [...e.querySelectorAll('li button')].at(-1).getBoundingClientRect().bottom;
+        }, k);
+        expect(gap, width + '×' + height + ', ' + k).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
   test('paspaudus etapą puslapis nuslenka prie jo', async ({ page }) => {
     await page.goto('');
     await box(page).scrollIntoViewIfNeeded();
@@ -325,17 +347,23 @@ test.describe('sumažintas judesys @reduced-motion', () => {
 });
 
 test.describe('banerio vaizdo įrašas @hero', () => {
-  test('sukasi nuolat be mygtukų, grįžus prie jo tęsiasi pats', async ({ page }, info) => {
+  test('pasileidžia pats, grįžus tęsiasi, o sustabdytas lieka sustabdytas', async ({ page }, info) => {
     test.skip(info.project.name === 'webkit', 'testų WebKit be vaizdo kodekų; tikrinama Chromium');
     await page.goto('');
-    const video = page.locator('[data-testid=hero-video] video');
-    const paused = () => video.evaluate(v => v.paused);
-    await expect.poll(paused, { timeout: 12000 }).toBe(false);
-    expect(await video.evaluate(v => v.muted && v.loop && v.playsInline && !v.controls)).toBe(true);
-    await expect(page.getByTestId('hero-video').getByRole('button')).toHaveCount(0);
-    await page.evaluate(() => scrollTo(0, 2500));
-    await expect.poll(paused).toBe(true);
-    await page.evaluate(() => scrollTo(0, 0));
+    const paused = () => page.locator('[data-testid=hero-video] video').evaluate(v => v.paused);
+    const away = async () => { await page.evaluate(() => scrollTo(0, 2500)); await expect.poll(paused).toBe(true); await page.evaluate(() => scrollTo(0, 0)); };
+    const button = page.getByTestId('hero-toggle');
+    await expect(button).toHaveAccessibleName('Sustabdyti vaizdo įrašą', { timeout: 12000 });
+    const box = await button.boundingBox();
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await away();
+    await expect.poll(paused).toBe(false);
+    await button.click();
+    await expect(button).toHaveAccessibleName('Paleisti vaizdo įrašą');
+    await away();
+    await page.waitForTimeout(400);
+    expect(await paused()).toBe(true);
+    await button.click();
     await expect.poll(paused).toBe(false);
   });
 
@@ -361,16 +389,79 @@ test.describe('baneris be judesio @hero @reduced-motion', () => {
 });
 
 test.describe('skambinimo mygtukas telefone @call', () => {
-  test('matomas visuose puslapiuose, skambina svetainės numeriu, kompiuteryje jo nėra', async ({ page }, info) => {
+  test('skambina svetainės numeriu ir niekada neuždengia turinio', async ({ page }, info) => {
+    test.setTimeout(60000);
     const call = page.getByTestId('call-button');
-    for (const path of ['', 'kontaktai/', 'atlikti-darbai/']) {
+    for (const path of CFG.pages) {
       await page.goto(path);
       if (info.project.name === 'desktop') { await expect(call).toBeHidden(); continue; }
       await expect(call).toBeInViewport({ ratio: 1 });
       await expect(call).toHaveAttribute('href', 'tel:+37060000000');
-      await expect(page.locator('header').getByRole('link', { name: 'Gauti pasiūlymą' })).toBeHidden();
-      await page.evaluate(() => scrollTo(0, 900));
-      await expect(call).toBeInViewport({ ratio: 1 });
+      // Juosta nepermatoma ir siekia abu kraštus, o fokusuojami elementai atsiduria virš jos
+      const covered = await page.evaluate(() => {
+        const bar = document.querySelector('[data-testid=call-button]');
+        const b = bar.getBoundingClientRect();
+        const bad = [];
+        if (b.left > 0 || b.right < innerWidth || getComputedStyle(bar).backgroundColor === 'rgba(0, 0, 0, 0)') bad.push('juosta');
+        for (const el of document.querySelectorAll('main a, main button, main input, main select, main textarea, footer a')) {
+          if (!el.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true }) || el.disabled) continue;
+          el.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          const r = el.getBoundingClientRect();
+          if (r.height < innerHeight / 2 && r.bottom > b.top + 1) bad.push(el.outerHTML.slice(0, 80));
+        }
+        scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        const f = document.querySelector('footer').getBoundingClientRect();
+        if (f.bottom > b.top + 1) bad.push('poraštė');
+        return bad;
+      });
+      expect(covered, path || '/').toEqual([]);
     }
+  });
+});
+
+test.describe('ekrano pločiai @responsive', () => {
+  for (const path of CFG.pages) {
+    test(`/${path}: 360–1920 px be šoninio slinkimo`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop', 'pločiai nustatomi pačiame teste');
+      const bad = [];
+      for (const width of [360, 390, 768, 1024, 1440, 1920]) {
+        await page.setViewportSize({ width, height: width < 768 ? 800 : 900 });
+        await page.goto(path);
+        await expect(page.locator('h1')).toBeVisible();
+        const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (over > 0) bad.push(`${width}px: +${over}`);
+      }
+      expect(bad).toEqual([]);
+    });
+  }
+});
+
+test.describe('nuorodos @links', () => {
+  test('visos vidinės nuorodos ir inkarai veikia', async ({ page, request, baseURL }, info) => {
+    test.skip(info.project.name !== 'desktop', 'užtenka vieno karto');
+    test.setTimeout(90000);
+    const seen = new Map(), anchors = new Set(), queue = [new URL('', baseURL).href], bad = [];
+    while (queue.length) {
+      const url = queue.shift();
+      if (seen.has(url)) continue;
+      const res = await request.get(url);
+      const html = res.ok() ? await res.text() : '';
+      seen.set(url, html);
+      if (!res.ok()) bad.push(`${res.status()} ${url}`);
+      for (const [, href] of html.matchAll(/<a[^>]+href="([^"]+)"/g)) {
+        const u = new URL(href.replace(/&amp;/g, '&'), url);
+        if (u.origin !== new URL(baseURL).origin) continue;
+        if (u.hash) anchors.add(u.href);
+        const clean = u.origin + u.pathname.replace(/\/?$/, '/');
+        if (!seen.has(clean)) queue.push(clean);
+      }
+    }
+    for (const a of anchors) {
+      const u = new URL(a);
+      const html = seen.get(u.origin + u.pathname.replace(/\/?$/, '/')) || '';
+      if (!html.includes(`id="${decodeURIComponent(u.hash.slice(1))}"`)) bad.push(`nėra inkaro ${u.pathname}${u.hash}`);
+    }
+    expect(seen.size).toBeGreaterThan(20);
+    expect(bad).toEqual([]);
   });
 });

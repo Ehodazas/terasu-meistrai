@@ -8,14 +8,14 @@ import { seo } from '../data/seo'
 import { services, type Service } from '../data/services'
 import { quoteLink } from '../lib/enquiry'
 
-/** Kiekvienos paslaugos vieta tinklelyje: dvi pagrindinės – didelės, konstrukcijos – plačios, kitos trys – eilėje. */
-const place: { box: string; photo: string; sizes: string }[] = [
-  { box: 'lg:col-span-7', photo: 'aspect-[3/2]', sizes: '(min-width:1024px) 54vw, 92vw' },
-  { box: 'lg:col-span-5 lg:mt-24', photo: 'aspect-[3/2] lg:aspect-[5/4]', sizes: '(min-width:1024px) 38vw, 92vw' },
-  { box: 'lg:col-span-12 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:items-end', photo: 'aspect-[3/2] lg:aspect-[21/9] lg:col-span-8', sizes: '(min-width:1024px) 62vw, 92vw' },
-  { box: 'sm:col-span-1 lg:col-span-4', photo: 'aspect-[3/2] lg:aspect-[4/3]', sizes: '(min-width:1024px) 30vw, 92vw' },
-  { box: 'sm:col-span-1 lg:col-span-4 lg:mt-12', photo: 'aspect-[3/2] lg:aspect-[4/3]', sizes: '(min-width:1024px) 30vw, 92vw' },
-  { box: 'sm:col-span-1 lg:col-span-4 lg:mt-24', photo: 'aspect-[3/2] lg:aspect-[4/3]', sizes: '(min-width:1024px) 30vw, 92vw' },
+/** Vieta tinklelyje: dvi pagrindinės greta, konstrukcijos – per visą plotį, kitos trys eilėje. */
+const place = [
+  { box: 'lg:col-span-7', photo: 'h-60 sm:h-80 lg:h-[27rem]', sizes: '(min-width:1024px) 54vw, 92vw' },
+  { box: 'lg:col-span-5', photo: 'h-60 sm:h-80 lg:h-[27rem]', sizes: '(min-width:1024px) 38vw, 92vw' },
+  { box: '', photo: '', sizes: '(min-width:1024px) 58vw, 100vw' },
+  { box: 'sm:col-span-1 lg:col-span-4', photo: 'h-60 lg:h-72', sizes: '(min-width:1024px) 31vw, 92vw' },
+  { box: 'sm:col-span-1 lg:col-span-4', photo: 'h-60 lg:h-72', sizes: '(min-width:1024px) 31vw, 92vw' },
+  { box: 'sm:col-span-1 lg:col-span-4', photo: 'h-60 lg:h-72', sizes: '(min-width:1024px) 31vw, 92vw' },
 ]
 
 export default function Services() {
@@ -26,9 +26,15 @@ export default function Services() {
         <p>Įrengiame naujas terasas, montuojame konstrukcijas, atnaujiname ir prižiūrime jau įrengtas.</p>
       </PageHead>
 
-      <div className="wrap grid gap-x-6 gap-y-14 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-20 lg:pb-24">
-        {services.map((s, i) => (
+      <div className="wrap grid gap-x-1.5 gap-y-12 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:pb-24">
+        {services.slice(0, 2).map((s, i) => (
           <Item key={s.slug} s={s} i={i} />
+        ))}
+      </div>
+      <Construction s={services[2]} />
+      <div className="wrap section grid gap-x-1.5 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">
+        {services.slice(3).map((s, i) => (
+          <Item key={s.slug} s={s} i={i + 3} />
         ))}
       </div>
 
@@ -47,28 +53,50 @@ export default function Services() {
   )
 }
 
+function Links({ s }: { s: Service }) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-x-7">
+      <Link to={quoteLink({ work: s.enquiry.work, cover: s.enquiry.material })} aria-label={`Gauti pasiūlymą: ${s.title}`} className="link">
+        Gauti pasiūlymą
+      </Link>
+      {s.link && (
+        <Link to={s.link.to} className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
+          {s.link.label} <Arrow />
+        </Link>
+      )}
+    </div>
+  )
+}
+
 function Item({ s, i }: { s: Service; i: number }) {
   const p = place[i]
   return (
     <section id={s.slug} tabIndex={-1} aria-labelledby={`${s.slug}-t`} className={`outline-none ${i < 3 ? 'sm:col-span-2' : ''} ${p.box}`}>
-      <div className={`overflow-clip ${i ? 'reveal' : ''} ${p.photo}`}>
+      <div className={`zoom overflow-clip ${p.photo}`}>
         <Img name={s.image} sizes={p.sizes} priority={i === 0} eager={i < 2} className={s.image === 'laiptai-i-terasa' ? 'object-[50%_72%]' : ''} />
       </div>
-      <div className="mt-5 lg:col-span-4">
+      <div className="mt-5 lg:pr-8">
         <h2 id={`${s.slug}-t`} className="!text-h3">
           {s.title}
         </h2>
-        <p className="mt-2 max-w-[58ch] text-ink-2">{s.text}</p>
-        <div className="mt-2 flex flex-wrap gap-x-7">
-          <Link to={quoteLink({ work: s.enquiry.work, cover: s.enquiry.material })} aria-label={`Gauti pasiūlymą: ${s.title}`} className="link">
-            Gauti pasiūlymą
-          </Link>
-          {s.link && (
-            <Link to={s.link.to} className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
-              {s.link.label} <Arrow />
-            </Link>
-          )}
-        </div>
+        <p className="mt-2 max-w-[56ch] text-ink-2">{s.text}</p>
+        <Links s={s} />
+      </div>
+    </section>
+  )
+}
+
+/** Konstrukcijos – toks pat padalytas blokas kaip pradžios puslapio paslaugos. */
+function Construction({ s }: { s: Service }) {
+  return (
+    <section id={s.slug} tabIndex={-1} aria-labelledby={`${s.slug}-t`} className="grid bg-larch outline-none lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="zoom h-60 overflow-clip lg:h-[27rem]">
+        <Img name={s.image} sizes={place[2].sizes} />
+      </div>
+      <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:px-14">
+        <h2 id={`${s.slug}-t`}>{s.title}</h2>
+        <p className="mt-4 max-w-[44ch] lg:text-lg">{s.text}</p>
+        <Links s={s} />
       </div>
     </section>
   )
