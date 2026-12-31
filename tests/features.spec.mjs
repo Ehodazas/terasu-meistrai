@@ -425,12 +425,18 @@ test.describe('nuorodos @links', () => {
   });
 });
 
+/** Slenka kaip lankytojas; WebKit scrollIntoViewIfNeeded neveikia su content-visibility skiltimis. */
+const scrollToNumbers = page => page.evaluate(async () => {
+  const n = document.querySelector('[data-testid=numbers]');
+  for (let i = 0; i < 80 && n.getBoundingClientRect().bottom > innerHeight * 0.9; i++) { scrollBy({ top: 300, behavior: 'instant' }); await new Promise(r => setTimeout(r, 40)); }
+});
+
 test.describe('įmonės skaičiai @numbers', () => {
   for (const path of ['', 'apie-mus/']) {
     test(`/${path}: suskaičiuoja iki galutinių reikšmių`, async ({ page }) => {
       await page.goto(path);
       const n = page.getByTestId('numbers');
-      await n.scrollIntoViewIfNeeded();
+      await scrollToNumbers(page);
       const values = () => n.getByTestId('count').allTextContents();
       await expect.poll(values, { timeout: 8000 }).toEqual(['2014', '240']);
       await expect(page.getByText('Terasas įrengiame nuo 2014 metų')).toBeVisible();
@@ -440,7 +446,7 @@ test.describe('įmonės skaičiai @numbers', () => {
     await page.goto('');
     const last = page.getByTestId('numbers').getByTestId('count').last();
     await expect.poll(() => last.textContent()).toBe('0');
-    await page.getByTestId('numbers').scrollIntoViewIfNeeded();
+    await scrollToNumbers(page);
     await expect(last).toHaveText('240', { timeout: 8000 });
   });
 });
