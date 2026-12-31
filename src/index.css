@@ -133,6 +133,10 @@
   }
 }
 
+/* Nuotraukos rėmo dydis fiksuotas, todėl jos turinį galima paruošti tik priartėjus */
+.zoom {
+  content-visibility: auto;
+}
 /* Nuotrauka rėme: užvedus kortelę šiek tiek priartėja */
 .zoom img {
   transition: scale 0.3s var(--ease-board);

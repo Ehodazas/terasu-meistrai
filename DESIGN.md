@@ -141,10 +141,42 @@
 - 2026-12-31 – testų serveris suspaudžia tekstinius failus kaip „GitHub Pages“ – be to „Lighthouse“ matavo aplinką, kokios lankytojai negauna.
 - 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
 
+## Evaluation (2026-12-31)
+Nepriklausomas auditas (atskira sesija, pagal kodą ir ekrano nuotraukas) **prieš** paskutinį taisymų ratą. Po jo pakartotinai nevertinta, todėl balai nepakelti.
+
+| Kriterijus | /10 | Pastaba |
+|---|---|---|
+| Bendras dizainas | 8 | Vientisa sistema, aiškus hero |
+| Originalumas | 7 | Pradžia ir brėžinys saviti, vidiniai puslapiai ramesni |
+| Profesionalumas | 7,5 | Buvo brėžinio klaida ir netinkama nuotrauka – ištaisyta |
+| Tipografija | 8,5 | Viena skalė, lietuviškos raidės tvarkingos |
+| Fotografija | 6 | Skirtingi klimatai ir tonai; pakeista viena nuotrauka ir hero tonas |
+| Spalvų dermė | 8 | Rausvas hero atspalvis pašalintas |
+| Informacijos struktūra | 8,5 | Logiški puslapiai, palyginimas, kaina dalimis |
+| Lietuvių kalba ir terminologija | 8,5 | Dvi neįprastos frazės – ištaisytos |
+| Mobilusis dizainas | 8 | Paslėpti filtrai – ištaisyta |
+| Funkcionalumas | 7,5 | Brėžinio paspaudimas – ištaisytas |
+| Animacijų kokybė | 7 | Vertinta tik iš kodo |
+| Našumas | 7,5 | Vėliau: visi matuoti puslapiai 90–98 |
+| Pasitikėjimas | 6,5 | Demonstracinėje svetainėje nėra tikrų įrodymų |
+| Vertė portfelyje | 7,5 | Patikima, bet įsimena daugiausia pradžia |
+
+## Pre-launch security
+| Patikra | Rezultatas |
+|---|---|
+| Slapti raktai kode | passed |
+| HTTPS ir HSTS (GitHub Pages) | passed |
+| `npm audit`, siunčiamos bibliotekos | passed – 0; tik testų įrankiuose 4 vidutinės |
+| Trečiųjų šalių skriptai | passed – nėra |
+| Formos tikrinimas serveryje, apsauga nuo šlamšto | n/a – demonstracinė forma nesiunčia |
+| Saugumo antraštės (CSP ir kt.) | failed – GitHub Pages jų nustatyti neleidžia; demonstracijai rizika maža |
+| Privatumo tekstas | passed – atitinka tikrą veikimą |
+
 ## Skills log
 | Skill / reference | Step | Problem it solved | Benefit (evidence) | Cost |
 |---|---|---|---|---|
 | art-direction | koncepcija | Sena versija atrodė kaip šablonas | Pakopų sistema, registro skirtumai | vieną kartą |
 | lt-copywriting | tekstai | Šūkiai ir vertiniai | TEKSTU-AUDITAS.md | vieną kartą |
 | animate | judesys | Hover judesys telefone, DUK šuolis | trys pataisymai | trumpas |
+| qa-reviewer | auditas | Ko autorius nepastebėjo | 13 radinių, 11 ištaisyta (PROBLEMU-REGISTRAS.md) | vienas paleidimas |
 | choreograph | judesys | Vienodi tarpai atrodė mechaniškai | hero ir brėžinio eilė | trumpas |

@@ -20,7 +20,7 @@ export default function Materials() {
         {materials.map((m, i) => (
           <section key={m.slug} id={m.slug} tabIndex={-1} aria-labelledby={`${m.slug}-t`} className="outline-none">
             <div className={`overflow-clip ${['h-56 lg:h-[24rem]', 'h-56 lg:h-[21rem]', 'h-56 lg:h-[18rem]', 'h-56 lg:h-[15rem]'][i]}`}>
-              <Img name={m.image} sizes="(min-width:1024px) 24vw, (min-width:640px) 46vw, 92vw" eager={i < 2} priority={i === 0} />
+              <Img name={m.image} sizes="(min-width:1024px) 24vw, (min-width:640px) 46vw, 92vw" eager priority={i === 0} />
             </div>
             <div className="mt-4 lg:pr-6">
               <h2 id={`${m.slug}-t`} className="!text-h3">
