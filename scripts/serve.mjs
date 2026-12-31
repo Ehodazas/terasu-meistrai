@@ -38,6 +38,14 @@ createServer(async (req, res) => {
     // Kaip „GitHub Pages“: tekstiniai failai siunčiami suspausti (tikrinta 2026-12-31: Content-Encoding: gzip)
     const zip = /\.(html|css|js|mjs|json|svg|xml|txt)$/.test(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     const body = await readFile(found);
+    // „Safari“ vaizdo įrašus prašo dalimis; GitHub Pages taip pat atsako 206
+    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+    if (range && ext === '.mp4' || range && ext === '.webm') {
+      const from = +range[1], to = range[2] ? Math.min(+range[2], body.length - 1) : body.length - 1;
+      if (from > to) { res.writeHead(416, { 'Content-Range': `bytes */${body.length}` }); return res.end(); }
+      res.writeHead(206, { 'Content-Type': types[ext], 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${from}-${to}/${body.length}`, 'Content-Length': to - from + 1 });
+      return res.end(body.subarray(from, to + 1));
+    }
     res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', Vary: 'Accept-Encoding', ...(zip && { 'Content-Encoding': 'gzip' }) });
     return res.end(zip ? gzipSync(body) : body);
   }

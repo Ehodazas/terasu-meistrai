@@ -29,6 +29,10 @@ export function HeroVideo() {
     let t = 0
     const onLoad = () => {
       t = window.setTimeout(() => {
+        // Adresas nurodomas tik dabar: įrašytas į HTML jis „Safari“ neleido puslapiui baigti įsikelti
+        const size = window.innerWidth >= 1024 ? 960 : 640
+        const ext = v.canPlayType('video/webm; codecs="vp9"') === 'probably' ? 'webm' : 'mp4'
+        v.src = `${import.meta.env.BASE_URL}video/terasos-${size}.${ext}`
         loaded = true
         sync()
       }, 600)
@@ -44,8 +48,6 @@ export function HeroVideo() {
     }
   }, [])
 
-  const src = (size: number, ext: string) => `${import.meta.env.BASE_URL}video/terasos-${size}.${ext}`
-
   return (
     <div className="absolute inset-0 overflow-clip" data-testid="hero-video">
       <Img name="namas-stiklinis-fasadas" priority sizes="(min-width:1024px) 45rem, 100vw" className="object-[66%_70%]" />
@@ -59,12 +61,7 @@ export function HeroVideo() {
         tabIndex={-1}
         onPlaying={() => setStarted(true)}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${started ? '' : 'opacity-0'}`}
-      >
-        <source media="(min-width: 1024px)" src={src(960, 'webm')} type="video/webm" />
-        <source media="(min-width: 1024px)" src={src(960, 'mp4')} type="video/mp4" />
-        <source src={src(640, 'webm')} type="video/webm" />
-        <source src={src(640, 'mp4')} type="video/mp4" />
-      </video>
+      />
     </div>
   )
 }
