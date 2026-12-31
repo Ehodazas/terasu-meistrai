@@ -43,3 +43,15 @@ Svarba: A – trukdo pateikti užklausą arba klaidina, B – aiškiai silpnina 
 | 32 | Vidiniai puslapiai mažiau saviti nei pradžia | B | Projekto sprendimas rodomas pakopomis; daugiau nekeista |
 | 33 | Nėra garantijos ir atsakymo termino | B | Garantija įrašyta tarp derinamų dalykų; konkretūs terminai neišgalvoti |
 | 34 | „Pavyzdinis“ kartojasi kontaktuose; „5 klausimai“, bet 6 brūkšniai | C | Viena pastaba; brūkšnių tiek, kiek klausimų |
+
+## Baigiamasis etapas (2026-12-31)
+
+| Problema | Kas padaryta |
+|---|---|
+| Vidiniai puslapiai nederėjo prie naujos pradžios | Tas pats brėžinys fone, lentų tinklelis, užrašų juostos |
+| Laipteliai kvietime, medžiagose, projektuose, klausimuose | Pašalinti |
+| Pirmas banerio kadras – namas | Pirmas kadras – lentų klojimas |
+| Tuščia medžiagų skiltis | Platus lentų paklotas ir aprašymas iškart šalia |
+| Ragelis dengė tekstą | Sava juosta, puslapis baigiasi virš jos (@call) |
+| Nėra pauzės (WCAG 2.2.2) | Nedidelis mygtukas įrašo kampe (@hero) |
+| Skirtingos nuotraukos | Bendras šviesumas, sodrumas ir tonas |
