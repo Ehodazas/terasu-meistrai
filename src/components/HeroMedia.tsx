@@ -4,13 +4,12 @@ import type { ImageKey } from '../data/images'
 import { getProject } from '../data/projects'
 import { Img } from './Img'
 
-/** Pagrindinio banerio nuotraukos; kompiuteryje svarbiausia dalis turi būti dešinėje – kairę dengia tekstas.
- * `focus` – kuri nuotraukos dalis lieka matoma telefone / kompiuteryje. */
-const slides: { project: string; image: ImageKey; focus: string }[] = [
-  { project: 'wpc-terasa-prie-namo-pusyne', image: 'namas-stiklinis-fasadas', focus: 'object-[46%_60%] lg:object-[50%_72%]' },
-  { project: 'daugiapakope-sodo-terasa', image: 'keli-lygiai-1', focus: 'object-[50%_60%] lg:origin-[0%_62%] lg:scale-[1.42]' },
-  { project: 'pilka-wpc-terasa-su-suolu', image: 'wpc-poilsio-zona', focus: 'object-[70%_70%] lg:object-[50%_80%]' },
-  { project: 'terasa-su-suolu-prie-stikliniu-duru', image: 'pakyla-prie-namo', focus: 'object-[60%_65%] lg:object-[50%_60%]' },
+/** Pagrindinio banerio nuotraukos. `focus` – kuri dalis lieka matoma: telefone ir greta teksto / plačiame rėme. */
+const slides: { project: string; image: ImageKey; focus: string; wideFocus: string }[] = [
+  { project: 'wpc-terasa-prie-namo-pusyne', image: 'namas-stiklinis-fasadas', focus: 'object-[46%_60%] lg:object-[72%_70%]', wideFocus: 'object-[46%_60%] lg:object-[50%_78%]' },
+  { project: 'daugiapakope-sodo-terasa', image: 'keli-lygiai-1', focus: 'object-[50%_60%] lg:object-[38%_60%]', wideFocus: 'object-[50%_66%]' },
+  { project: 'pilka-wpc-terasa-su-suolu', image: 'wpc-poilsio-zona', focus: 'object-[70%_70%]', wideFocus: 'object-[50%_88%]' },
+  { project: 'terasa-su-suolu-prie-stikliniu-duru', image: 'pakyla-prie-namo', focus: 'object-[60%_65%] lg:object-[45%_65%]', wideFocus: 'object-[50%_78%]' },
 ]
 
 const HOLD = 4000
@@ -22,7 +21,7 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
  * Sustoja paspaudus pauzę, pasirinkus nuotrauką, užvedus ant valdiklių, nuslinkus žemyn
  * ar perjungus skirtuką. Pasirinkus „sumažinti judesį“ savaime nesikeičia.
  */
-export function HeroPhotos() {
+export function HeroPhotos({ wide = false }: { wide?: boolean }) {
   const [at, setAt] = useState(0)
   /** Nuotrauka, kuri šiuo metu „klojama“ virš esamos. */
   const [next, setNext] = useState<number | null>(null)
@@ -97,7 +96,7 @@ export function HeroPhotos() {
 
   const shown = next ?? at
   const p = getProject(slides[shown].project)!
-  const photo = (i: number) => <Img name={slides[i].image} priority={i === 0} eager={i !== 0} alt={i === 0 ? undefined : ''} sizes="100vw" className={slides[i].focus} />
+  const photo = (i: number) => <Img name={slides[i].image} priority={i === 0} eager={i !== 0} alt={i === 0 ? undefined : ''} sizes={wide ? '100vw' : '(min-width:1024px) 58vw, 100vw'} className={wide ? slides[i].wideFocus : slides[i].focus} />
 
   return (
     <div ref={root} className="absolute inset-0" data-testid="hero-photos" data-at={shown}>
@@ -127,7 +126,7 @@ export function HeroPhotos() {
         onFocus={(e) => e.target.matches(':focus-visible') && setHold(true)}
         onBlur={() => setHold(false)}
       >
-        <Link to={`/atlikti-darbai/${p.slug}`} className="hidden min-h-11 items-center px-4 text-sm font-medium underline-offset-4 hover:underline lg:flex">
+        <Link to={`/atlikti-darbai/${p.slug}`} className="hidden min-h-11 items-center px-4 text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline xl:flex">
           Projekto pavyzdys: {p.title.charAt(0).toLowerCase() + p.title.slice(1)}
         </Link>
         <div role="group" aria-label="Banerio nuotraukos" className="flex max-lg:hidden">

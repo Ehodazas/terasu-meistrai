@@ -80,7 +80,7 @@
 
 ## Concept
 - Sentence: puslapis pastatytas kaip terasa – skiltys, nuotraukos ir ženklas leidžiasi pakopomis, o po danga matyti konstrukcija.
-- Hero: šviesus blokas su H1 įkirptas į netamsintą nuotrauką trimis pakopomis; projekto nuoroda dešiniame apatiniame kampe.
+- Hero: tekstas atskirame stulpelyje kairėje, nuotrauka dešinėje per visą aukštį (5:7) ir neuždengta; pakopos liko tik jos apatiniame kampe. Ankstesnis persidengiantis blokas atmestas savininko: dideliame ekrane dengė pusę nuotraukos.
 - Signature element: konstrukcijos brėžinys su pakopomis nuimta danga. Atsako į klausimą „už ką moku, jei lentų dar nematyti?“
 - Skirtumas nuo registro: iki šiol buvo tamsus foto hero, Manrope + Inter, skyriai 01–06. Visa tai pašalinta.
 
