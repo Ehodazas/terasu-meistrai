@@ -438,16 +438,16 @@ test.describe('įmonės skaičiai @numbers', () => {
       const n = page.getByTestId('numbers');
       await scrollToNumbers(page);
       const values = () => n.getByTestId('count').allTextContents();
-      await expect.poll(values, { timeout: 8000 }).toEqual(['2014', '240']);
-      await expect(page.getByText('Terasas įrengiame nuo 2014 metų')).toBeVisible();
+      await expect.poll(values, { timeout: 8000 }).toEqual(['14+', '240+']);
+      await expect(page.getByText('Terasas įrengiame daugiau nei 14 metų')).toBeVisible();
     });
   }
   test('pradžioje skaičiuoja nuo mažesnės reikšmės', async ({ page }) => {
     await page.goto('');
     const last = page.getByTestId('numbers').getByTestId('count').last();
-    await expect.poll(() => last.textContent()).toBe('0');
+    await expect.poll(() => last.textContent()).toBe('0+');
     await scrollToNumbers(page);
-    await expect(last).toHaveText('240', { timeout: 8000 });
+    await expect(last).toHaveText('240+', { timeout: 8000 });
   });
 });
 
@@ -455,6 +455,6 @@ test.describe('skaičiai be judesio @numbers @reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('iš karto galutiniai', async ({ page }) => {
     await page.goto('');
-    await expect(page.getByTestId('numbers').getByTestId('count')).toHaveText(['2014', '240']);
+    await expect(page.getByTestId('numbers').getByTestId('count')).toHaveText(['14+', '240+']);
   });
 });

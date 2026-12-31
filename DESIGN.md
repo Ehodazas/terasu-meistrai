@@ -129,7 +129,7 @@
 - Motion pass: animate – nuotraukų priartinimas paliktas tik pelei ir sutrumpintas iki 0,3 s, DUK išsiskleidžia per 0,2 s vietoj šuolio, peržiūra atsiranda per 0,18 s; choreograph – hero pakopų tarpai mažėjantys (80, 50 ms) vietoj vienodų, brėžinio lentos sutankintos iki 22 ms, kad visa eilė būtų viena banga.
 
 ## Pages & sections
-- Pradžia: hero → kokios terasos ieškote → paslaugos → terasos surinkimas → medžiagos ir kainos → užsakymo eiga → apie mus su skaičiais (@numbers) → klausimai ir trumpa užklausa. Kainos sudedamosios dalys – „Terasų medžiagos“ puslapyje.
+- Pradžia: hero → apie mus su skaičiais (@numbers) → kokios terasos ieškote → paslaugos → terasos surinkimas → medžiagos ir kainos → užsakymo eiga → klausimai ir trumpa užklausa. Kainos sudedamosios dalys – „Terasų medžiagos“ puslapyje.
 - Paslaugos, Projektai (12) + projektas, Medžiagos, Patarimai (3), Apie mus, Kontaktai, Terasos užklausa, Privatumo politika, 404. Senieji adresai nepakeisti.
 
 ## Decisions log
@@ -143,7 +143,7 @@
 - 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
 - 2026-12-31 – eksperimentas šakoje `eksperimentas-judantis-hero`: išbandytos keičiamos nuotraukos (`/?hero=foto`), persidengiantis blokas ir plati juosta (atmesti). Pasirinkta kryptis – vaizdo montažas pagal savininko pavyzdį. TimberTech ir Deckorators taip pat rodo 14–15 s įrašą.
 - 2026-12-31 – banerio įrašas be pauzės mygtuko, ragelis be juostos: galutinis savininko sprendimas. Žinomas nukrypimas nuo WCAG 2.2.2; pasirinkus mažiau judesio rodoma nuotrauka.
-- 2026-12-31 – savininko prašymu įdėti įmonės skaičiai: veikla nuo 2014 m. (nurodė savininkas) ir 240 projektų (PAVYZDINIS, laukiama tikro). Prie jų matoma pastaba.
+- 2026-12-31 – savininko prašymu įdėti įmonės skaičiai: 14+ metų patirtis (nurodė savininkas) ir 240+ projektų (PAVYZDINIS, laukiama tikro). Prie jų matoma pastaba.
 - 2026-12-31 – pradžia perdaryta pagal savininko patvirtintą antrą maketą (`portfelis/maketas-2`): idėjos iš terasustatyba.lt, terasosirengimas.lt, emkoprojects.lt ir montis.lt, struktūra ir vaizdas savi. Išgalvoti skaičiai ir netikra „prieš“ nuotrauka neįkelti.
 - 2026-12-31 – laiptelių motyvas pašalintas visoje svetainėje (kvietimas, medžiagos, projektai, klausimai); liko tik ženkle. Nuotraukos suvienodintos ruošiant failus (`scripts/images.mjs`, `grade`), medžiagų pavyzdžių spalvos nekeistos.
 

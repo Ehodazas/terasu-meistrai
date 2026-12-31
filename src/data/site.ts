@@ -9,8 +9,8 @@ export const site = {
   url: 'https://ehodazas.github.io/terasu-meistrai',
   isPlaceholder: true,
 
-  /** Veiklos pradžios metai ir įgyvendintų projektų skaičius (rodoma pradžioje ir „Apie mus“). */
-  since: 2014,
+  /** Patirtis metais ir įgyvendintų projektų skaičius (rodoma su „+“ pradžioje ir „Apie mus“). */
+  experience: 14,
   /** PAVYZDINIS skaičius – pakeiskite tikru. */
   projectsDone: 240,
 

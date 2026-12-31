@@ -20,10 +20,10 @@ export default function About() {
     <>
       <Seo entry={seo.about} />
       <PageHead title="Apie Terasų meistrus">
-        <p>Terasas įrengiame nuo {site.since} metų. Klojame medines ir WPC lentas, montuojame jų konstrukcijas, laiptus ir turėklus, atnaujiname senas terasas.</p>
+        <p>Terasas įrengiame daugiau nei {site.experience} metų. Klojame medines ir WPC lentas, montuojame jų konstrukcijas, laiptus ir turėklus, atnaujiname senas terasas.</p>
       </PageHead>
 
-      <div className="wrap mb-14 lg:mb-20">
+      <div className="wrap mb-12 lg:mb-16">
         <Numbers />
         {site.isPlaceholder && <p className="note mt-3">Skaičiai pavyzdiniai.</p>}
       </div>
