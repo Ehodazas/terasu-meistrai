@@ -242,31 +242,38 @@ test.describe('nuotraukų peržiūra @gallery', () => {
   });
 });
 
-test.describe('konstrukcijos brėžinys @drawing', () => {
-  test('paaiškinimai matomi iš karto; pasirinkus dalį kitos pritemsta', async ({ page }) => {
+test.describe('terasos surinkimas @drawing', () => {
+  const box = page => page.getByTestId('assembly');
+  test('slenkant terasa surenkama etapais ir grįžta slenkant atgal', async ({ page }) => {
     await page.goto('');
-    const beams = page.getByRole('button', { name: /Sijos/ });
-    await beams.scrollIntoViewIfNeeded();
-    await expect(page.getByText('Laiko lentas. Atstumą tarp lagių')).toBeVisible();
-    await beams.focus();
-    await page.keyboard.press('Enter');
-    await expect(beams).toHaveAttribute('aria-pressed', 'true');
-    await expect.poll(() => page.locator('svg .layer').first().evaluate(e => +getComputedStyle(e).opacity)).toBeLessThan(0.5);
-    await page.keyboard.press('Enter');
-    await expect(beams).toHaveAttribute('aria-pressed', 'false');
+    const at = k => page.evaluate(k => { const e = document.querySelector('[data-testid=assembly]'); const top = e.getBoundingClientRect().top + scrollY; scrollTo({ top: top + k * (e.offsetHeight - innerHeight), behavior: 'instant' }); }, k);
+    await box(page).scrollIntoViewIfNeeded();
+    for (const [k, stage] of [[0.05, '0'], [0.5, '2'], [0.95, '4'], [0.3, '1']]) {
+      await expect.poll(async () => { await at(k); return box(page).getAttribute('data-stage'); }).toBe(stage);
+      await expect(box(page).getByRole('heading')).toBeInViewport();
+    }
+  });
+  test('paspaudus etapą puslapis nuslenka prie jo', async ({ page }) => {
+    await page.goto('');
+    await box(page).scrollIntoViewIfNeeded();
+    await box(page).getByRole('button', { name: /4\. Lentos/ }).click();
+    await expect(box(page)).toHaveAttribute('data-stage', '3', { timeout: 8000 });
   });
 });
 
-test.describe('brėžinys pele ir pirštu @drawing', () => {
-  test('paspausta dalis lieka pasirinkta, paspaudus dar kartą – atžymima', async ({ page }, info) => {
+test.describe('trumpa užklausa pradžioje @quick', () => {
+  test('pasirinkimai perkeliami į kontaktų formą', async ({ page }) => {
     await page.goto('');
-    const row = page.getByRole('button', { name: /Lagės/ });
-    await row.scrollIntoViewIfNeeded();
-    const press = () => (info.project.use.hasTouch ? row.tap() : row.click());
-    await press();
-    await expect(row).toHaveAttribute('aria-pressed', 'true');
-    await press();
-    await expect(row).toHaveAttribute('aria-pressed', 'false');
+    const q = page.getByTestId('quick-quote');
+    await q.scrollIntoViewIfNeeded();
+    await q.getByLabel('Nauja terasa').check();
+    await q.getByLabel('WPC lentos').check();
+    await q.getByLabel(/plotas/i).fill('18,5');
+    await q.getByRole('button', { name: 'Toliau į užklausą' }).click();
+    await expect(page).toHaveURL(/kontaktai\?.*darbai=nauja/);
+    await expect(context(page)).toContainText('Nauja terasa');
+    await expect(form(page).getByLabel(/Terasos lentos/)).toHaveValue('wpc');
+    await expect(form(page).getByLabel(/plotas/i)).toHaveValue('18,5');
   });
 });
 
@@ -307,7 +314,9 @@ test.describe('sumažintas judesys @reduced-motion', () => {
     await expect(page.locator('h1')).toBeVisible();
     const drawing = page.getByRole('img', { name: 'Terasos konstrukcijos schema' });
     await drawing.scrollIntoViewIfNeeded();
-    expect(await drawing.locator('path').last().evaluate(e => getComputedStyle(e).strokeDashoffset)).toBe('0px');
+    await expect(page.getByTestId('assembly')).toHaveAttribute('data-stage', '3');
+    await expect(page.getByText('Laiko lentas. Atstumą tarp jų')).toBeVisible();
+    expect(await page.getByTestId('assembly').evaluate(e => e.offsetHeight < innerHeight * 1.8)).toBe(true);
     await page.goto('atlikti-darbai/');
     await page.getByRole('button', { name: 'Mažas kiemas' }).click();
     await expect(page.getByTestId('projects').locator('li')).toHaveCount(3);

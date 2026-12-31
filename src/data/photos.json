@@ -354,5 +354,31 @@
       1200,
       1600
     ]
+  },
+  "lenta-maumedis": {
+    "unsplash": "1515713519566-6f9bf3b4a07a",
+    "alt": "Maumedžio terasos lentos iš arti",
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoQAAMABABoJZACdAFAAAD+628Xdaj+lnRE4HYDV8tloo0AAAA=",
+    "w": 1600,
+    "h": 319,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "lenta-termo": {
+    "unsplash": "1573869908170-64b53a60d8da",
+    "alt": "Termomedienos terasos lentos iš arti",
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAMABABoJQBOgBop+C3sAP7My+g+tQ/uE37kkNF8ulaTSJAAAA==",
+    "w": 1600,
+    "h": 320,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
   }
 }

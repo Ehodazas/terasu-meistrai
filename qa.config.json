@@ -26,7 +26,8 @@
     "@reduced-motion",
     "@a11y",
     "@hero",
-    "@call"
+    "@call",
+    "@quick"
   ],
   "integrationFeatures": [],
   "preview": {

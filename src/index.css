@@ -32,6 +32,9 @@
   --text-h2--line-height: 1.12;
   --text-h1: clamp(2.25rem, 1.55rem + 3.1vw, 4.5rem);
   --text-h1--line-height: 1.06;
+  /* Tik banerio antraštei: šalia vaizdo įrašo */
+  --text-hero: clamp(2.5rem, 1.6rem + 2.35vw, 4rem);
+  --text-hero--line-height: 1.05;
 
   --ease-board: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -99,20 +102,18 @@
   .link:hover {
     text-decoration-thickness: 4px;
   }
-  /* Mygtukas – lenta: stačiakampis, paspaudus „nusėda“ */
+  /* Mygtukas – stačiakampis kaip lenta */
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 text-base font-semibold whitespace-nowrap transition-[background-color,box-shadow,translate,color] duration-150;
   }
   .btn-main {
     @apply bg-larch text-ink;
-    box-shadow: 0 4px 0 var(--color-larch-deep);
   }
   .btn-main:hover {
     @apply bg-larch-2;
   }
-  .btn-main:active {
-    translate: 0 3px;
-    box-shadow: 0 1px 0 var(--color-larch-deep);
+  .btn:active {
+    translate: 0 1px;
   }
   .btn-line {
     box-shadow: inset 0 0 0 2px currentColor;
@@ -151,23 +152,16 @@
 
 /* Pradžios puslapio skiltys žemiau ekrano: išdėstomos priartėjus (tik telefone) */
 @media (max-width: 767px) {
-  .later > * {
+  .later > *:not(.asm) {
     content-visibility: auto;
-    contain-intrinsic-size: auto 860px;
+    contain-intrinsic-size: auto 1080px;
+  }
+  /* Užklausos forma visada išdėstyta: jos laukai turi būti pasiekiami iš karto */
+  .later > *:last-child {
+    content-visibility: visible;
   }
 }
 
-/* Banerio vaizdo rėmas: plona maumedžio linija aplink, tarp jos ir vaizdo – tarpelis */
-.hero-frame {
-  outline: 2px solid var(--color-larch-2);
-  outline-offset: 6px;
-}
-@media (min-width: 1024px) {
-  .hero-frame {
-    outline-width: 3px;
-    outline-offset: 10px;
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
 
@@ -216,23 +210,53 @@
     }
   }
 
-  /* Schemos linijos nubrėžiamos vieną kartą, kai schema pasirodo ekrane */
-  .draw path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    fill-opacity: 0;
-  }
-  .draw.drawn path {
-    stroke-dashoffset: 0;
-    fill-opacity: 1;
-    transition:
-      stroke-dashoffset 0.8s var(--ease-board) var(--d, 0s),
-      fill-opacity 0.4s linear calc(var(--d, 0s) + 0.35s);
-  }
 }
 
-.layer {
-  transition: opacity 0.2s linear;
+/* Skirtingų nuotraukų spalvos suvienodinamos */
+.tone img {
+  filter: saturate(0.84) sepia(0.07) contrast(1.03);
+}
+
+/* Terasos surinkimas slenkant (DeckAssembly). „scripting“: be JavaScript skiltis lieka įprasto aukščio */
+.asm-layer,
+.asm-mark {
+  opacity: 0;
+  transition:
+    opacity 0.3s linear,
+    translate 0.45s var(--ease-board);
+}
+.asm-layer {
+  translate: 0 -46px;
+}
+.asm-layer[data-in],
+.asm-mark[data-in] {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 600px) {
+  .asm {
+    height: 320svh;
+  }
+  .asm-in {
+    position: sticky;
+    top: 4rem;
+    height: calc(100svh - 4rem);
+    overflow: clip;
+  }
+  @media (max-width: 1023px) {
+    .asm-in > div {
+      height: 100%;
+    }
+    .asm li:not([data-on]) .asm-text {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .asm-in {
+      top: 5rem;
+      height: calc(100svh - 5rem);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

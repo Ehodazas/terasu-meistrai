@@ -81,8 +81,8 @@
 
 ## Concept
 - Sentence: puslapis pastatytas kaip terasa – skiltys, nuotraukos ir ženklas leidžiasi pakopomis, o po danga matyti konstrukcija.
-- Hero: skydelis turinio plotyje – kairėje baltame fone trumpas tekstas (H1, vienas sakinys, vienas mygtukas ir nuoroda), dešinėje 18 s vaizdo montažas: matavimas, tvirtinimas, klojimas, alyvavimas, baigtos terasos. Pagal savininko pateiktą veterinarijos klinikos pavyzdį perimtas principas, ne dizainas. Įrašas pilnas, be pakopų iškirpimo (savininkui jos nepatiko), įrėmintas plona maumedžio linija su tarpeliu.
-- Signature element: konstrukcijos brėžinys su pakopomis nuimta danga. Atsako į klausimą „už ką moku, jei lentų dar nematyti?“
+- Hero: kairėje antraštė ir du veiksmai ant blankaus terasos brėžinio, dešinėje 18 s vaizdo montažas iki ekrano krašto. Be rėmelio, laiptelių ir valdymo mygtuko.
+- Signature element: terasa, kuri slenkant surenkama – atramos → sijos → lagės → lentos → baigta terasa (`DeckAssembly.tsx`). Atsako į klausimą „už ką moku, jei lentų dar nematyti?“
 - Skirtumas nuo registro: iki šiol buvo tamsus foto hero, Manrope + Inter, skyriai 01–06. Visa tai pašalinta.
 
 ### Skirtumas nuo „Ąžuolo Baldai“ V1 ir kitų portfelio darbų
@@ -120,7 +120,7 @@
 | Animation | Interaction thesis | Trigger | Tool | Reduced-motion fallback |
 |---|---|---|---|---|
 | Hero vaizdo įrašas | Rodo, kaip terasa atsiranda: nuo matavimo iki baigto vaizdo | po įkėlimo, kartojasi nuolat; nematomas pristabdomas | `<video>`, be garso | rodoma nuotrauka, įrašas nesiunčiamas |
-| Brėžinys | Dalys nubrėžiamos statybos tvarka | pasirodo ekrane, kartą | CSS stroke-dashoffset | nubrėžtas iš karto |
+| Terasos surinkimas | Slenkant kiekviena konstrukcijos dalis nusileidžia į vietą | slinkimas, etapo mygtukas | CSS sticky + klasės, 0,45 s | sumontuotas brėžinys ir visi paaiškinimai iš karto |
 | Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas, tik nuo 1024 px | CSS view timeline | pilna nuotrauka |
 | Filtrai | Likę projektai nuslenka į naują vietą | pasirinkimas | WAAPI FLIP 280 ms | keičiasi iš karto |
 | Klausimų žingsnis | Pirmyn – iš dešinės, atgal – iš kairės | mygtukas | WAAPI 200 ms | keičiasi iš karto |
@@ -129,7 +129,7 @@
 - Motion pass: animate – nuotraukų priartinimas paliktas tik pelei ir sutrumpintas iki 0,3 s, DUK išsiskleidžia per 0,2 s vietoj šuolio, peržiūra atsiranda per 0,18 s; choreograph – hero pakopų tarpai mažėjantys (80, 50 ms) vietoj vienodų, brėžinio lentos sutankintos iki 22 ms, kad visa eilė būtų viena banga.
 
 ## Pages & sections
-- Pradžia: hero → paslaugos → projektai → medžiagos → konstrukcija → kaina → užsakymo eiga → DUK → kvietimas.
+- Pradžia: hero → kokios terasos ieškote → paslaugos → terasos surinkimas → medžiagos ir kainos → užsakymo eiga → klausimai ir trumpa užklausa. Kainos sudedamosios dalys – „Terasų medžiagos“ puslapyje.
 - Paslaugos, Projektai (12) + projektas, Medžiagos, Patarimai (3), Apie mus, Kontaktai, Terasos užklausa, Privatumo politika, 404. Senieji adresai nepakeisti.
 
 ## Decisions log
@@ -143,6 +143,7 @@
 - 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
 - 2026-12-31 – eksperimentas šakoje `eksperimentas-judantis-hero`: išbandytos keičiamos nuotraukos (`/?hero=foto`), persidengiantis blokas ir plati juosta (atmesti). Pasirinkta kryptis – vaizdo montažas pagal savininko pavyzdį. TimberTech ir Deckorators taip pat rodo 14–15 s įrašą.
 - 2026-12-31 – savininko sprendimu banerio įrašas neturi pauzės mygtuko. Žinomas nukrypimas nuo WCAG 2.2.2 (ilgiau nei 5 s judantis turinys turi būti sustabdomas); įrenginyje pasirinkus mažiau judesio rodoma nuotrauka.
+- 2026-12-31 – pradžia perdaryta pagal savininko patvirtintą antrą maketą (`portfelis/maketas-2`): idėjos iš terasustatyba.lt, terasosirengimas.lt, emkoprojects.lt ir montis.lt, struktūra ir vaizdas savi. Išgalvoti skaičiai ir netikra „prieš“ nuotrauka neįkelti.
 
 ## Evaluation (2026-12-31)
 Nepriklausomas auditas (atskira sesija, pagal kodą ir ekrano nuotraukas) **prieš** paskutinį taisymų ratą. Po jo pakartotinai nevertinta, todėl balai nepakelti.

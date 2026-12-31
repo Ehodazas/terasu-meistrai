@@ -50,7 +50,7 @@ export function HeroVideo() {
 
   return (
     <div className="absolute inset-0 overflow-clip" data-testid="hero-video">
-      <Img name="namas-stiklinis-fasadas" priority sizes="(min-width:1024px) 45rem, 100vw" className="object-[66%_70%]" />
+      <Img name="namas-stiklinis-fasadas" priority sizes="(min-width:1024px) 57vw, 100vw" className="object-[66%_70%]" />
       <video
         ref={video}
         muted

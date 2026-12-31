@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Faq } from '../components/Faq'
 import { Img } from '../components/Img'
+import { Price } from '../components/Price'
 import { Seo } from '../components/Seo'
 import { PageHead, QuoteCall } from '../components/Ui'
 import { faqMaterials } from '../data/faq'
@@ -38,7 +39,7 @@ export default function Materials() {
 
       <section aria-labelledby="palyginimas" className="mt-16 bg-lichen lg:mt-24">
         <div className="wrap section">
-          <h2 id="palyginimas">Medžiagų palyginimas</h2>
+          <h2 id="palyginimas" tabIndex={-1} className="outline-none">Medžiagų palyginimas</h2>
 
           {/* Kompiuteris: lentelė */}
           <table className="mt-8 hidden w-full table-fixed border-collapse text-left lg:table">
@@ -95,7 +96,9 @@ export default function Materials() {
         </div>
       </section>
 
-      <section aria-labelledby="klausimai">
+      <Price />
+
+      <section aria-labelledby="klausimai" className="border-t border-line">
         <div className="wrap section grid gap-x-10 gap-y-7 lg:grid-cols-12">
           <h2 id="klausimai" className="lg:col-span-4">
             Klausimai apie priežiūrą

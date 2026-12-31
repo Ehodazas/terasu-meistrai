@@ -10,7 +10,7 @@ export const navigation = [
 export const QUOTE_LINK = '/kontaktai#uzklausa'
 export const GUIDE_LINK = '/terasos-planuokle'
 
-/** Užsakymo eiga. Ikonėlės – components/OrderSteps.tsx (tas pats eiliškumas). */
+/** Užsakymo eiga. */
 export const orderSteps = [
   { title: 'Konsultacija', text: 'Aptariame terasos vietą, paskirtį ir lentas.' },
   { title: 'Apžiūra ir matavimai', text: 'Išmatuojame plotą ir aukščius, įvertiname gruntą.' },
@@ -44,13 +44,11 @@ export const marketPrice = {
   date: '2026 m. gruodis',
 }
 
-/** Terasos sluoksniai iš viršaus žemyn (schema – components/DeckDrawing.tsx). */
-export const deckLayers = [
-  { id: 'lentos', title: 'Terasinės lentos', text: 'Klojamos su tarpais, kad nubėgtų vanduo ir lentos galėtų plėstis.' },
-  { id: 'lages', title: 'Lagės', text: 'Laiko lentas. Atstumą tarp lagių nurodo lentų gamintojas.' },
-  { id: 'sijos', title: 'Sijos', text: 'Perduoda apkrovą atramoms. Žemose terasose jų gali nebūti.' },
-  { id: 'atramos', title: 'Atramos', text: 'Sraigtiniai poliai, betoniniai pamatai arba reguliuojamos atramos. Tipas priklauso nuo grunto ir aukščio.' },
-  { id: 'vedinimas', title: 'Vėdinimas', text: 'Po lentomis paliekamas oro tarpas, kad karkasas galėtų išdžiūti.' },
-  { id: 'vanduo', title: 'Vandens nutekėjimas', text: 'Danga įrengiama su nedideliu nuolydžiu nuo namo, vanduo neturi kauptis po terasa.' },
-] as const
-export type LayerId = (typeof deckLayers)[number]['id']
+/** Terasos surinkimo etapai (components/DeckAssembly.tsx, tas pats eiliškumas). */
+export const buildStages = [
+  { title: 'Atramos', text: 'Sraigtiniai poliai, betoniniai pamatai arba reguliuojamos atramos – pagal gruntą ir aukštį.' },
+  { title: 'Sijos', text: 'Perduoda apkrovą atramoms. Žemose terasose jų gali nebūti.' },
+  { title: 'Lagės', text: 'Laiko lentas. Atstumą tarp jų nurodo lentų gamintojas.' },
+  { title: 'Lentos', text: 'Klojamos su tarpais ir nedideliu nuolydžiu nuo namo, kad nubėgtų vanduo.' },
+  { title: 'Baigta terasa', text: 'Kartu patikriname terasą ir paaiškiname, kaip ją prižiūrėti.' },
+]
