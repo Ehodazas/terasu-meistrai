@@ -77,66 +77,39 @@ export default function Home() {
   )
 }
 
+/** Kompiuteryje – ramus skydelis: trumpas tekstas baltame fone, greta vaizdo įrašas. Telefone vaizdas viršuje. */
 function Hero() {
-  // Eksperimentas: ?hero=video – vaizdo įrašas, ?hero=plati – plati nuotrauka viršuje, tekstas po ja
-  const variant = useSearchParams()[0].get('hero')
-  const wide = variant === 'plati'
-  const media = variant === 'video' ? <HeroVideo /> : <HeroPhotos wide={wide} />
-
-  const title = (
-    <h1 id="h1" className={wide ? '' : 'max-w-[14ch] sm:max-w-none lg:max-w-[9ch] lg:text-[clamp(3rem,4.7vw,5.25rem)]'}>
-      Medinių ir WPC terasų įrengimas
-    </h1>
-  )
-  const rest = (
-    <>
-      <p className="mt-4 max-w-[46ch] text-ink-2 lg:mt-5 lg:text-lg">Įrengiame medines ir WPC terasas, montuojame karkasus, laiptus ir turėklus, atnaujiname esamas terasas.</p>
-      <div className="mt-6 flex flex-wrap gap-3 lg:mt-7">
-        <Link to={QUOTE_LINK} data-testid="primary-cta" className="btn btn-main max-sm:w-full">
-          Gauti pasiūlymą
-        </Link>
-        <Link to="/atlikti-darbai" className="btn btn-line max-sm:w-full">
-          Peržiūrėti projektus
-        </Link>
-      </div>
-      <p className="mt-5 text-sm text-ink-2">
-        Dirbame {site.region} <Demo>pavyzdinis regionas</Demo>
-      </p>
-    </>
-  )
-  /** Pakopos nuotraukos kampe: telefone – virš teksto, kompiuteryje – prie teksto stulpelio. */
-  const steps = (
-    <div aria-hidden="true" className={`absolute bottom-0 left-0 z-10 flex h-14 w-full items-end overflow-hidden ${wide ? 'lg:hidden' : 'lg:h-[30%] lg:w-auto'}`}>
-      <div className={`step h-full w-[58%] bg-paper ${wide ? '' : 'lg:w-[var(--step)]'}`} />
-      <div className={`step h-9 w-[16%] bg-paper ${wide ? '' : 'lg:h-2/3 lg:w-[var(--step)]'}`} />
-      <div className={`step h-4 w-[16%] bg-paper ${wide ? '' : 'lg:h-1/3 lg:w-[var(--step)]'}`} />
-    </div>
-  )
-  const photo = 'relative h-[43svh] max-h-[460px] min-h-[230px] overflow-clip'
-
-  if (wide) {
-    return (
-      <section aria-labelledby="h1" className="steps flex flex-col lg:h-[calc(100svh-5rem)] lg:max-h-[1000px] lg:min-h-[640px]">
-        <div className={`${photo} lg:h-auto lg:max-h-none lg:flex-1`}>
-          {media}
-          {steps}
-        </div>
-        <div className="wrap relative z-10 gap-x-10 max-lg:-mt-6 max-lg:pb-4 lg:grid lg:grid-cols-12 lg:py-9">
-          <div className="lg:col-span-7">{title}</div>
-          <div className="lg:col-span-5 lg:[&>p:first-child]:mt-1">{rest}</div>
-        </div>
-      </section>
-    )
-  }
+  // Palyginimui: ?hero=foto – besikeičiančios projektų nuotraukos
+  const photos = useSearchParams()[0].get('hero') === 'foto'
   return (
-    <section aria-labelledby="h1" className="steps lg:grid lg:h-[calc(100svh-5rem)] lg:max-h-[1000px] lg:min-h-[600px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className={`${photo} lg:order-2 lg:h-auto lg:max-h-none`}>
-        {media}
-        {steps}
-      </div>
-      <div className="relative z-10 px-5 max-lg:-mt-6 max-lg:pb-4 sm:px-8 lg:flex lg:flex-col lg:justify-center lg:pr-6 lg:pl-14 2xl:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
-        {title}
-        {rest}
+    <section aria-labelledby="h1" className="steps mx-auto max-w-[1440px] lg:px-14 lg:pt-8">
+      <div className="lg:grid lg:h-[clamp(27rem,calc(100svh-12rem),39rem)] lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:bg-white">
+        <div className="relative h-[43svh] max-h-[460px] min-h-[230px] overflow-clip lg:order-2 lg:h-auto lg:max-h-none">
+          {photos ? <HeroPhotos /> : <HeroVideo />}
+          {/* Pakopos nuotraukos kampe */}
+          <div aria-hidden="true" className="absolute bottom-0 left-0 z-10 flex h-14 w-full items-end overflow-hidden lg:h-[27%] lg:w-auto">
+            <div className="step h-full w-[58%] bg-paper lg:w-[var(--step)] lg:bg-white" />
+            <div className="step h-9 w-[16%] bg-paper lg:h-2/3 lg:w-[var(--step)] lg:bg-white" />
+            <div className="step h-4 w-[16%] bg-paper lg:h-1/3 lg:w-[var(--step)] lg:bg-white" />
+          </div>
+        </div>
+        <div className="relative z-10 px-5 max-lg:-mt-6 max-lg:pb-4 sm:px-8 lg:flex lg:flex-col lg:justify-center lg:px-10 xl:px-16">
+          <h1 id="h1" className="max-w-[14ch] sm:max-w-none lg:max-w-[12ch] lg:!text-h2">
+            Medinių ir WPC terasų įrengimas
+          </h1>
+          <p className="mt-4 max-w-[34ch] text-ink-2 lg:text-lg">Montuojame karkasus, klojame lentas, įrengiame laiptus ir turėklus.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-8">
+            <Link to={QUOTE_LINK} data-testid="primary-cta" className="btn btn-main max-sm:w-full">
+              Gauti pasiūlymą
+            </Link>
+            <Link to="/atlikti-darbai" className="link max-sm:mx-auto">
+              Peržiūrėti projektus
+            </Link>
+          </div>
+          <p className="mt-5 text-sm text-ink-2 lg:mt-7">
+            Dirbame {site.region} <Demo>pavyzdinis regionas</Demo>
+          </p>
+        </div>
       </div>
     </section>
   )

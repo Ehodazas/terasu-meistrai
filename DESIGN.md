@@ -80,7 +80,7 @@
 
 ## Concept
 - Sentence: puslapis pastatytas kaip terasa – skiltys, nuotraukos ir ženklas leidžiasi pakopomis, o po danga matyti konstrukcija.
-- Hero: tekstas atskirame stulpelyje kairėje, nuotrauka dešinėje per visą aukštį (5:7) ir neuždengta; pakopos liko tik jos apatiniame kampe. Ankstesnis persidengiantis blokas atmestas savininko: dideliame ekrane dengė pusę nuotraukos.
+- Hero: skydelis turinio plotyje – kairėje baltame fone trumpas tekstas (H1, vienas sakinys, vienas mygtukas ir nuoroda), dešinėje 18 s vaizdo montažas: matavimas, tvirtinimas, klojimas, alyvavimas, baigtos terasos. Pagal savininko pateiktą veterinarijos klinikos pavyzdį perimtas principas, ne dizainas: pakopos nuotraukos kampe, statūs kampai ir spalvos – mūsų.
 - Signature element: konstrukcijos brėžinys su pakopomis nuimta danga. Atsako į klausimą „už ką moku, jei lentų dar nematyti?“
 - Skirtumas nuo registro: iki šiol buvo tamsus foto hero, Manrope + Inter, skyriai 01–06. Visa tai pašalinta.
 
@@ -119,7 +119,7 @@
 | Animation | Interaction thesis | Trigger | Tool | Reduced-motion fallback |
 |---|---|---|---|---|
 | Hero pakopos | Trys pakopos pakyla iš eilės ir parodo puslapio idėją | įkėlimas, kartą | CSS 0,6 s, 0/80/130 ms | stovi vietoje |
-| Hero nuotraukos (eksperimentas) | Nauja nuotrauka įslenka šešiomis lentomis, lyg klojama terasa | kas 4 s, sustabdoma | WAAPI, 0,76 s, tarpas 85 ms | savaime nesikeičia, pasirinkus – iš karto |
+| Hero vaizdo įrašas | Rodo, kaip terasa atsiranda: nuo matavimo iki baigto vaizdo | po įkėlimo, sustabdomas; nuslinkus pristabdomas | `<video>`, be garso | rodoma nuotrauka, įrašas nesiunčiamas |
 | Brėžinys | Dalys nubrėžiamos statybos tvarka | pasirodo ekrane, kartą | CSS stroke-dashoffset | nubrėžtas iš karto |
 | Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas, tik nuo 1024 px | CSS view timeline | pilna nuotrauka |
 | Filtrai | Likę projektai nuslenka į naują vietą | pasirinkimas | WAAPI FLIP 280 ms | keičiasi iš karto |
@@ -141,7 +141,7 @@
 - 2026-12-31 – registro „vengtini“ sutapimai: „Gauti pasiūlymą“ ir užsakymo eiga palikti, nes nurodyti užduotyje.
 - 2026-12-31 – testų serveris suspaudžia tekstinius failus kaip „GitHub Pages“ – be to „Lighthouse“ matavo aplinką, kokios lankytojai negauna.
 - 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
-- 2026-12-31 – eksperimentas šakoje `eksperimentas-judantis-hero` (savininko prašymu): keturios projektų nuotraukos arba vaizdo įrašas (`/?hero=video`, Pexels ID 10614138). Peržiūrėta: Andy Sturgeon ir Trex keičia nuotraukas kas ~4 s, TimberTech ir Deckorators rodo 14–15 s įrašą; Trex ir TimberTech turi pauzę. Rekomenduojamos nuotraukos: rodo skirtingas terasas ir veda į projektus.
+- 2026-12-31 – eksperimentas šakoje `eksperimentas-judantis-hero`: išbandytos keičiamos nuotraukos (`/?hero=foto`), persidengiantis blokas ir plati juosta (atmesti). Pasirinkta kryptis – vaizdo montažas pagal savininko pavyzdį. TimberTech ir Deckorators taip pat rodo 14–15 s įrašą.
 
 ## Evaluation (2026-12-31)
 Nepriklausomas auditas (atskira sesija, pagal kodą ir ekrano nuotraukas) **prieš** paskutinį taisymų ratą. Po jo pakartotinai nevertinta, todėl balai nepakelti.

@@ -4,12 +4,12 @@ import type { ImageKey } from '../data/images'
 import { getProject } from '../data/projects'
 import { Img } from './Img'
 
-/** Pagrindinio banerio nuotraukos. `focus` – kuri dalis lieka matoma: telefone ir greta teksto / plačiame rėme. */
-const slides: { project: string; image: ImageKey; focus: string; wideFocus: string }[] = [
-  { project: 'wpc-terasa-prie-namo-pusyne', image: 'namas-stiklinis-fasadas', focus: 'object-[46%_60%] lg:object-[72%_70%]', wideFocus: 'object-[46%_60%] lg:object-[50%_78%]' },
-  { project: 'daugiapakope-sodo-terasa', image: 'keli-lygiai-1', focus: 'object-[50%_60%] lg:object-[38%_60%]', wideFocus: 'object-[50%_66%]' },
-  { project: 'pilka-wpc-terasa-su-suolu', image: 'wpc-poilsio-zona', focus: 'object-[70%_70%]', wideFocus: 'object-[50%_88%]' },
-  { project: 'terasa-su-suolu-prie-stikliniu-duru', image: 'pakyla-prie-namo', focus: 'object-[60%_65%] lg:object-[45%_65%]', wideFocus: 'object-[50%_78%]' },
+/** Pagrindinio banerio nuotraukos. `focus` – kuri dalis lieka matoma: telefone ir greta teksto. */
+const slides: { project: string; image: ImageKey; focus: string }[] = [
+  { project: 'wpc-terasa-prie-namo-pusyne', image: 'namas-stiklinis-fasadas', focus: 'object-[46%_60%] lg:object-[72%_70%]' },
+  { project: 'daugiapakope-sodo-terasa', image: 'keli-lygiai-1', focus: 'object-[50%_60%] lg:object-[38%_60%]' },
+  { project: 'pilka-wpc-terasa-su-suolu', image: 'wpc-poilsio-zona', focus: 'object-[70%_70%]' },
+  { project: 'terasa-su-suolu-prie-stikliniu-duru', image: 'pakyla-prie-namo', focus: 'object-[60%_65%] lg:object-[45%_65%]' },
 ]
 
 const HOLD = 4000
@@ -21,7 +21,7 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
  * Sustoja paspaudus pauzę, pasirinkus nuotrauką, užvedus ant valdiklių, nuslinkus žemyn
  * ar perjungus skirtuką. Pasirinkus „sumažinti judesį“ savaime nesikeičia.
  */
-export function HeroPhotos({ wide = false }: { wide?: boolean }) {
+export function HeroPhotos() {
   const [at, setAt] = useState(0)
   /** Nuotrauka, kuri šiuo metu „klojama“ virš esamos. */
   const [next, setNext] = useState<number | null>(null)
@@ -96,7 +96,7 @@ export function HeroPhotos({ wide = false }: { wide?: boolean }) {
 
   const shown = next ?? at
   const p = getProject(slides[shown].project)!
-  const photo = (i: number) => <Img name={slides[i].image} priority={i === 0} eager={i !== 0} alt={i === 0 ? undefined : ''} sizes={wide ? '100vw' : '(min-width:1024px) 58vw, 100vw'} className={wide ? slides[i].wideFocus : slides[i].focus} />
+  const photo = (i: number) => <Img name={slides[i].image} priority={i === 0} eager={i !== 0} alt={i === 0 ? undefined : ''} sizes="(min-width:1024px) 45rem, 100vw" className={slides[i].focus} />
 
   return (
     <div ref={root} className="absolute inset-0" data-testid="hero-photos" data-at={shown}>
@@ -154,39 +154,79 @@ export function HeroPhotos({ wide = false }: { wide?: boolean }) {
   )
 }
 
-/** Bandomasis variantas: 8 sekundžių terasos vaizdo įrašas (Pexels, ID 10614138). */
+/**
+ * 18 sekundžių montažas: matavimas, lentų tvirtinimas, klojimas, alyvavimas, baigtos terasos.
+ * Įrašas siunčiamas tik po pirmojo vaizdo. Kol jo nėra (lėtas ryšys, duomenų taupymas,
+ * „sumažinti judesį“, senas formatas), matoma ta pati pirmoji nuotrauka. Šaltiniai – README.
+ */
 export function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
-  const base = import.meta.env.BASE_URL
+  const [started, setStarted] = useState(false)
+  /** Lankytojo pasirinkimas svarbesnis už automatinį paleidimą. */
+  const stopped = useRef(false)
 
   useEffect(() => {
     const v = video.current!
-    v.src = `${base}video/terasa-${window.innerWidth < 1024 ? 640 : 1280}.mp4`
-    // Taupant duomenis arba mažinant judesį rodomas tik pirmas kadras
     const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
-    if (!calm() && !saver) v.play().catch(() => {})
-    const io = new IntersectionObserver(([e]) => !e.isIntersecting && v.pause(), { threshold: 0.1 })
+    stopped.current = calm() || !!saver
+    let seen = true
+    let loaded = false
+    const sync = () => {
+      if (loaded && seen && !stopped.current && !document.hidden) v.play().catch(() => {})
+      else v.pause()
+    }
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting
+      sync()
+    }, { threshold: 0.2 })
     io.observe(v)
-    return () => io.disconnect()
-  }, [base])
+    let t = 0
+    const onLoad = () => (t = window.setTimeout(() => ((loaded = true), sync()), 600))
+    if (document.readyState === 'complete') onLoad()
+    else window.addEventListener('load', onLoad, { once: true })
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      window.clearTimeout(t)
+      io.disconnect()
+      window.removeEventListener('load', onLoad)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
+
+  const toggle = () => {
+    const v = video.current!
+    stopped.current = playing
+    if (playing) v.pause()
+    else v.play().catch(() => {})
+  }
+  const src = (size: number, ext: string) => `${import.meta.env.BASE_URL}video/terasos-${size}.${ext}`
 
   return (
     <div className="absolute inset-0" data-testid="hero-video">
+      <Img name="namas-stiklinis-fasadas" priority sizes="(min-width:1024px) 45rem, 100vw" className="object-[66%_70%]" />
       <video
         ref={video}
         muted
         loop
         playsInline
         preload="none"
-        poster={`${base}video/terasa.webp`}
-        aria-label="Medinė terasa su minkštais baldais po pergole"
-        onPlay={() => setPlaying(true)}
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlaying={() => {
+          setPlaying(true)
+          setStarted(true)
+        }}
         onPause={() => setPlaying(false)}
-        className="h-full w-full bg-lichen object-cover object-[60%_70%] lg:object-[50%_60%]"
-      />
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${started ? '' : 'opacity-0'}`}
+      >
+        <source media="(min-width: 1024px)" src={src(960, 'webm')} type="video/webm" />
+        <source media="(min-width: 1024px)" src={src(960, 'mp4')} type="video/mp4" />
+        <source src={src(640, 'webm')} type="video/webm" />
+        <source src={src(640, 'mp4')} type="video/mp4" />
+      </video>
       <div className="absolute top-3 right-3 bg-paper lg:top-auto lg:right-0 lg:bottom-0">
-        <PlayButton playing={playing} onClick={() => (playing ? video.current!.pause() : void video.current!.play())} what="vaizdo įrašą" />
+        <PlayButton playing={playing} onClick={toggle} what="vaizdo įrašą" />
       </div>
     </div>
   )

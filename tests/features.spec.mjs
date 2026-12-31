@@ -315,36 +315,40 @@ test.describe('sumažintas judesys @reduced-motion', () => {
   });
 });
 
-test.describe('judantis pagrindinis baneris @hero', () => {
-  const at = page => page.getByTestId('hero-photos').getAttribute('data-at');
-  test('nuotrauka pasikeičia pati, pauzė ją sustabdo', async ({ page }) => {
+test.describe('banerio vaizdo įrašas @hero', () => {
+  test('pasileidžia pats, pauzė sustabdo ir nuslinkus bei grįžus jis lieka sustabdytas', async ({ page }, info) => {
+    test.skip(info.project.name === 'webkit', 'testų WebKit be vaizdo kodekų; tikrinama Chromium');
     await page.goto('');
-    await expect.poll(() => at(page), { timeout: 12000 }).toBe('1');
-    await page.getByTestId('hero-toggle').click();
-    await expect(page.getByTestId('hero-toggle')).toHaveAccessibleName(/Paleisti/);
-    await page.waitForTimeout(1500);
-    const now = await at(page);
-    await page.waitForTimeout(5000);
-    expect(await at(page)).toBe(now);
+    const video = page.locator('[data-testid=hero-video] video');
+    const button = page.getByTestId('hero-toggle');
+    await expect(button).toHaveAccessibleName('Sustabdyti vaizdo įrašą', { timeout: 12000 });
+    expect(await video.evaluate(v => v.muted && v.loop && v.playsInline)).toBe(true);
+    await button.click();
+    await expect(button).toHaveAccessibleName('Paleisti vaizdo įrašą');
+    await page.evaluate(() => scrollTo(0, 2500));
+    await page.waitForTimeout(300);
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(500);
+    expect(await video.evaluate(v => v.paused)).toBe(true);
   });
 
-  test('pasirinkus nuotrauką rodoma ji ir jos projektas', async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop', 'telefone lieka tik pauzės mygtukas');
+  test('neįsikėlus įrašui lieka nuotrauka', async ({ page }) => {
+    await page.route(/video\//, r => r.abort());
     await page.goto('');
-    await page.getByRole('button', { name: /3 nuotrauka/ }).click();
-    await expect.poll(() => at(page)).toBe('2');
-    await expect(page.getByRole('link', { name: /Projekto pavyzdys/ })).toHaveAttribute('href', /pilka-wpc-terasa/);
-    await page.waitForTimeout(5500);
-    expect(await at(page)).toBe('2');
+    await expect(page.locator('[data-testid=hero-video] img')).toBeVisible();
+    await page.waitForTimeout(1500);
+    expect(await page.locator('[data-testid=hero-video] video').evaluate(v => getComputedStyle(v).opacity)).toBe('0');
   });
 });
 
-test.describe('judantis baneris be judesio @hero @reduced-motion', () => {
+test.describe('baneris be judesio @hero @reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' });
-  test('savaime nesikeičia', async ({ page }) => {
+  test('įrašas savaime nepasileidžia ir nesiunčiamas', async ({ page }) => {
+    const got = [];
+    page.on('request', r => /video\//.test(r.url()) && got.push(r.url()));
     await page.goto('');
-    await page.waitForTimeout(6500);
-    expect(await page.getByTestId('hero-photos').getAttribute('data-at')).toBe('0');
-    await expect(page.getByTestId('hero-toggle')).toHaveAccessibleName(/Paleisti/);
+    await page.waitForTimeout(2500);
+    expect(await page.locator('[data-testid=hero-video] video').evaluate(v => v.paused)).toBe(true);
+    expect(got).toEqual([]);
   });
 });

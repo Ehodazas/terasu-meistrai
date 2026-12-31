@@ -74,6 +74,12 @@ Jos **nėra** įmonės darbai, todėl prieš paleidžiant rekomenduojama naudoti
 
 Socialinių tinklų paveikslėlis – `public/images/og-image.jpg` (1200×630).
 
+### Banerio vaizdo įrašas
+
+`public/video/terasos-960` (kompiuteriui) ir `terasos-640` (telefonui), po du formatus: WebM ir MP4. 18 s montažas be garso
+iš nemokamų [Pexels](https://www.pexels.com/license/) įrašų (ID 8820341, 8829710, 8829711, 8829530, 5973223, 10614138) ir dviejų
+projektų nuotraukų. Turėdami savo darbų filmuotą medžiagą, pakeiskite failus tais pačiais pavadinimais (5:4, iki ~3 MB).
+
 ## 5. Projektų (atliktų darbų) keitimas
 
 `src/data/projects.ts`: pakeiskite pavyzdinius įrašus tikrais. `visible` – kas matoma nuotraukoje, `scenario` –
