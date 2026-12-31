@@ -119,6 +119,7 @@
 | Animation | Interaction thesis | Trigger | Tool | Reduced-motion fallback |
 |---|---|---|---|---|
 | Hero pakopos | Trys pakopos pakyla iš eilės ir parodo puslapio idėją | įkėlimas, kartą | CSS 0,6 s, 0/80/130 ms | stovi vietoje |
+| Hero nuotraukos (eksperimentas) | Nauja nuotrauka įslenka šešiomis lentomis, lyg klojama terasa | kas 4 s, sustabdoma | WAAPI, 0,76 s, tarpas 85 ms | savaime nesikeičia, pasirinkus – iš karto |
 | Brėžinys | Dalys nubrėžiamos statybos tvarka | pasirodo ekrane, kartą | CSS stroke-dashoffset | nubrėžtas iš karto |
 | Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas, tik nuo 1024 px | CSS view timeline | pilna nuotrauka |
 | Filtrai | Likę projektai nuslenka į naują vietą | pasirinkimas | WAAPI FLIP 280 ms | keičiasi iš karto |
@@ -140,6 +141,7 @@
 - 2026-12-31 – registro „vengtini“ sutapimai: „Gauti pasiūlymą“ ir užsakymo eiga palikti, nes nurodyti užduotyje.
 - 2026-12-31 – testų serveris suspaudžia tekstinius failus kaip „GitHub Pages“ – be to „Lighthouse“ matavo aplinką, kokios lankytojai negauna.
 - 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
+- 2026-12-31 – eksperimentas šakoje `eksperimentas-judantis-hero` (savininko prašymu): keturios projektų nuotraukos arba vaizdo įrašas (`/?hero=video`, Pexels ID 10614138). Peržiūrėta: Andy Sturgeon ir Trex keičia nuotraukas kas ~4 s, TimberTech ir Deckorators rodo 14–15 s įrašą; Trex ir TimberTech turi pauzę. Rekomenduojamos nuotraukos: rodo skirtingas terasas ir veda į projektus.
 
 ## Evaluation (2026-12-31)
 Nepriklausomas auditas (atskira sesija, pagal kodą ir ekrano nuotraukas) **prieš** paskutinį taisymų ratą. Po jo pakartotinai nevertinta, todėl balai nepakelti.
