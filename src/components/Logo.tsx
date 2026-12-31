@@ -13,9 +13,8 @@ export function Logo() {
   return (
     <span className="flex items-center gap-3">
       <LogoMark className="h-7 w-auto shrink-0" />
-      <span className="text-[1.05rem] leading-[1.05] font-bold tracking-[-0.02em] sm:whitespace-nowrap">
-        Terasų <br className="sm:hidden" />
-        meistrai
+      <span className="text-[1.05rem] leading-[1.05] font-bold tracking-[-0.02em] whitespace-nowrap">
+        Terasų meistrai
       </span>
     </span>
   )

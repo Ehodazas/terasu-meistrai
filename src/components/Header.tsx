@@ -65,7 +65,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link to={QUOTE_LINK} className="btn btn-main !min-h-11 !px-3.5 text-sm max-[359px]:hidden xl:!px-5 xl:text-base">
+        <Link to={QUOTE_LINK} className="btn btn-main !min-h-11 !px-3.5 text-sm max-md:hidden xl:!px-5 xl:text-base">
           Gauti pasiūlymą
         </Link>
 

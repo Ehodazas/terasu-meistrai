@@ -350,3 +350,18 @@ test.describe('baneris be judesio @hero @reduced-motion', () => {
     expect(got).toEqual([]);
   });
 });
+
+test.describe('skambinimo mygtukas telefone @call', () => {
+  test('matomas visuose puslapiuose, skambina svetainės numeriu, kompiuteryje jo nėra', async ({ page }, info) => {
+    const call = page.getByTestId('call-button');
+    for (const path of ['', 'kontaktai/', 'atlikti-darbai/']) {
+      await page.goto(path);
+      if (info.project.name === 'desktop') { await expect(call).toBeHidden(); continue; }
+      await expect(call).toBeInViewport({ ratio: 1 });
+      await expect(call).toHaveAttribute('href', 'tel:+37060000000');
+      await expect(page.locator('header').getByRole('link', { name: 'Gauti pasiūlymą' })).toBeHidden();
+      await page.evaluate(() => scrollTo(0, 900));
+      await expect(call).toBeInViewport({ ratio: 1 });
+    }
+  });
+});

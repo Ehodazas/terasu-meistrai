@@ -11,7 +11,7 @@ const a = 'inline-flex min-h-11 items-center underline-offset-4 hover:underline 
 export function Footer() {
   return (
     <footer className="on-dark bg-spruce text-paper">
-      <div className="wrap py-12 lg:py-16">
+      <div className="wrap pt-12 pb-24 md:pb-12 lg:py-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
             <Logo />

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
+import { CallButton } from './CallButton'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -66,6 +67,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <CallButton />
       <ScrollManager />
     </>
   )

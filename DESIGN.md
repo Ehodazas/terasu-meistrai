@@ -72,6 +72,7 @@
 | Kontaktų forma | Vardas ir telefonas arba el. paštas; demo režime nesiunčia | `VITE_FORM_ENDPOINT` (tuščia) | @contact-form |
 | Nuotraukų peržiūra | Naršyklės `dialog`, rodyklės, braukimas, Escape | – | @gallery |
 | Konstrukcijos brėžinys | Numeris ar eilutė išryškina dalį; visi paaiškinimai matomi ir be to | `content.ts` | @drawing |
+- Skambinimo mygtukas (@call): telefone apačioje dešinėje, atidaro telefono programą su numeriu iš `site.ts`; viršutinis „Gauti pasiūlymą“ telefone išjungtas (savininko sprendimas, 2026-12-31).
 - Atsisakyta: 3D planuoklės ir kainos skaičiuoklės (nėra tikrų įkainių), žemėlapio (nėra adreso), atsiliepimų ir skaičių juostos (nėra faktų), analitikos.
 
 ## Brand
