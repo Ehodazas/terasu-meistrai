@@ -13,7 +13,7 @@ export const articles: Article[] = [
   {
     slug: 'medine-ar-wpc-terasa',
     title: 'Medinė ar WPC terasa?',
-    excerpt: 'Kuo skiriasi priežiūra, atnaujinimas ir lentų elgsena lauke.',
+    excerpt: 'Kuo skiriasi priežiūra, atnaujinimas ir kaip lentos keičiasi lauke.',
     image: 'wpc-rifliuotos',
     sections: [
       {

@@ -51,6 +51,6 @@ export const deckLayers = [
   { id: 'sijos', title: 'Sijos', text: 'Perduoda apkrovą atramoms. Žemose terasose jų gali nebūti.' },
   { id: 'atramos', title: 'Atramos', text: 'Sraigtiniai poliai, betoniniai pamatai arba reguliuojamos atramos. Tipas priklauso nuo grunto ir aukščio.' },
   { id: 'vedinimas', title: 'Vėdinimas', text: 'Po lentomis paliekamas oro tarpas, kad karkasas galėtų išdžiūti.' },
-  { id: 'vanduo', title: 'Vandens nutekėjimas', text: 'Vanduo turi nubėgti nuo namo ir nesikaupti po terasa.' },
+  { id: 'vanduo', title: 'Vandens nutekėjimas', text: 'Danga įrengiama su nedideliu nuolydžiu nuo namo, vanduo neturi kauptis po terasa.' },
 ] as const
 export type LayerId = (typeof deckLayers)[number]['id']

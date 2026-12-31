@@ -21,7 +21,7 @@ export function PageHead({ title, children }: { title: string; children?: ReactN
 }
 
 /** Vienintelis kvietimas puslapio pabaigoje: laipteliai į poraštę. */
-export function QuoteCall({ title = 'Gaukite pasiūlymą', text = 'Parašykite, kur bus terasa ir ko norėtumėte. Jei dar nesate apsisprendę, atsakykite į kelis klausimus.' }: { title?: string; text?: string }) {
+export function QuoteCall({ title = 'Gaukite pasiūlymą', text = 'Parašykite, kur bus terasa ir ko norėtumėte. Jei dar nesate apsisprendę, atsakykite į kelis klausimus.' , to = QUOTE_LINK }: { title?: string; text?: string; to?: string }) {
   return (
     <section aria-labelledby="kvietimas" className="bg-paper pt-6 lg:pt-10">
       <div className="grid grid-cols-[minmax(0,1fr)_12%_12%] items-end">
@@ -30,7 +30,7 @@ export function QuoteCall({ title = 'Gaukite pasiūlymą', text = 'Parašykite, 
             <h2 id="kvietimas">{title}</h2>
             <p className="mt-3 max-w-[52ch]">{text}</p>
             <div className="mt-6 flex max-w-full flex-col gap-3 sm:flex-row">
-              <Link to={QUOTE_LINK} className="btn bg-ink text-paper hover:bg-spruce-2 max-sm:px-3">
+              <Link to={to} className="btn bg-ink text-paper hover:bg-spruce-2 max-sm:px-3">
                 Gauti pasiūlymą
               </Link>
               <Link to={GUIDE_LINK} className="btn btn-line max-sm:px-3">

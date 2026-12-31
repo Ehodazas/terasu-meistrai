@@ -31,6 +31,8 @@ function speed(html) {
   if (!link) throw new Error('Nerasta stilių nuoroda')
   const preload = fonts.map((f) => `<link rel="preload" href="${link[1]}${f}" as="font" type="font/woff2" crossorigin>`).join('')
   // Funkcija vietoj teksto: „$“ ženklai stiliuose neturi specialios reikšmės
+  // Nuotrauka ir šriftai svarbesni už kodą: puslapis matomas ir be jo
+  html = html.replace('<script type="module"', '<script type="module" fetchpriority="low"')
   return html.replace(link[0], () => `${preload}<style>${css}</style>`)
 }
 

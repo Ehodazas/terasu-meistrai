@@ -10,6 +10,7 @@ const agreed = [
   ['Atramos ir vanduo', 'Atramų tipas pagal gruntą, vandens nutekėjimo kryptis.'],
   ['Papildomi darbai', 'Laiptai, turėklai, apšvietimas, senos dangos išardymas ir išvežimas.'],
   ['Kaina ir terminas', 'Medžiagų ir darbų kaina, darbų pradžia, mokėjimo tvarka.'],
+  ['Garantija', 'Kam ir kiek laiko ji taikoma: atliktiems darbams ir medžiagoms atskirai.'],
 ]
 
 export default function About() {

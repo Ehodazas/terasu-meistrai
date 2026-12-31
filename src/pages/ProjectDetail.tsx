@@ -60,12 +60,13 @@ export default function ProjectDetail() {
       <section aria-labelledby="sprendimas" className="bg-lichen">
         <div className="wrap section grid gap-x-10 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 id="sprendimas">Kaip būtų įrengiama</h2>
+            <h2 id="sprendimas">Kaip įrengtume</h2>
             {DEMO_PROJECTS && <p className="note mt-3 max-w-[40ch]">Pavyzdinis sprendimas panašiai terasai, ne nuotraukoje matomos terasos aprašymas.</p>}
           </div>
-          <ul className="border-t-2 border-ink lg:col-span-8">
-            {p.scenario.map((s) => (
-              <li key={s} className="border-b border-ink/20 py-4 text-lg">
+          <ul className="border-t-2 border-ink lg:col-span-8 lg:border-t-0">
+            {p.scenario.map((s, n) => (
+              // Kiekvienas žingsnis viena pakopa žemiau – kaip terasos lygiai
+              <li key={s} style={{ '--n': n } as React.CSSProperties} className="border-b-2 border-ink py-4 text-lg lg:ml-[calc(var(--n)*3.25rem)] lg:border-l-2 lg:pl-5">
                 {s}
               </li>
             ))}

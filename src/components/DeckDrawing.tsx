@@ -57,13 +57,21 @@ const marks: Record<LayerId, { at: Pt2; to: V }> = {
   lages: { at: [330, 118], to: [388, 190, 0] },
   sijos: { at: [236, 414], to: [420, 300, -26] },
   atramos: { at: [-10, 402], to: [222, 300, -60] },
-  vedinimas: { at: [-262, 318], to: [40, 334, -50] },
-  vanduo: { at: [-318, 118], to: [0, 250, 3] },
+  vedinimas: { at: [-196, 372], to: [108, 370, -52] },
+  vanduo: { at: [-318, 118], to: [40, 250, 4] },
 }
 type Pt2 = [number, number]
 
 export function DeckDrawing() {
-  const [active, setActive] = useState<LayerId | null>(null)
+  // Užvedus pele dalis išryškinama laikinai, paspaudus – lieka pasirinkta
+  const [hover, setHover] = useState<LayerId | null>(null)
+  const [picked, setPicked] = useState<LayerId | null>(null)
+  const active = hover ?? picked
+  const over = (id: LayerId) => (e: React.PointerEvent) => e.pointerType === 'mouse' && setHover(id)
+  const pick = (id: LayerId) => {
+    setPicked(picked === id ? null : id)
+    setHover(null)
+  }
   const svg = useRef<SVGSVGElement>(null)
   const dim = (id: LayerId) => (active && active !== id ? 0.22 : 1)
 
@@ -91,7 +99,7 @@ export function DeckDrawing() {
   }, [])
 
   return (
-    <div className="grid gap-x-14 gap-y-8 lg:grid-cols-12 lg:items-center" onMouseLeave={() => setActive(null)}>
+    <div className="grid gap-x-14 gap-y-8 lg:grid-cols-12 lg:items-center" onPointerLeave={() => setHover(null)}>
       <figure className="lg:col-span-7">
         <svg ref={svg} viewBox="-345 -90 780 540" role="img" aria-labelledby="schema-t schema-d" className="h-auto w-full overflow-visible">
           <title id="schema-t">Terasos konstrukcijos schema</title>
@@ -99,6 +107,11 @@ export function DeckDrawing() {
           <g strokeLinejoin="round" stroke="#14211b" strokeWidth="1">
             {/* Gruntas */}
             <path pathLength={1} d={poly([-30, -20, GROUND], [LEN + 40, -20, GROUND], [LEN + 40, WID + 40, GROUND], [-30, WID + 40, GROUND])} fill="#2f4a3d" stroke="#5d7a69" strokeDasharray="none" />
+
+            {/* Namo siena: nuo jos bėga vanduo */}
+            <path pathLength={1} d={poly([0, -14, GROUND], [LEN, -14, GROUND], [LEN, -14, 66], [0, -14, 66])} fill="#4a6455" />
+            <path pathLength={1} d={poly([150, -14, 0], [270, -14, 0], [270, -14, 58], [150, -14, 58])} fill="#c3d3cc" />
+            <path pathLength={1} d={line([210, -14, 0], [210, -14, 58])} fill="none" />
 
             <g className="layer" style={{ opacity: dim('atramos') }}>
               {posts.map((p) => (
@@ -131,7 +144,7 @@ export function DeckDrawing() {
           {/* Oras ir vanduo */}
           <g fill="none" strokeLinecap="round" strokeWidth="3.5">
             <g className="layer" style={{ opacity: dim('vedinimas') }} stroke="#f3f4ef">
-              {[70, 150].map((x) => (
+              {[108, 176].map((x) => (
                 <g key={x}>
                   <path pathLength={1} d={line([x, WID + 62, -52], [x, WID + 6, -52])} />
                   <path pathLength={1} d={line([x - 9, WID + 18, -52], [x, WID + 6, -52], [x + 9, WID + 18, -52])} />
@@ -139,12 +152,8 @@ export function DeckDrawing() {
               ))}
             </g>
             <g className="layer" style={{ opacity: dim('vanduo') }} stroke="#9fd0dc">
-              {[196, 262].map((y) => (
-                <g key={y}>
-                  <path pathLength={1} d={line([70, y, 4], [-6, y, 4], [-6, y, -44])} />
-                  <path pathLength={1} d={line([-6, y - 9, -34], [-6, y, -46], [-6, y + 9, -34])} />
-                </g>
-              ))}
+              <path pathLength={1} d={line([40, 40, 4], [40, WID + 5, 4], [40, WID + 5, -44])} />
+              <path pathLength={1} d={line([31, WID + 5, -33], [40, WID + 5, -46], [49, WID + 5, -33])} />
             </g>
           </g>
 
@@ -154,7 +163,7 @@ export function DeckDrawing() {
             const [tx, ty] = pt(m.to)
             const on = active === l.id
             return (
-              <g key={l.id} className="layer cursor-pointer" style={{ opacity: dim(l.id) }} onMouseEnter={() => setActive(l.id)} onClick={() => setActive(on ? null : l.id)}>
+              <g key={l.id} className="layer cursor-pointer" style={{ opacity: dim(l.id) }} onPointerEnter={over(l.id)} onClick={() => pick(l.id)}>
                 <line x1={m.at[0]} y1={m.at[1]} x2={tx} y2={ty} stroke="#f3f4ef" strokeWidth="1.6" />
                 <circle cx={tx} cy={ty} r="4" fill="#f3f4ef" />
                 <circle cx={m.at[0]} cy={m.at[1]} r="25" fill={on ? '#e6a653' : '#f3f4ef'} />
@@ -172,9 +181,9 @@ export function DeckDrawing() {
           <li key={l.id} className="border-t border-paper/25 last:border-b">
             <button
               type="button"
-              aria-pressed={active === l.id}
-              onClick={() => setActive(active === l.id ? null : l.id)}
-              onMouseEnter={() => setActive(l.id)}
+              aria-pressed={picked === l.id}
+              onClick={() => pick(l.id)}
+              onPointerEnter={over(l.id)}
               className={`grid w-full grid-cols-[2.25rem_1fr] py-3.5 text-left transition-colors duration-150 ${active === l.id ? 'bg-spruce-2' : ''}`}
             >
               <span aria-hidden="true" className="pl-1 font-semibold text-larch">

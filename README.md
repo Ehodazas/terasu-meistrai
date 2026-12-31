@@ -69,6 +69,7 @@ Jos **nėra** įmonės darbai, todėl prieš paleidžiant rekomenduojama naudoti
 
 1. Originalą (bent 1600 px pločio) įdėkite į `.qa/orig/<raktas>.jpg`.
 2. `src/data/photos.json` pridėkite arba pataisykite įrašą su lietuvišku `alt`.
+   (`"neutral": true` pašalina rausvą atspalvį.)
 3. Paleiskite `npm run img` – bus sukurtos AVIF ir WebP versijos.
 
 Socialinių tinklų paveikslėlis – `public/images/og-image.jpg` (1200×630).

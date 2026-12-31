@@ -15,7 +15,8 @@
       1600,
       2200
     ],
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsABABoJQAATWDbk+OEgAD9lS8KM7h4FQuG/ssbvkvothiJnYorkpFqh/a4mprHDzmfuxd7WHmgo+hYI9igoAA="
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsABABoJQAAYsMWXevbllefAAD9tC3hxk5h5BNGx/mSLkg/pDai9t6EOYuS5oPShKDJ5v2tfnG1Dd7WvtehYI9+uP6AAAA=",
+    "neutral": true
   },
   "keli-lygiai-1": {
     "unsplash": "1656646549633-80ad4bd2ab40",
@@ -253,19 +254,6 @@
     ],
     "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoQAAwABABoJQBOgMXc1M/upW3oLwAA4ZW8PWplkigzjOzaTFFleXgnEVVfoF0NTcq3uOVkoeIfkZiQqjSs+EiSdaYJLZa0vaRU7ZIP7bQAAA=="
   },
-  "sodo-terasa": {
-    "unsplash": "1791945611185-17aa1e9ad907",
-    "alt": "Nedidelė medinė terasa tarp sodo krūmų",
-    "w": 2400,
-    "h": 4267,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ],
-    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoQABwAPxFysFCsJqSisAgBgCIJYwDG9CP/QdU20BykwLr/tJgeAAD+6UbfS+1HYS0VYb2M61hnfWucdx6digDZpi3DqDaKaARC6uG0MVZ/w9enj2pnV7mszO/3oph3tmS/I3gP/3rysbvFKswxzfII/HQnbSZ7qdyu4PECRg13Bv6wE0zEnBADAAA="
-  },
   "metaline-pergole": {
     "unsplash": "1759751104723-db7134de4d5f",
     "alt": "Ilga terasa su medinėmis lentomis po tamsia metaline pergole",
@@ -347,5 +335,18 @@
       1600
     ],
     "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAsABABoJQBOgCKjCStAAP3iUnvHnB6cSXOZikQzDpy2xCwPG82JAAA="
+  },
+  "sodo-laiptai": {
+    "unsplash": "1786295101790-6e921b44788a",
+    "alt": "Akmeniniai laiptai į pakeltą medinę terasą sode",
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABUAPxFysFAsJqSisAgBgCIJYwDE2BguXNMqT+AdR0AA/uMDQZ77qGy83yPzGGlHgI7R0ZtElUHkmwqAzo6VhrrO0QktOclpc6FfOxEQxfUt4yt/g7EAAAA=",
+    "w": 2400,
+    "h": 3200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
   }
 }

@@ -139,7 +139,7 @@
 - 2026-12-31 – demonstracinė svetainė lieka indeksuojama, kaip ir buvo – sprendimą dėl `noindex` priima savininkas.
 - 2026-12-31 – registro „vengtini“ sutapimai: „Gauti pasiūlymą“ ir užsakymo eiga palikti, nes nurodyti užduotyje.
 - 2026-12-31 – testų serveris suspaudžia tekstinius failus kaip „GitHub Pages“ – be to „Lighthouse“ matavo aplinką, kokios lankytojai negauna.
-- 2026-12-31 – puslapis hidratuojamas dalimis (`startTransition`) – telefone ilgiausios užduotys sutrumpėjo, greitis nuo 83 iki 91 (tas pats serveris).
+- 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
 
 ## Skills log
 | Skill / reference | Step | Problem it solved | Benefit (evidence) | Cost |

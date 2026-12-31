@@ -129,13 +129,13 @@ export default function Planner() {
             {step === 'santrauka' ? 'Santrauka' : `${at + 1} klausimas iš ${steps.length - 1}`}
           </p>
           <div aria-hidden="true" className="mt-2 flex h-1.5 gap-1">
-            {steps.map((s, i) => (
+            {steps.slice(0, -1).map((s, i) => (
               <span key={s} className={`flex-1 transition-colors duration-200 ${i <= at ? 'bg-larch-2' : 'bg-line'}`} />
             ))}
           </div>
 
           <div ref={panel} className="mt-7 min-h-[19rem]">
-            <h2 ref={heading} tabIndex={-1} className="!text-h2 outline-none">
+            <h2 id="klausimas" ref={heading} tabIndex={-1} className="!text-h2 outline-none">
               {titles[step]}
             </h2>
             <div className="mt-6">
@@ -147,14 +147,14 @@ export default function Planner() {
                   <Size area={e.area} onChange={(area) => answer({ area })} />
                   {e.work !== 'atnaujinimas' && (
                     <div className="mt-8">
-                      <h3 className="mb-3 !text-lg">Terasos aukštis nuo žemės</h3>
+                      <h3 id="aukstis-t" className="mb-3 !text-lg">Terasos aukštis nuo žemės</h3>
                       <Choice name="aukstis" options={heights} value={e.height} onPick={(height) => answer({ height })} />
                     </div>
                   )}
                 </>
               )}
               {step === 'papildomai' && (
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div role="group" aria-labelledby="klausimas" className="grid gap-3 sm:grid-cols-2">
                   {extrasFor[e.work!].map((x) => {
                     const on = e.extras?.includes(x) ?? false
                     return (
@@ -206,7 +206,7 @@ function Option({ type, name, value, checked, onChange, children, note }: { type
 
 function Choice<K extends string>({ name, options, value, onPick, notes = {} }: { name: string; options: Record<K, string>; value?: K; onPick: (k: K) => void; notes?: Partial<Record<K, string>> }) {
   return (
-    <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
+    <div role="radiogroup" aria-labelledby={name === 'aukstis' ? 'aukstis-t' : 'klausimas'} className="grid gap-3 sm:grid-cols-2">
       {(Object.keys(options) as K[]).map((k) => (
         <Option key={k} type="radio" name={name} value={k} checked={value === k} onChange={() => onPick(k)} note={notes[k]}>
           {options[k]}

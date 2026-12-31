@@ -132,19 +132,19 @@ export const projects: Project[] = [
   },
   {
     slug: 'kompaktiska-sodo-terasa',
-    title: 'Nedidelė terasa sode',
+    title: 'Pakelta terasa tarp medžių',
     cover: 'Medinės lentos',
     material: 'medine',
     work: 'nauja',
     area: 12,
     situation: 'mazas-kiemas',
-    visible: 'Žema terasa tarp krūmų, toliau nuo namo. Telpa suoliukas arba du krėslai.',
+    visible: 'Nedidelė pakelta medinė terasa po medžiu. Į ją veda akmeniniai laiptai, kraštai aptverti turėklais.',
     scenario: [
-      'Žemai terasai dažnai pakanka reguliuojamų atramų ant sutankinto pagrindo.',
+      'Nelygiame sode terasa pakeliama ant atramų, todėl žemės lyginti nereikia.',
       'Po lentomis paliekamas tarpas orui judėti.',
       'Atramos išdėstomos taip, kad nebūtų pažeistos medžių šaknys.',
     ],
-    images: ['sodo-terasa'],
+    images: ['sodo-laiptai'],
   },
   {
     slug: 'terasa-su-suolu-prie-stikliniu-duru',

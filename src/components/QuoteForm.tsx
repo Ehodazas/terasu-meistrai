@@ -165,7 +165,7 @@ export function QuoteForm() {
 
   return (
     <form ref={form} noValidate onSubmit={onSubmit} data-testid="contact-form" className="grid gap-6 bg-lichen p-5 sm:p-8">
-      {!import.meta.env.VITE_FORM_ENDPOINT && (
+      {!(ready && endpoint()) && !import.meta.env.VITE_FORM_ENDPOINT && (
         <p data-testid="demo-note" className="border-l-4 border-larch pl-4 text-sm">
           Demonstracinė forma: laukai tikrinami, bet užklausa niekur nesiunčiama.
         </p>

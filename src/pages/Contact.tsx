@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Demo } from '../components/Demo'
 import { QuoteForm } from '../components/QuoteForm'
 import { Seo } from '../components/Seo'
 import { Arrow, PageHead } from '../components/Ui'
@@ -25,13 +24,13 @@ export default function Contact() {
                 </svg>
                 {site.phone}
               </a>{' '}
-              <Demo>pavyzdinis numeris</Demo>
+             
             </Row>
             <Row label="El. paštas">
               <a href={`mailto:${site.email}`} className="link break-all">
                 {site.email}
               </a>{' '}
-              <Demo>pavyzdinis adresas</Demo>
+             
             </Row>
             <Row label="Darbo laikas">
               {site.hours.map((h) => (
@@ -42,11 +41,12 @@ export default function Contact() {
             </Row>
             <Row label="Teritorija">
               <p className="py-0.5">
-                {site.serviceArea.join(', ')} <Demo>pavyzdinė teritorija</Demo>
+                {site.serviceArea.join(', ')}
               </p>
               <p className="py-0.5 text-ink-2">Dėl darbų kitur Lietuvoje pasiteiraukite.</p>
             </Row>
           </dl>
+          {site.isPlaceholder && <p className="note mt-4 border-l-4 border-larch pl-4">Demonstracinė svetainė: telefonas, el. paštas, darbo laikas ir teritorija pavyzdiniai.</p>}
         </div>
 
         <section id="uzklausa" tabIndex={-1} aria-labelledby="uzklausa-t" className="outline-none lg:col-span-7">

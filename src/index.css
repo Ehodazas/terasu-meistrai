@@ -145,10 +145,12 @@
   }
 }
 
-/* Pradžios puslapio skiltys žemiau ekrano: išdėstomos priartėjus */
-.later > * {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1000px;
+/* Pradžios puslapio skiltys žemiau ekrano: išdėstomos priartėjus (tik telefone) */
+@media (max-width: 767px) {
+  .later > * {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 860px;
+  }
 }
 
 /* Hero: šviesus blokas įkerpa nuotrauką pakopomis */

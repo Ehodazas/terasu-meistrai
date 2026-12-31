@@ -26,3 +26,20 @@ Svarba: A – trukdo pateikti užklausą arba klaidina, B – aiškiai silpnina 
 | 20 | 320–360 ir 1024 px plotyje puslapis slinko į šoną | B | Pataisyti tinkleliai ir meniu tarpai | 9 pločiai × 9 puslapiai: 0 klaidų |
 | 21 | Neįsikėlus kodui forma galėjo įrašyti vardą ir telefoną į adresą | A | Mygtukas įjungiamas tik formai pasiruošus, be JavaScript rodomas paaiškinimas | Peržiūrėta be JavaScript |
 | 22 | Aukščio ribos persidengė ties 20 cm | C | Iki 20, 21–60, daugiau nei 60 cm | @guide |
+| 23 | Vardas, įvestas dar neįsikrovus kodui, dingdavo (pagauta „WebKit“) | A | Forma perima tai, kas jau įvesta | @contact-form |
+| 24 | Pradžios puslapio greitis telefone 76 | B | Stiliai ir šriftai anksčiau, mažiau darbo procesoriui: 91 | „Lighthouse“, 3 matavimų mediana |
+
+## Nepriklausomo audito radiniai
+
+| Nr. | Problema | Svarba | Kas padaryta |
+|---|---|---|---|
+| 25 | Brėžinio dalis paspaudus pele iškart atsižymėdavo | A | Užvedimas ir pasirinkimas atskirti, pridėtas testas pele ir pirštu |
+| 26 | Projektas „Nedidelė terasa sode“ rodė staliuką, o ne terasą | B | Nuotrauka pakeista, projektas perrašytas |
+| 27 | Hero lentos rausvos, nedera prie spalvų | B | Rausvas atspalvis pašalintas |
+| 28 | Brėžinyje kalbama apie namą, bet jo nėra | B | Pridėta siena, viena aiški vandens rodyklė |
+| 29 | Prijungus formą pastaba vis dar sakytų „nesiunčiama“ | B | Pastaba priklauso nuo tikrojo adreso |
+| 30 | Du filtrai telefone nematomi | B | Filtrai išdėstyti keliomis eilutėmis |
+| 31 | Klausimų grupės be pavadinimo ekrano skaitytuvui | B | Susieta su klausimo antrašte |
+| 32 | Vidiniai puslapiai mažiau saviti nei pradžia | B | Projekto sprendimas rodomas pakopomis; daugiau nekeista |
+| 33 | Nėra garantijos ir atsakymo termino | B | Garantija įrašyta tarp derinamų dalykų; konkretūs terminai neišgalvoti |
+| 34 | „Pavyzdinis“ kartojasi kontaktuose; „5 klausimai“, bet 6 brūkšniai | C | Viena pastaba; brūkšnių tiek, kiek klausimų |

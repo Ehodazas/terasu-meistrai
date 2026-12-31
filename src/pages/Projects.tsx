@@ -81,7 +81,7 @@ export default function Projects() {
 
       <section aria-label="Projektų sąrašas" className="wrap pb-16 lg:pb-24">
         <div className="flex flex-col gap-x-10 gap-y-3 border-y border-line py-3 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label="Situacija" data-testid="filter-situation" className="-mx-5 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+          <div role="group" aria-label="Situacija" data-testid="filter-situation" className="flex flex-wrap gap-x-6">
             <button type="button" aria-pressed={!sit} onClick={() => set('situacija')} className={tab(!sit)}>
               Visi projektai
             </button>

@@ -14,6 +14,21 @@ const only = process.argv.slice(2)
 mkdirSync('.qa/orig', { recursive: true })
 mkdirSync('public/images', { recursive: true })
 
+/** Pašalina rausvą atspalvį nuo pilkų paviršių; kitos spalvos beveik nesikeičia. */
+async function neutral(img) {
+  const { data, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  for (let i = 0; i < data.length; i += 3) {
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]]
+    const cast = Math.min(r, b) - g
+    if (cast <= 0) continue
+    const k = Math.min(1, cast / 8)
+    data[i] = r * (1 - k * 0.015)
+    data[i + 1] = g + cast * 0.75
+    data[i + 2] = b * (1 - k * 0.075)
+  }
+  return sharp(data, { raw: info })
+}
+
 for (const [key, p] of Object.entries(photos)) {
   if (only.length ? !only.includes(key) : existsSync(`public/images/${key}-480.avif`)) continue
   const src = `.qa/orig/${key}.jpg`
@@ -30,6 +45,7 @@ for (const [key, p] of Object.entries(photos)) {
     img = img.extract({ left: Math.round(l * m.width), top: Math.round(t * m.height), width: Math.round(w * m.width), height: Math.round(h * m.height) })
   }
   if (p.tone) img = img.modulate(p.tone) // pvz., { "saturation": 0.88 }
+  if (p.neutral) img = await neutral(img)
   const base = await img.jpeg({ quality: 95 }).toBuffer({ resolveWithObject: true })
   const widths = [480, 800, 1200, 1600, ...(p.xl ? [2200] : [])].filter((w) => w <= base.info.width)
   for (const w of widths) {

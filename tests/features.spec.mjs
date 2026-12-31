@@ -257,6 +257,19 @@ test.describe('konstrukcijos brėžinys @drawing', () => {
   });
 });
 
+test.describe('brėžinys pele ir pirštu @drawing', () => {
+  test('paspausta dalis lieka pasirinkta, paspaudus dar kartą – atžymima', async ({ page }, info) => {
+    await page.goto('');
+    const row = page.getByRole('button', { name: /Lagės/ });
+    await row.scrollIntoViewIfNeeded();
+    const press = () => (info.project.use.hasTouch ? row.tap() : row.click());
+    await press();
+    await expect(row).toHaveAttribute('aria-pressed', 'true');
+    await press();
+    await expect(row).toHaveAttribute('aria-pressed', 'false');
+  });
+});
+
 test.describe('įkėlimas @loading', () => {
   test('pereinant į puslapius nėra „Įkeliama…“, konsolė švari', async ({ page }) => {
     const errors = [];
