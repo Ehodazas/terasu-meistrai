@@ -80,7 +80,7 @@
 
 ## Concept
 - Sentence: puslapis pastatytas kaip terasa – skiltys, nuotraukos ir ženklas leidžiasi pakopomis, o po danga matyti konstrukcija.
-- Hero: skydelis turinio plotyje – kairėje baltame fone trumpas tekstas (H1, vienas sakinys, vienas mygtukas ir nuoroda), dešinėje 18 s vaizdo montažas: matavimas, tvirtinimas, klojimas, alyvavimas, baigtos terasos. Pagal savininko pateiktą veterinarijos klinikos pavyzdį perimtas principas, ne dizainas: pakopos nuotraukos kampe, statūs kampai ir spalvos – mūsų.
+- Hero: skydelis turinio plotyje – kairėje baltame fone trumpas tekstas (H1, vienas sakinys, vienas mygtukas ir nuoroda), dešinėje 18 s vaizdo montažas: matavimas, tvirtinimas, klojimas, alyvavimas, baigtos terasos. Pagal savininko pateiktą veterinarijos klinikos pavyzdį perimtas principas, ne dizainas. Įrašas pilnas, be pakopų iškirpimo (savininkui jos nepatiko), įrėmintas plona maumedžio linija su tarpeliu.
 - Signature element: konstrukcijos brėžinys su pakopomis nuimta danga. Atsako į klausimą „už ką moku, jei lentų dar nematyti?“
 - Skirtumas nuo registro: iki šiol buvo tamsus foto hero, Manrope + Inter, skyriai 01–06. Visa tai pašalinta.
 
@@ -118,8 +118,7 @@
 ## Motion plan (personality: tvirtas ir ramus, kaip dedama lenta; leading lens: product UI; amount follows the concept)
 | Animation | Interaction thesis | Trigger | Tool | Reduced-motion fallback |
 |---|---|---|---|---|
-| Hero pakopos | Trys pakopos pakyla iš eilės ir parodo puslapio idėją | įkėlimas, kartą | CSS 0,6 s, 0/80/130 ms | stovi vietoje |
-| Hero vaizdo įrašas | Rodo, kaip terasa atsiranda: nuo matavimo iki baigto vaizdo | po įkėlimo, sustabdomas; nuslinkus pristabdomas | `<video>`, be garso | rodoma nuotrauka, įrašas nesiunčiamas |
+| Hero vaizdo įrašas | Rodo, kaip terasa atsiranda: nuo matavimo iki baigto vaizdo | po įkėlimo, kartojasi nuolat; nematomas pristabdomas | `<video>`, be garso | rodoma nuotrauka, įrašas nesiunčiamas |
 | Brėžinys | Dalys nubrėžiamos statybos tvarka | pasirodo ekrane, kartą | CSS stroke-dashoffset | nubrėžtas iš karto |
 | Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas, tik nuo 1024 px | CSS view timeline | pilna nuotrauka |
 | Filtrai | Likę projektai nuslenka į naują vietą | pasirinkimas | WAAPI FLIP 280 ms | keičiasi iš karto |
@@ -142,6 +141,7 @@
 - 2026-12-31 – testų serveris suspaudžia tekstinius failus kaip „GitHub Pages“ – be to „Lighthouse“ matavo aplinką, kokios lankytojai negauna.
 - 2026-12-31 – puslapis hidratuojamas dalimis, stiliai įrašyti į HTML, šriftai siunčiami iš karto, atidengimas slenkant telefone išjungtas – pradžios greitis telefone nuo 83 iki 91 (tas pats serveris, 3 matavimų mediana).
 - 2026-12-31 – eksperimentas šakoje `eksperimentas-judantis-hero`: išbandytos keičiamos nuotraukos (`/?hero=foto`), persidengiantis blokas ir plati juosta (atmesti). Pasirinkta kryptis – vaizdo montažas pagal savininko pavyzdį. TimberTech ir Deckorators taip pat rodo 14–15 s įrašą.
+- 2026-12-31 – savininko sprendimu banerio įrašas neturi pauzės mygtuko. Žinomas nukrypimas nuo WCAG 2.2.2 (ilgiau nei 5 s judantis turinys turi būti sustabdomas); įrenginyje pasirinkus mažiau judesio rodoma nuotrauka.
 
 ## Evaluation (2026-12-31)
 Nepriklausomas auditas (atskira sesija, pagal kodą ir ekrano nuotraukas) **prieš** paskutinį taisymų ratą. Po jo pakartotinai nevertinta, todėl balai nepakelti.

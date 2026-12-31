@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { DeckDrawing } from '../components/DeckDrawing'
 import { Demo } from '../components/Demo'
 import { Faq } from '../components/Faq'
-import { HeroPhotos, HeroVideo } from '../components/HeroMedia'
+import { HeroVideo } from '../components/HeroMedia'
 import { Img } from '../components/Img'
 import { OrderSteps } from '../components/OrderSteps'
 import { Price } from '../components/Price'
@@ -77,23 +77,17 @@ export default function Home() {
   )
 }
 
-/** Kompiuteryje – ramus skydelis: trumpas tekstas baltame fone, greta vaizdo įrašas. Telefone vaizdas viršuje. */
+/** Trumpas tekstas baltame skydelyje, greta įrėmintas vaizdo įrašas. Telefone įrašas viršuje. */
 function Hero() {
-  // Palyginimui: ?hero=foto – besikeičiančios projektų nuotraukos
-  const photos = useSearchParams()[0].get('hero') === 'foto'
   return (
-    <section aria-labelledby="h1" className="steps mx-auto max-w-[1440px] lg:px-14 lg:pt-8">
+    <section aria-labelledby="h1" className="mx-auto max-w-[1440px] lg:px-14 lg:pt-8">
       <div className="lg:grid lg:h-[clamp(27rem,calc(100svh-12rem),39rem)] lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:bg-white">
-        <div className="relative h-[43svh] max-h-[460px] min-h-[230px] overflow-clip lg:order-2 lg:h-auto lg:max-h-none">
-          {photos ? <HeroPhotos /> : <HeroVideo />}
-          {/* Pakopos nuotraukos kampe */}
-          <div aria-hidden="true" className="absolute bottom-0 left-0 z-10 flex h-14 w-full items-end overflow-hidden lg:h-[27%] lg:w-auto">
-            <div className="step h-full w-[58%] bg-paper lg:w-[var(--step)] lg:bg-white" />
-            <div className="step h-9 w-[16%] bg-paper lg:h-2/3 lg:w-[var(--step)] lg:bg-white" />
-            <div className="step h-4 w-[16%] bg-paper lg:h-1/3 lg:w-[var(--step)] lg:bg-white" />
+        <div className="p-5 pb-0 sm:px-8 lg:order-2 lg:p-9">
+          <div className="hero-frame relative h-[38svh] max-h-[420px] min-h-[210px] lg:h-full lg:max-h-none">
+            <HeroVideo />
           </div>
         </div>
-        <div className="relative z-10 px-5 max-lg:-mt-6 max-lg:pb-4 sm:px-8 lg:flex lg:flex-col lg:justify-center lg:px-10 xl:px-16">
+        <div className="px-5 pt-8 pb-4 sm:px-8 lg:flex lg:flex-col lg:justify-center lg:py-0 lg:pr-4 lg:pl-10 xl:pl-16">
           <h1 id="h1" className="max-w-[14ch] sm:max-w-none lg:max-w-[12ch] lg:!text-h2">
             Medinių ir WPC terasų įrengimas
           </h1>

@@ -316,20 +316,18 @@ test.describe('sumažintas judesys @reduced-motion', () => {
 });
 
 test.describe('banerio vaizdo įrašas @hero', () => {
-  test('pasileidžia pats, pauzė sustabdo ir nuslinkus bei grįžus jis lieka sustabdytas', async ({ page }, info) => {
+  test('sukasi nuolat be mygtukų, grįžus prie jo tęsiasi pats', async ({ page }, info) => {
     test.skip(info.project.name === 'webkit', 'testų WebKit be vaizdo kodekų; tikrinama Chromium');
     await page.goto('');
     const video = page.locator('[data-testid=hero-video] video');
-    const button = page.getByTestId('hero-toggle');
-    await expect(button).toHaveAccessibleName('Sustabdyti vaizdo įrašą', { timeout: 12000 });
-    expect(await video.evaluate(v => v.muted && v.loop && v.playsInline)).toBe(true);
-    await button.click();
-    await expect(button).toHaveAccessibleName('Paleisti vaizdo įrašą');
+    const paused = () => video.evaluate(v => v.paused);
+    await expect.poll(paused, { timeout: 12000 }).toBe(false);
+    expect(await video.evaluate(v => v.muted && v.loop && v.playsInline && !v.controls)).toBe(true);
+    await expect(page.getByTestId('hero-video').getByRole('button')).toHaveCount(0);
     await page.evaluate(() => scrollTo(0, 2500));
-    await page.waitForTimeout(300);
+    await expect.poll(paused).toBe(true);
     await page.evaluate(() => scrollTo(0, 0));
-    await page.waitForTimeout(500);
-    expect(await video.evaluate(v => v.paused)).toBe(true);
+    await expect.poll(paused).toBe(false);
   });
 
   test('neįsikėlus įrašui lieka nuotrauka', async ({ page }) => {

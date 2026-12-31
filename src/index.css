@@ -157,27 +157,19 @@
   }
 }
 
-/* Hero: šviesus blokas įkerpa nuotrauką pakopomis */
-.steps {
-  --step: clamp(1.75rem, 3.2vw, 3.25rem);
+/* Banerio vaizdo rėmas: plona maumedžio linija aplink, tarp jos ir vaizdo – tarpelis */
+.hero-frame {
+  outline: 2px solid var(--color-larch-2);
+  outline-offset: 6px;
+}
+@media (min-width: 1024px) {
+  .hero-frame {
+    outline-width: 3px;
+    outline-offset: 10px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Pakopos pakyla į vietą po vieną; tekstas ir nuotrauka matomi iš karto */
-  @keyframes step-up {
-    from {
-      translate: 0 100%;
-    }
-  }
-  .step {
-    animation: step-up 0.6s var(--ease-board) backwards;
-  }
-  .step:nth-child(2) {
-    animation-delay: 0.08s;
-  }
-  .step:nth-child(3) {
-    animation-delay: 0.13s;
-  }
 
   /* Nuotraukos atidengiamos slenkant (tik kur naršyklė tai daro be JavaScript).
      Telefone išjungta: efekto beveik nematyti, o išdėstymas kainuoja apie ketvirtadalį procesoriaus laiko */
