@@ -90,7 +90,7 @@ function Hero() {
         </Link>
       </div>
 
-      <div className="relative bg-paper lg:absolute lg:bottom-0 lg:left-0 lg:flex lg:w-full lg:items-end lg:bg-transparent">
+      <div className="relative bg-paper lg:absolute lg:bottom-0 lg:left-0 lg:flex lg:items-end lg:bg-transparent">
         {/* Telefone pakopos kyla virš teksto */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-full flex h-14 items-end overflow-hidden lg:hidden">
           <div className="step h-full w-[58%] bg-paper" />
