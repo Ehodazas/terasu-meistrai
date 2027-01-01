@@ -14,7 +14,7 @@ export default function Materials() {
     <>
       <Seo entry={seo.materials} />
       <PageHead title="Terasų medžiagos">
-        <p>Trys medienos rūšys ir WPC – medienos plaušų ir polimerų lentos. Savybės priklauso ir nuo konkretaus gaminio, todėl prieš perkant verta perskaityti gamintojo techninį aprašą.</p>
+        <p>Palyginkite tris medienos rūšis ir WPC lentas. Savybės priklauso ir nuo konkretaus gaminio, todėl prieš pirkdami perskaitykite gamintojo techninį aprašą.</p>
       </PageHead>
 
       <div className="wrap grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-1.5">
@@ -28,6 +28,9 @@ export default function Materials() {
                 {m.name}
               </h2>
               <p className="mt-2 text-ink-2">{m.text}</p>
+              <p className="mt-3">
+                <strong className="font-semibold">Rinkitės, jei</strong> {m.fit}
+              </p>
               <Link to={quoteLink({ cover: m.material })} aria-label={`Gauti pasiūlymą: ${m.name}`} className="link mt-1">
                 Gauti pasiūlymą
               </Link>
@@ -101,7 +104,7 @@ export default function Materials() {
       <section aria-labelledby="klausimai" className="border-t border-line">
         <div className="wrap section grid gap-x-10 gap-y-7 lg:grid-cols-12">
           <h2 id="klausimai" className="lg:col-span-4">
-            Klausimai apie priežiūrą
+            Klausimai apie lentas
           </h2>
           <div className="lg:col-span-8">
             <Faq items={faqMaterials} />

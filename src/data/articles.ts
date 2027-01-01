@@ -6,45 +6,61 @@ export interface Article {
   title: string
   excerpt: string
   image: ImageKey
-  sections: { heading: string; paragraphs: string[]; list?: string[] }[]
+  sections: { heading: string; paragraphs: string[]; list?: string[]; link?: { to: string; label: string } }[]
 }
 
 export const articles: Article[] = [
   {
     slug: 'medine-ar-wpc-terasa',
     title: 'Medinė ar WPC terasa?',
-    excerpt: 'Kuo skiriasi priežiūra, atnaujinimas ir kaip lentos keičiasi lauke.',
+    excerpt: 'Šeši dažni atvejai: kuri danga tinka labiau ir į ką atkreipti dėmesį.',
     image: 'wpc-rifliuotos',
     sections: [
       {
-        heading: 'Priežiūra',
+        heading: 'Nenorite terasos alyvuoti',
         paragraphs: [
-          'Medinę terasą reikia plauti ir alyvuoti. Nealyvuota mediena saulėje papilkėja. Tai nėra gedimas, tačiau paviršius gali greičiau skilinėti.',
-          'WPC lentas pakanka plauti. Jų spalva laikui bėgant taip pat gali šiek tiek pasikeisti – kiek, nurodo gamintojas.',
+          'Paprasčiau bus su WPC: lentas pakanka plauti. Kitas kelias – medinė terasa, kuriai leidžiate papilkėti. Termomediena ir maumedis pilkėja ir be alyvos, tik paviršius gali greičiau skilinėti.',
         ],
       },
       {
-        heading: 'Paviršiaus atnaujinimas',
+        heading: 'Terasa bus pietinėje pusėje, vaikščiosite basomis',
         paragraphs: [
-          'Įbrėžtą arba papilkėjusią medieną galima nušlifuoti ir alyvuoti iš naujo. WPC lentos paprastai nešlifuojamos, todėl stipriai pažeistą lentą tenka keisti.',
+          'Čia spalva svarbesnė už medžiagą: tamsios lentos įkaista labiau už šviesias. Paprašykite pavyzdžio, palikite jį valandą saulėje ir palieskite. Jei renkatės tarp dviejų WPC spalvų, išbandykite abi.',
         ],
       },
       {
-        heading: 'Drėgmė ir šiluma',
+        heading: 'Terasa bus šešėlyje arba po medžiais',
         paragraphs: [
-          'Mediena brinksta ir traukiasi nuo drėgmės, WPC plečiasi nuo šilumos. Abiem atvejais tarp lentų paliekami tarpai. Jų dydį nurodo gamintojas.',
-          'Tamsios lentos saulėje įkaista labiau už šviesias. Jei terasa bus pietinėje pusėje, paprašykite pavyzdžio ir palaikykite jį saulėje.',
+          'Lapai, žiedadulkės ir samanos kaupiasi ant bet kokios dangos. WPC plauti paprasčiau, nes nereikia saugoti alyvos. Jei renkatės medieną, palikite po terasa vietos orui: pavėsyje ji džiūsta lėčiau. Giliai rifliuotą paviršių valyti sunkiau nei lygų.',
         ],
       },
       {
-        heading: 'Ką palyginti prieš perkant',
-        paragraphs: ['Lygindami pasiūlymus žiūrėkite ne tik lentų kainą:'],
+        heading: 'Biudžetas ribotas',
+        paragraphs: [
+          'Mažiausia pradinė kaina paprastai yra impregnuotos pušies. Prie jos pridėkite alyvą ir savo laiką. Taupyti karkaso sąskaita neverta: lentas vėliau galima pakeisti, o dėl silpnų atramų tektų ardyti visą terasą.',
+        ],
+      },
+      {
+        heading: 'Terasoje stovės kepsninė ir sunkūs baldai',
+        paragraphs: [
+          'Iškritusi žarija WPC paviršių gali išlydyti, ir tokią lentą tenka keisti. Medyje lieka apdegusi vieta, kurią dažnai galima nušlifuoti. Abiem atvejais po kepsnine patieskite nedegų kilimėlį, o baldų kojas apklijuokite, kad nebraižytų.',
+        ],
+      },
+      {
+        heading: 'Keičiate tik dangą, karkasas lieka',
+        paragraphs: [
+          'Išmatuokite atstumą tarp esamų lagių. WPC lentoms jis dažnai turi būti mažesnis nei medinėms, todėl gali tekti pridėti lagių. Jei karkaso keisti nenorite, paprasčiau rinktis tokio pat storio medines lentas.',
+        ],
+      },
+      {
+        heading: 'Jei vis dar dvejojate',
+        paragraphs: ['Atsakykite sau į tris klausimus:'],
         list: [
-          'koks atstumas tarp lagių reikalingas pasirinktoms lentoms',
-          'ar į kainą įtrauktas karkasas ir tvirtinimo detalės',
-          'ar WPC lenta pilnavidurė, ar turi apsauginį sluoksnį',
-          'kokiomis sąlygomis galioja gamintojo garantija',
+          'Ar po penkerių metų dar norėsite alyvuoti terasą?',
+          'Ar patiks, jei danga laikui bėgant keisis ir atrodys natūraliai?',
+          'Ar svarbiau mažesnė kaina dabar, ar mažiau darbo vėliau?',
         ],
+        link: { to: '/terasu-tipai#palyginimas', label: 'Visų medžiagų palyginimo lentelė' },
       },
     ],
   },
@@ -75,6 +91,17 @@ export const articles: Article[] = [
       {
         heading: 'Žiemą – atsargiai valyti sniegą',
         paragraphs: ['Naudokite plastikinį arba medinį kastuvą ir stumkite sniegą išilgai lentų. Prieš barstydami druską pasitikrinkite, ar ją leidžia lentų ir tvirtinimo detalių gamintojai.'],
+      },
+      {
+        heading: 'Kada vien priežiūros nebepakanka',
+        paragraphs: ['Šiuos požymius geriau parodyti meistrui, nes problema gali būti po lentomis:'],
+        list: [
+          'lenta linksta po koja arba mediena minkšta, kai paspaudžiate atsuktuvu',
+          'varžtas sukasi, bet nebesiveržia',
+          'juda turėklai arba laiptų pakopa',
+          'po lietaus toje pačioje vietoje ilgai stovi vanduo',
+        ],
+        link: { to: '/paslaugos#senu-terasu-atnaujinimas', label: 'Senų terasų atnaujinimas' },
       },
     ],
   },

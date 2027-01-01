@@ -56,7 +56,7 @@ export function Header() {
                 <NavLink
                   to={n.to}
                   onClick={() => setOpenAt(null)}
-                  className="flex items-center decoration-larch-2 decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline max-lg:min-h-16 max-lg:text-h3 max-lg:font-semibold lg:min-h-11 lg:text-sm lg:font-medium lg:whitespace-nowrap xl:text-base"
+                  className="flex items-center decoration-larch-line decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline max-lg:min-h-16 max-lg:text-h3 max-lg:font-semibold lg:min-h-11 lg:text-sm lg:font-medium lg:whitespace-nowrap xl:text-base"
                 >
                   {n.label}
                 </NavLink>

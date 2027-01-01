@@ -19,7 +19,7 @@ export const site = {
   email: 'info@terasu-meistrai.example',
 
   hours: [
-    { days: 'Pirmadienis–penktadienis', time: '8.00–18.00 val.' },
+    { days: 'Pirmadienis–penktadienis', time: '8.00–18.00 val.' },
     { days: 'Šeštadienis', time: 'susitarus' },
   ],
 

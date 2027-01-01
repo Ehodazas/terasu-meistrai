@@ -109,7 +109,7 @@ export const projects: Project[] = [
     scenario: [
       'Skersinė lenta uždengia sandūras, kai terasa ilgesnė už vieną lentą.',
       'Po ja montuojama papildoma lagė.',
-      'Turėklų stulpeliai tvirtinami prie karkaso.',
+      'WPC lentų galai uždengiami kraštine lenta arba gamintojo dangteliais.',
     ],
     extras: ['Turėklai'],
     images: ['wpc-poilsio-zona', 'wpc-stalas'],
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     scenario: [
       'Nuimama sena danga ir įvertinamos sijos bei atramos.',
       'Tvirtas karkasas paliekamas, silpnos vietos sustiprinamos arba keičiamos.',
-      'Klojama nauja danga, turėklai tvirtinami prie karkaso.',
+      'Klojama nauja danga, prireikus pakeičiami ir turėklų stulpeliai.',
     ],
     extras: ['Turėklai', 'Senos dangos išardymas'],
     images: ['pakelta-terasa'],

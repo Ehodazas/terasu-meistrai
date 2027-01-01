@@ -1,6 +1,6 @@
 # DESIGN.md – Terasų meistrai (demonstracinė svetainė)
 
-> Vienintelis dizaino sprendimų šaltinis. Tekstų pakeitimai – [TEKSTU-AUDITAS.md](TEKSTU-AUDITAS.md), problemos – [PROBLEMU-REGISTRAS.md](PROBLEMU-REGISTRAS.md).
+> Vienintelis dizaino sprendimų šaltinis. Puslapių paskirtis ir turinio paskirstymas – [TURINIO-AUDITAS.md](TURINIO-AUDITAS.md). Tekstų pakeitimai – [TEKSTU-AUDITAS.md](TEKSTU-AUDITAS.md), problemos – [PROBLEMU-REGISTRAS.md](PROBLEMU-REGISTRAS.md).
 
 ## Project passport
 - Type: service – parduodamas darbas, ne prekė.
@@ -68,12 +68,12 @@
 | Navigacija | Meniu, telefono meniu, inkarai, grąžinama slinkimo vieta | – | @navigation, @loading |
 | Projektų filtrai | Situacija × medžiaga, būsena adrese, tuščias rezultatas su dviem išeitimis | `projects.ts` | @filters |
 | Užklausa pagal projektą | Projektas, danga, pavyzdinis plotas ir priedai perkeliami adresu; viską galima pašalinti | `lib/enquiry.ts` | @enquiry |
-| Terasos užklausa | 5–6 klausimai, tik tinkami pasirinktam darbui; plotas, matmenys arba „nežinau“ | ta pati | @guide |
+| Terasos užklausa | 5–6 klausimai, tik tinkami pasirinktam darbui; plotas, matmenys arba „nežinau“; naujai terasai santraukoje – rinkos kainos orientyras pagal plotą | ta pati, `marketPrice` | @guide |
 | Kontaktų forma | Vardas ir telefonas arba el. paštas; demo režime nesiunčia | `VITE_FORM_ENDPOINT` (tuščia) | @contact-form |
 | Nuotraukų peržiūra | Naršyklės `dialog`, rodyklės, braukimas, Escape | – | @gallery |
 | Konstrukcijos brėžinys | Numeris ar eilutė išryškina dalį; visi paaiškinimai matomi ir be to | `content.ts` | @drawing |
 - Skambinimo mygtukas (@call): telefone vien juoda ragelio ikona apačioje dešinėje, be juostos ir numerio (savininko sprendimas). Numeris iš `site.ts`.
-- Atsisakyta: 3D planuoklės ir kainos skaičiuoklės (nėra tikrų įkainių), žemėlapio (nėra adreso), atsiliepimų ir skaičių juostos (nėra faktų), analitikos.
+- Atsisakyta: 3D planuoklės ir įmonės kainos skaičiuoklės (nėra tikrų įkainių; rodomas tik rinkos orientyras), žemėlapio (nėra adreso), atsiliepimų ir skaičių juostos (nėra faktų), analitikos.
 
 ## Brand
 - 3 adjectives: konkretus, ramus, meistriškas.
@@ -107,6 +107,7 @@
 | ink / ink-2 | #18221d / #47524b | tekstas; ink-2 ant lichen 6,5:1 |
 | spruce / spruce-2 | #20332a / #2c4438 | konstrukcija ir poraštė |
 | larch / larch-2 / larch-deep | #e6a653 / #d8923a / #87500f | veiksmas; tekstas ant larch – ink 7,7:1 |
+| larch-line / field | #bf771f / #7d897f | būsenų linijos ir pasirinkimų rėmeliai, ≥3:1 ant šviesaus fono; larch-2 – tik mygtuko užvedimui |
 | error | #a3271b | formų klaidos |
 | type | sm 15, base 17, lg 20, h3 21–26, h2 30–46, h1 36–72 px | viena skalė |
 | radius / shadow | 0 / tik mygtuko 4 px briauna | lentos forma |
@@ -119,7 +120,7 @@
 ## Motion plan (personality: tvirtas ir ramus, kaip dedama lenta; leading lens: product UI; amount follows the concept)
 | Animation | Interaction thesis | Trigger | Tool | Reduced-motion fallback |
 |---|---|---|---|---|
-| Hero vaizdo įrašas | Rodo, kaip terasa atsiranda: nuo matavimo iki baigto vaizdo | po įkėlimo, kartojasi nuolat; nematomas pristabdomas | `<video>`, be garso | rodoma nuotrauka, įrašas nesiunčiamas |
+| Hero vaizdo įrašas | Rodo, kaip terasa atsiranda: nuo matavimo iki baigto vaizdo | iš karto, scenarijus pačiame HTML (nelaukia kodo), kartojasi nuolat; nematomas pristabdomas | `<video>`, be garso | rodoma nuotrauka, įrašas nesiunčiamas |
 | Terasos surinkimas | Slenkant kiekviena konstrukcijos dalis nusileidžia į vietą | slinkimas, etapo mygtukas | CSS sticky + klasės, 0,45 s | sumontuotas brėžinys ir visi paaiškinimai iš karto |
 | Nuotraukų atidengimas | Nuotrauka atsidengia kaip klojama lenta | slinkimas, tik nuo 1024 px | CSS view timeline | pilna nuotrauka |
 | Filtrai | Likę projektai nuslenka į naują vietą | pasirinkimas | WAAPI FLIP 280 ms | keičiasi iš karto |
@@ -133,6 +134,9 @@
 - Paslaugos, Projektai (12) + projektas, Medžiagos, Patarimai (3), Apie mus, Kontaktai, Terasos užklausa, Privatumo politika, 404. Senieji adresai nepakeisti.
 
 ## Decisions log
+- 2027-01-01 – turinys paskirstytas pagal puslapio paskirtį: animacija aiškina techniką, užsakymo eiga – kliento kelią; trys privalumai po eiga pašalinti kaip pakartojimas.
+- 2027-01-01 – užklausos santraukoje rodomas rinkos kainos orientyras (savininko prašymas padėti planuoti biudžetą); ne įmonės įkainiai, šaltinis ir data nurodyti.
+- 2027-01-01 – hero įrašo prašoma kartu su pirmuoju kadru: LCP nepablogėjo, judesys telefone matomas 2,4 s anksčiau.
 - 2026-12-31 – GSAP, Manrope, Inter ir lucide pašalinti – judesiui ir ikonoms pakanka CSS ir kelių SVG.
 - 2026-12-31 – puslapiai nebeskaidomi į atskirus failus – taip dingo „Įkeliama…“; kodas mažas.
 - 2026-12-31 – adresai palikti, nors keli projektai pervadinti (pvz., `wpc-terasa-su-lauko-virtuve` rodo medinę) – senos nuorodos turi veikti.

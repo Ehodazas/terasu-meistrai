@@ -14,7 +14,12 @@
   --color-spruce: #20332a;
   --color-spruce-2: #2c4438;
   --color-larch: #e6a653;
+  /* Tik mygtuko užvedimui */
   --color-larch-2: #d8923a;
+  /* Linijos ir būsenos ant šviesaus fono: ≥3:1 */
+  --color-larch-line: #bf771f;
+  /* Laukų ir pasirinkimų rėmeliai: ≥3:1 */
+  --color-field: #7d897f;
   --color-larch-deep: #87500f;
   --color-error: #a3271b;
 
@@ -97,10 +102,16 @@
   }
   /* Tekstinė nuoroda: linija visada matoma, užvedus sustorėja */
   .link {
-    @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-larch-2 decoration-2 transition-[text-decoration-thickness,text-underline-offset] duration-150;
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-larch-line decoration-2 transition-[text-decoration-thickness,text-underline-offset] duration-150;
   }
   .link:hover {
     text-decoration-thickness: 4px;
+  }
+  .on-dark .link {
+    text-decoration-color: var(--color-larch);
+  }
+  .on-larch .link {
+    text-decoration-color: var(--color-ink);
   }
   /* Mygtukas – stačiakampis kaip lenta */
   .btn {
@@ -123,7 +134,7 @@
     box-shadow: inset 0 0 0 2px var(--color-ink);
   }
   .field {
-    @apply block min-h-12 w-full border-2 border-[#7d897f] bg-white px-3.5 text-base text-ink placeholder:text-ink-2 focus:border-ink;
+    @apply block min-h-12 w-full border-2 border-field bg-white px-3.5 text-base text-ink placeholder:text-ink-2 focus:border-ink;
     border-radius: 0;
   }
   .field[aria-invalid='true'] {

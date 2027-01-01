@@ -1,18 +1,18 @@
-/** Klausimai suskirstyti pagal puslapį, kad atsakymai nesikartotų. */
+/** Klausimai suskirstyti pagal puslapį. Neklausiama to, kas tame pačiame puslapyje jau atsakyta kitoje skiltyje. */
 export interface Question { q: string; a: string }
 
 export const faqHome: Question[] = [
   {
     q: 'Kiek kainuoja terasos įrengimas?',
-    a: 'Kainą sudaro medžiagos ir montavimo darbai. Ji priklauso nuo ploto, lentų, karkaso, terasos aukščio ir papildomų darbų. Tikslią sumą nurodome pasiūlyme, kai apžiūrime vietą.',
+    a: 'Orientacinės rinkos kainos nurodytos šiame puslapyje prie medžiagų. Jūsų terasos kainą labiausiai keičia lentos, karkasas ir aukštis nuo žemės, o mažos terasos kvadratinis metras kainuoja brangiau. Tikslią sumą įrašome į pasiūlymą po apžiūros.',
   },
   {
     q: 'Kiek laiko trunka darbai?',
     a: 'Trukmė priklauso nuo ploto, aukščio, grunto, oro sąlygų ir medžiagų pristatymo. Darbų pradžią ir trukmę įrašome į pasiūlymą.',
   },
   {
-    q: 'Kokias medžiagas galima pasirinkti?',
-    a: 'Impregnuotą medieną, maumedį, termomedieną arba WPC lentas. Pasirinkti padeda trys dalykai: biudžetas, terasos vieta ir tai, ar norite terasą alyvuoti.',
+    q: 'Ar terasą galima įrengti žiemą?',
+    a: 'Galima, jei gruntas neįšalęs ir vieta be sniego. Betoniniams pamatams ir alyvavimui reikia šiltesnio oro, todėl šiuos darbus kartais tenka atidėti.',
   },
   {
     q: 'Ar galima atnaujinti esamą terasą?',
@@ -22,8 +22,8 @@ export const faqHome: Question[] = [
 
 export const faqServices: Question[] = [
   {
-    q: 'Ar galite įrengti tik karkasą?',
-    a: 'Taip. Įrengiame atramas ir karkasą, o lentas galite pakloti patys. Prieš montuojant reikia žinoti, kokias lentas pasirinksite, nes nuo jų priklauso atstumas tarp lagių.',
+    q: 'Ar išardote ir išvežate seną terasą?',
+    a: 'Taip, jei dėl to sutariame iš anksto. Ar išvežti verta viską, paaiškėja per apžiūrą: tvirtą karkasą kartais galima palikti.',
   },
   {
     q: 'Ar įrengiate terasas kavinėms ir kitiems verslo objektams?',
@@ -41,7 +41,7 @@ export const faqMaterials: Question[] = [
     a: 'Pagal alyvos gamintojo nurodymus ir paviršiaus būklę. Saulėtoje, dažnai naudojamoje terasoje alyva nusidėvi greičiau. Jei vanduo nebesilaiko lašais, o greitai įsigeria, terasą laikas alyvuoti.',
   },
   {
-    q: 'Ar WPC terasą reikia prižiūrėti?',
-    a: 'Alyvuoti ir dažyti nereikia, bet plauti būtina. Lapai, riebalai ir samanos palieka dėmių ant bet kokios dangos.',
+    q: 'Ar WPC lentas galima kloti ant medinio karkaso?',
+    a: 'Dažnai galima, jei tai leidžia lentų gamintojas. Karkasas turi būti tvirtas ir lygus, o atstumas tarp lagių – toks, kokio reikia pasirinktoms lentoms.',
   },
 ]

@@ -15,7 +15,8 @@ const place = [
   { box: '', photo: '', sizes: '(min-width:1024px) 58vw, 100vw' },
   { box: 'sm:col-span-1 lg:col-span-4', photo: 'h-60 lg:h-72', sizes: '(min-width:1024px) 31vw, 92vw' },
   { box: 'sm:col-span-1 lg:col-span-4', photo: 'h-60 lg:h-72', sizes: '(min-width:1024px) 31vw, 92vw' },
-  { box: 'sm:col-span-1 lg:col-span-4', photo: 'h-60 lg:h-72', sizes: '(min-width:1024px) 31vw, 92vw' },
+  // Planšetėje trečia kortelė – per visą plotį, kad šalia neliktų tuščios vietos
+  { box: 'sm:col-span-2 lg:col-span-4', photo: 'h-60 sm:h-80 lg:h-72', sizes: '(min-width:1024px) 31vw, 92vw' },
 ]
 
 export default function Services() {
@@ -23,7 +24,7 @@ export default function Services() {
     <>
       <Seo entry={seo.services} />
       <PageHead title="Terasų įrengimo paslaugos">
-        <p>Įrengiame naujas terasas, montuojame konstrukcijas, atnaujiname ir prižiūrime jau įrengtas.</p>
+        <p>Užsakyti galite visą terasą arba vieną darbą, pavyzdžiui, tik karkasą ar turėklus. Prie kiekvienos paslaugos parašyta, ką ji apima.</p>
       </PageHead>
 
       <div className="wrap grid gap-x-1.5 gap-y-12 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:pb-24">
@@ -50,6 +51,19 @@ export default function Services() {
       </section>
       <QuoteCall />
     </>
+  )
+}
+
+/** Ką paslauga apima. */
+function Includes({ s, line }: { s: Service; line: string }) {
+  return (
+    <ul aria-label={`${s.title}: ką apima`} className={`mt-4 max-w-[56ch] border-t ${line}`}>
+      {s.includes.map((x) => (
+        <li key={x} className={`border-b py-2 leading-snug ${line}`}>
+          {x}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -80,6 +94,7 @@ function Item({ s, i }: { s: Service; i: number }) {
           {s.title}
         </h2>
         <p className="mt-2 max-w-[56ch] text-ink-2">{s.text}</p>
+        <Includes s={s} line="border-line" />
         <Links s={s} />
       </div>
     </section>
@@ -89,13 +104,16 @@ function Item({ s, i }: { s: Service; i: number }) {
 /** Konstrukcijos – toks pat padalytas blokas kaip pradžios puslapio paslaugos. */
 function Construction({ s }: { s: Service }) {
   return (
-    <section id={s.slug} tabIndex={-1} aria-labelledby={`${s.slug}-t`} className="grid bg-larch outline-none lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <div className="zoom h-60 overflow-clip lg:h-[27rem]">
-        <Img name={s.image} sizes={place[2].sizes} />
+    <section id={s.slug} tabIndex={-1} aria-labelledby={`${s.slug}-t`} className="on-larch grid bg-larch outline-none lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="zoom relative h-60 overflow-clip lg:h-auto lg:min-h-[27rem]">
+        <div className="absolute inset-0">
+          <Img name={s.image} sizes={place[2].sizes} />
+        </div>
       </div>
-      <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:px-14">
+      <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:px-14 lg:py-14">
         <h2 id={`${s.slug}-t`}>{s.title}</h2>
-        <p className="mt-4 max-w-[44ch] lg:text-lg">{s.text}</p>
+        <p className="mt-4 max-w-[46ch]">{s.text}</p>
+        <Includes s={s} line="border-ink/30" />
         <Links s={s} />
       </div>
     </section>

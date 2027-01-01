@@ -10,13 +10,13 @@ export const navigation = [
 export const QUOTE_LINK = '/kontaktai#uzklausa'
 export const GUIDE_LINK = '/terasos-planuokle'
 
-/** Užsakymo eiga. */
+/** Kliento kelias: kas vyksta ir ko reikia iš jo. Techniniai statybos etapai – tik buildStages. */
 export const orderSteps = [
-  { title: 'Konsultacija', text: 'Aptariame terasos vietą, paskirtį ir lentas.' },
-  { title: 'Apžiūra ir matavimai', text: 'Išmatuojame plotą ir aukščius, įvertiname gruntą.' },
-  { title: 'Pasiūlymas', text: 'Nurodome darbus, medžiagas, kainą ir terminą.' },
-  { title: 'Montavimas', text: 'Įrengiame atramas ir karkasą, klojame lentas.' },
-  { title: 'Darbų perdavimas', text: 'Kartu patikriname terasą ir paaiškiname, kaip ją prižiūrėti.' },
+  { title: 'Konsultacija', text: 'Papasakojate, kur bus terasa ir kam ją naudosite. Pravers vietos nuotraukos ir apytiksliai matmenys.' },
+  { title: 'Apžiūra ir matavimai', text: 'Atvykstame sutartu laiku. Parodykite, kur po žeme eina vamzdžiai ir kabeliai.' },
+  { title: 'Pasiūlymas', text: 'Gaunate darbų terminą ir kainą, kurioje medžiagos ir darbai nurodyti atskirai.' },
+  { title: 'Montavimas', text: 'Sutariame pradžios dieną ir kur sudėti medžiagas. Jums lieka atlaisvinti vietą.' },
+  { title: 'Darbų perdavimas', text: 'Terasą apžiūrime kartu. Paaiškiname, kaip prižiūrėti jūsų pasirinktas lentas.' },
 ]
 
 /** Kas sudaro terasos kainą. Be įmonės įkainių – jie dar nepatvirtinti. */
@@ -39,16 +39,18 @@ export const priceParts = {
 export const marketPrice = {
   materials: '66–256 €/m²',
   labour: '25–65 €/m²',
+  /** Tie patys rėžiai skaičiais – užklausos santraukos orientyrui. */
+  range: { materials: [66, 256], labour: [25, 65] },
   source: 'MDS Terasos',
   url: 'https://mdsterasos.lt/terasos-irengimo-kaina/',
   date: '2026 m. gruodis',
 }
 
-/** Terasos surinkimo etapai (components/DeckAssembly.tsx, tas pats eiliškumas). */
+/** Kaip surenkama konstrukcija – tik technika, be užsakymo eigos (components/DeckAssembly.tsx, tas pats eiliškumas). */
 export const buildStages = [
   { title: 'Atramos', text: 'Sraigtiniai poliai, betoniniai pamatai arba reguliuojamos atramos – pagal gruntą ir aukštį.' },
   { title: 'Sijos', text: 'Perduoda apkrovą atramoms. Žemose terasose jų gali nebūti.' },
   { title: 'Lagės', text: 'Laiko lentas. Atstumą tarp jų nurodo lentų gamintojas.' },
   { title: 'Lentos', text: 'Klojamos su tarpais ir nedideliu nuolydžiu nuo namo, kad nubėgtų vanduo.' },
-  { title: 'Baigta terasa', text: 'Kartu patikriname terasą ir paaiškiname, kaip ją prižiūrėti.' },
+  { title: 'Baigta terasa', text: 'Ties namo siena lieka tarpas, po lentomis juda oras, todėl konstrukcija po lietaus išdžiūsta.' },
 ]

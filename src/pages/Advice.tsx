@@ -18,7 +18,7 @@ export default function Advice() {
             <article className="zoom-host relative grid grid-cols-[1fr_32%] items-center gap-x-5 py-5 lg:grid-cols-12 lg:gap-x-10 lg:py-7">
               <div className="lg:col-span-7">
                 <h2 className="!text-h2">
-                  <Link to={`/patarimai/${a.slug}`} className="decoration-larch-2 decoration-[3px] underline-offset-8 after:absolute after:inset-0 hover:underline">
+                  <Link to={`/patarimai/${a.slug}`} className="decoration-larch-line decoration-[3px] underline-offset-8 after:absolute after:inset-0 hover:underline">
                     {a.title}
                   </Link>
                 </h2>

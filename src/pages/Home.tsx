@@ -197,12 +197,14 @@ function Materials() {
           {materials.map((m) => (
             <li key={m.slug}>
               <Link to={`/terasu-tipai#${m.slug}`} className="group grid items-stretch lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]">
-                <div className="zoom h-20 overflow-clip lg:h-full lg:min-h-36">
-                  <Img name={planks[m.slug] ?? m.image} alt="" sizes="(min-width:1024px) 58vw, 92vw" className="object-[50%_42%]" />
+                <div className="zoom relative h-20 overflow-clip lg:h-auto lg:min-h-40">
+                  <div className="absolute inset-0">
+                    <Img name={planks[m.slug] ?? m.image} alt="" sizes="(min-width:1024px) 58vw, 92vw" className="object-[50%_42%]" />
+                  </div>
                 </div>
                 <div className="flex items-center justify-between gap-6 max-lg:pt-3 lg:bg-white lg:px-9 lg:py-5">
                   <div>
-                    <h3 className="decoration-larch-2 decoration-[3px] underline-offset-4 group-hover:underline">{m.name}</h3>
+                    <h3 className="decoration-larch-line decoration-[3px] underline-offset-4 group-hover:underline">{m.name}</h3>
                     <p className="mt-1 max-w-[36ch] text-ink-2">{m.short}</p>
                   </div>
                   <span className="text-larch-deep transition-[translate] duration-200 group-hover:translate-x-1 max-lg:hidden">
@@ -241,12 +243,6 @@ function Materials() {
   )
 }
 
-const reasons = [
-  ['Visi darbai vienoje vietoje', 'Nuo atramų iki turėklų arba tik dalis, jei lentas klosite patys.'],
-  ['Kaina dalimis', 'Pasiūlyme medžiagos ir darbai nurodomi atskirai.'],
-  ['Pagal gamintojo instrukciją', 'Laikomės nurodyto atstumo tarp lagių ir tarpų tarp lentų.'],
-]
-
 /** Eiga kaip matmenų linija brėžinyje: brūkšnys ties kiekvienu žingsniu. */
 function Flow() {
   return (
@@ -264,14 +260,6 @@ function Flow() {
             </li>
           ))}
         </ol>
-        <ul className="mt-12 grid gap-x-11 gap-y-6 lg:mt-16 lg:grid-cols-3">
-          {reasons.map(([t, d]) => (
-            <li key={t}>
-              <h3 className="!text-lg">{t}</h3>
-              <p className="mt-1 text-ink-2">{d}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )
@@ -289,12 +277,12 @@ function AboutUs() {
       <div className="px-5 py-12 sm:px-8 lg:py-20 lg:pr-14 lg:pl-16 2xl:pr-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
         <h2 id="apie">Apie Terasų meistrus</h2>
         <div className="mt-5 grid max-w-[60ch] gap-3.5 text-paper/90">
-          <p className="lg:text-lg">Terasas įrengiame daugiau nei {site.experience} metų. Dirbame su namų ir sodybų savininkais, kavinėmis ir kitais verslo objektais. Įrengiame naujas medines ir WPC terasas, montuojame laiptus ir turėklus, atnaujiname senas dangas.</p>
-          <p>Atliekame visus darbus: apžiūrime vietą, parenkame atramas, sumontuojame karkasą ir paklojame lentas. Jei lentas norite kloti patys, įrengiame tik konstrukciją.</p>
-          <p>Prieš pradėdami sutariame dėl medžiagų, kainos ir darbų pradžios. Baigę terasą apžiūrime kartu ir paaiškiname, kaip ją prižiūrėti.</p>
+          <p className="lg:text-lg">Terasas įrengiame daugiau nei {site.experience} metų. Dirbame su namų ir sodybų savininkais, kavinėmis ir kitais verslo objektais.</p>
+          <p>Lentas ir atramas siūlome tik apžiūrėję vietą. Pietiniame kieme ir po medžiais ta pati danga dėvisi skirtingai, todėl pirmiausia klausiame, kaip terasą naudosite ir kiek laiko norėsite skirti jos priežiūrai.</p>
+          <p>Užsakyti galite visą terasą arba tik tuos darbus, kurių nedarysite patys.</p>
         </div>
         <div className="mt-8">
-          <Numbers />
+          <Numbers second="bg-lichen text-ink" />
           {site.isPlaceholder && <p className="mt-2.5 text-sm text-paper/85">Skaičiai pavyzdiniai.</p>}
         </div>
         <Link to="/apie-mus" className="link mt-4">

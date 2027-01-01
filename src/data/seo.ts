@@ -33,7 +33,7 @@ export const seo = {
   about: {
     path: '/apie-mus',
     title: `Apie mus | ${brand}`,
-    description: 'Terasas įrengiame daugiau nei 14 metų. Kokius darbus atliekame, kam dirbame, kaip parenkame medžiagas ir ką suderiname prieš pradėdami montuoti.',
+    description: 'Terasas įrengiame daugiau nei 14 metų. Kaip dirbame: apžiūra prieš pasiūlymą, lentos pagal vietą, montavimas pagal instrukciją ir sutarta garantija.',
   },
   contact: {
     path: '/kontaktai',
@@ -48,12 +48,12 @@ export const seo = {
   advice: {
     path: '/patarimai',
     title: `Patarimai apie terasas | ${brand}`,
-    description: 'Medinės ir WPC terasos palyginimas, medinės terasos priežiūra pagal sezoną, terasos atramų parinkimas.',
+    description: 'Kada rinktis medinę, kada WPC terasą, medinės terasos priežiūra pagal sezoną, terasos atramų parinkimas.',
   },
   planner: {
     path: '/terasos-planuokle',
     title: `Terasos užklausa | ${brand}`,
-    description: 'Atsakykite į kelis klausimus apie planuojamą terasą. Atsakymai bus perkelti į užklausos formą, kur juos galėsite pakeisti.',
+    description: 'Atsakykite į kelis klausimus apie planuojamą terasą. Matysite santrauką, o nurodę plotą – ir orientacinę rinkos kainą.',
   },
 } satisfies Record<string, SeoEntry>
 

@@ -66,7 +66,7 @@ export default function Projects() {
   const search = params.toString()
 
   const tab = (on: boolean) =>
-    `min-h-11 border-b-4 px-0.5 whitespace-nowrap font-semibold transition-colors duration-150 ${on ? 'border-larch-2' : 'border-transparent text-ink-2 hover:border-line hover:text-ink'}`
+    `min-h-11 border-b-4 px-0.5 whitespace-nowrap font-semibold transition-colors duration-150 ${on ? 'border-larch-line' : 'border-transparent text-ink-2 hover:border-line hover:text-ink'}`
 
   return (
     <>

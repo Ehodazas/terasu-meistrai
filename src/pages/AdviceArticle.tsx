@@ -39,6 +39,11 @@ export default function AdviceArticle() {
                     ))}
                   </ul>
                 )}
+                {s.link && (
+                  <Link to={s.link.to} className="link mt-3">
+                    {s.link.label} <Arrow />
+                  </Link>
+                )}
               </section>
             ))}
             <p className="note">Tai bendro pobūdžio informacija. Pirmenybę teikite pasirinktų lentų, alyvos ar atramų gamintojo nurodymams.</p>

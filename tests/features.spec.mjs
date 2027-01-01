@@ -264,6 +264,23 @@ test.describe('terasos surinkimas @drawing', () => {
   });
 });
 
+test.describe('orientacinė kaina santraukoje @guide', () => {
+  test('naujai terasai skaičiuojama iš ploto, be ploto ar kitam darbui nerodoma', async ({ page }) => {
+    await page.goto('terasos-planuokle/?darbai=nauja&plotas=20&zingsnis=santrauka');
+    const b = page.getByTestId('budget');
+    // 20 × (66+25) = 1820; 20 × (256+65) = 6420
+    await expect(b).toContainText(/1.800–6.400 €/);
+    await expect(b).toContainText(/Medžiagos 1.300–5.100 €, montavimas 500–1.300 €/);
+    await expect(b).toContainText('ne mūsų pasiūlymas');
+    await page.goto('terasos-planuokle/?darbai=nauja&zingsnis=santrauka');
+    await expect(page.getByText('Nurodę plotą, čia matytumėte')).toBeVisible();
+    await expect(b).toHaveCount(0);
+    await page.goto('terasos-planuokle/?darbai=atnaujinimas&plotas=20&zingsnis=santrauka');
+    await expect(page.getByTestId('summary')).toBeVisible();
+    await expect(b).toHaveCount(0);
+  });
+});
+
 test.describe('trumpa užklausa pradžioje @quick', () => {
   test('pasirinkimai perkeliami į kontaktų formą', async ({ page }) => {
     await page.goto('');
@@ -340,6 +357,23 @@ test.describe('banerio vaizdo įrašas @hero', () => {
     await expect.poll(paused).toBe(true);
     await page.evaluate(() => scrollTo(0, 0));
     await expect.poll(paused).toBe(false);
+  });
+
+  test('prasideda nelaukdamas svetainės kodo, po juo – tas pats kadras', async ({ page }, info) => {
+    test.skip(info.project.name === 'webkit', 'testų WebKit be vaizdo kodekų; tikrinama Chromium');
+    await page.route(/assets\/.*\.js/, r => r.abort());
+    await page.goto('');
+    const video = page.locator('[data-testid=hero-video] video');
+    await expect.poll(() => video.evaluate(v => !v.paused && v.readyState > 2 && getComputedStyle(v).opacity === '1'), { timeout: 8000 }).toBe(true);
+    await expect(page.locator('[data-testid=hero-video] img')).toBeVisible();
+  });
+
+  test('pasileidžia ir grįžus į pradžią iš kito puslapio', async ({ page }, info) => {
+    test.skip(info.project.name === 'webkit', 'testų WebKit be vaizdo kodekų; tikrinama Chromium');
+    await page.goto('patarimai/');
+    await page.getByRole('banner').getByRole('link', { name: /Terasų meistrai/ }).click();
+    const video = page.locator('[data-testid=hero-video] video');
+    await expect.poll(() => video.evaluate(v => !v.paused && getComputedStyle(v).opacity === '1'), { timeout: 8000 }).toBe(true);
   });
 
   test('neįsikėlus įrašui lieka nuotrauka', async ({ page }) => {

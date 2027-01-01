@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { Link, useSearchParams } from 'react-router-dom'
 import { Seo } from '../components/Seo'
 import { Arrow } from '../components/Ui'
+import { marketPrice } from '../data/content'
 import { seo } from '../data/seo'
 import { conditions, covers, enquiryQuery, extras, heights, quoteLink, readEnquiry, timings, works, type Enquiry, type Work } from '../lib/enquiry'
 
@@ -98,7 +99,7 @@ export default function Planner() {
       <div className="wrap grid gap-x-10 gap-y-8 pt-8 pb-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:content-start lg:pt-14 lg:pb-24">
         <div className="lg:col-span-4">
           <h1 className="!text-h2">Terasos užklausa</h1>
-          <p className="mt-3 max-w-[44ch] text-ink-2">Atsakykite į kelis klausimus apie planuojamą terasą ir pateikite užklausą. Klausimus galite praleisti.</p>
+          <p className="mt-3 max-w-[44ch] text-ink-2">Atsakykite į kelis klausimus. Pabaigoje matysite santrauką, o nurodę naujos terasos plotą – ir orientacinę rinkos kainą. Klausimus galite praleisti.</p>
           <noscript>
             <p className="mt-3 border-l-4 border-error pl-4 font-semibold">Klausimams reikia JavaScript. Paskambinkite arba parašykite el. laišką – kontaktai puslapio apačioje.</p>
           </noscript>
@@ -110,7 +111,7 @@ export default function Planner() {
           <ol className="mt-7 ml-2 hidden border-l-2 border-line lg:block" aria-label="Klausimai">
             {steps.map((s, i) => (
               <li key={s} className="relative pl-6">
-                <span aria-hidden="true" className={`absolute top-[0.95rem] -left-2 h-3.5 w-3.5 transition-colors duration-200 ${i === at ? 'bg-larch-2' : i < at ? 'bg-ink' : 'bg-line'}`} />
+                <span aria-hidden="true" className={`absolute top-[0.95rem] -left-2 h-3.5 w-3.5 transition-colors duration-200 ${i === at ? 'bg-larch-line' : i < at ? 'bg-ink' : 'bg-line'}`} />
                 <button
                   type="button"
                   disabled={!e.work && i > 0}
@@ -131,7 +132,7 @@ export default function Planner() {
           </p>
           <div aria-hidden="true" className="mt-2 flex h-1.5 gap-1">
             {steps.slice(0, -1).map((s, i) => (
-              <span key={s} className={`flex-1 transition-colors duration-200 ${i <= at ? 'bg-larch-2' : 'bg-line'}`} />
+              <span key={s} className={`flex-1 transition-colors duration-200 ${i <= at ? 'bg-larch-line' : 'bg-line'}`} />
             ))}
           </div>
 
@@ -167,7 +168,12 @@ export default function Planner() {
                 </div>
               )}
               {step === 'laikas' && <Choice name="laikas" options={timings} value={e.timing} onPick={(timing) => answer({ timing })} />}
-              {step === 'santrauka' && <Summary e={e} steps={steps} goTo={goTo} />}
+              {step === 'santrauka' && (
+                <>
+                  <Summary e={e} steps={steps} goTo={goTo} />
+                  {e.work === 'nauja' && <Budget area={e.area} />}
+                </>
+              )}
             </div>
           </div>
 
@@ -195,7 +201,7 @@ export default function Planner() {
 
 function Option({ type, name, value, checked, onChange, children, note }: { type: 'radio' | 'checkbox'; name: string; value?: string; checked: boolean; onChange: () => void; children: ReactNode; note?: string }) {
   return (
-    <label className={`flex min-h-16 items-center gap-4 border-2 px-4 py-3 transition-colors duration-150 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-larch-deep ${checked ? 'border-ink bg-white' : 'border-line hover:border-ink-2'}`}>
+    <label className={`flex min-h-16 items-center gap-4 border-2 px-4 py-3 transition-colors duration-150 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-larch-deep ${checked ? 'border-ink bg-white' : 'border-field hover:border-ink'}`}>
       <input type={type} name={name} value={value} checked={checked} onChange={onChange} className="h-5 w-5 shrink-0 accent-ink outline-none" />
       <span>
         <span className="block font-semibold">{children}</span>
@@ -286,6 +292,34 @@ function Size({ area, onChange }: { area?: number; onChange: (a?: number) => voi
         </p>
       )}
     </div>
+  )
+}
+
+const eur = (n: number) => {
+  const step = n < 1000 ? 50 : 100
+  return String(Math.max(step, Math.round(n / step) * step)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
+}
+
+/** Rinkos kainų rėžiai, padauginti iš ploto. Tai ne įmonės kaina – įkainiai nepatvirtinti. */
+function Budget({ area }: { area?: number }) {
+  const { materials: m, labour: l } = marketPrice.range
+  if (!area) return <p className="note mt-5">Nurodę plotą, čia matytumėte orientacinę rinkos kainą.</p>
+  const span = (a: number, b: number) => `${eur(a * area)}–${eur(b * area)} €`
+  return (
+    <section aria-labelledby="orientyras" data-testid="budget" className="mt-7 bg-lichen p-5 sm:p-7">
+      <h3 id="orientyras" className="!text-lg">Orientacinė rinkos kaina</h3>
+      <p className="mt-1 text-h2 font-semibold tracking-[-0.03em]">{span(m[0] + l[0], m[1] + l[1])}</p>
+      <p className="mt-1">
+        Medžiagos {span(m[0], m[1])}, montavimas {span(l[0], l[1])}.
+      </p>
+      <p className="note mt-3 max-w-[62ch]">
+        Su PVM. Tai ne mūsų pasiūlymas: plotas padaugintas iš{' '}
+        <a href={marketPrice.url} rel="nofollow noopener" className="underline">
+          „{marketPrice.source}“ skelbiamų kainų
+        </a>{' '}
+        ({marketPrice.date}), skaičiuotų 15 m² terasai. Laiptai, turėklai ir sudėtingas gruntas kainą didina.
+      </p>
+    </section>
   )
 }
 

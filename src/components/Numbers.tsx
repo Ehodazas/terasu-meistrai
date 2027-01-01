@@ -47,8 +47,8 @@ function CountUp({ to }: { to: number }) {
   )
 }
 
-/** Du faktai apie įmonę nedideliuose dviejų spalvų langeliuose. Reikšmės – src/data/site.ts. */
-export function Numbers() {
+/** Du faktai apie įmonę nedideliuose langeliuose. Antrojo spalva priklauso nuo fono, kad langelis nuo jo atsiskirtų. Reikšmės – src/data/site.ts. */
+export function Numbers({ second }: { second: string }) {
   const block = 'flex flex-col-reverse justify-end px-4 py-3.5 lg:px-5 lg:py-4'
   return (
     <dl data-testid="numbers" className="grid max-w-[30rem] grid-cols-2 gap-1.5">
@@ -58,7 +58,7 @@ export function Numbers() {
           <CountUp to={site.experience} />
         </dd>
       </div>
-      <div className={`${block} bg-ink text-paper`}>
+      <div className={`${block} ${second}`}>
         <dt className="mt-1 text-sm font-semibold">įgyvendintų projektų</dt>
         <dd className="text-h2 leading-none font-semibold tracking-[-0.03em]">
           <CountUp to={site.projectsDone} />

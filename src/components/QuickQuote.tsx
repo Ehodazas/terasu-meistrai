@@ -23,7 +23,7 @@ export function QuickQuote() {
       <legend className="mb-2 font-semibold">{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {Object.entries(options).map(([k, t]) => (
-          <label key={k} className="relative flex min-h-11 items-center border-2 border-line px-4 font-semibold transition-colors duration-150 hover:border-ink-2 has-checked:border-ink has-checked:bg-larch has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-larch-deep">
+          <label key={k} className="relative flex min-h-11 items-center border-2 border-field px-4 font-semibold transition-colors duration-150 hover:border-ink has-checked:border-ink has-checked:bg-larch has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-larch-deep">
             <input type="radio" name={name} value={k} className="absolute inset-0 cursor-pointer opacity-0" />
             {t}
           </label>

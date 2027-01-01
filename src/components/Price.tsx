@@ -22,7 +22,7 @@ export function Price() {
       <div className="wrap section grid gap-x-10 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="kaina" tabIndex={-1} className="outline-none">Terasos įrengimo kaina</h2>
-          <p className="mt-4 max-w-[46ch] text-ink-2">Kainą sudaro medžiagos ir montavimo darbai. Lygindami pasiūlymus tikrinkite, ar įskaičiuotas karkasas, atramos ir tvirtinimo detalės.</p>
+          <p className="mt-4 max-w-[46ch] text-ink-2">Medžiagos ir darbai skaičiuojami atskirai. Lygindami pasiūlymus tikrinkite, ar įskaičiuotas karkasas, atramos ir tvirtinimo detalės.</p>
           <p className="note mt-5 max-w-[46ch] border-l-4 border-larch pl-4">
             Tai ne „Terasų meistrų“ kainoraštis. Orientyras paimtas iš{' '}
             <a href={marketPrice.url} rel="nofollow noopener" className="underline">

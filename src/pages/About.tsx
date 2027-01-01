@@ -6,6 +6,28 @@ import { Arrow, PageHead, QuoteCall } from '../components/Ui'
 import { seo } from '../data/seo'
 import { site } from '../data/site'
 
+/** Darbo principai. Paslaugų ir etapų sąrašai – paslaugų bei pradžios puslapiuose. */
+const principles: { title: string; text: string; link?: { to: string; label: string } }[] = [
+  {
+    title: 'Pirma apžiūra, tada pasiūlymas',
+    text: 'Iš nuotraukų nematyti nei grunto, nei tikslių aukščių. Todėl atramas, kainą ir terminą įrašome į pasiūlymą tik apžiūrėję ir išmatavę vietą.',
+  },
+  {
+    title: 'Lentas renkame pagal jūsų kiemą',
+    text: 'Klausiame, kiek terasa bus naudojama, ar ji bus saulėje ir ar norėsite ją alyvuoti. Tada palyginame kelias lentas kartu su karkasu, kurio joms reikia.',
+    link: { to: '/terasu-tipai', label: 'Terasų medžiagos' },
+  },
+  {
+    title: 'Montuojame pagal instrukciją',
+    text: 'Atstumą tarp lagių, tarpus ir tvirtinimo detales nurodo lentų gamintojas. Jei instrukcijos nesilaikoma, gamintojas gali nepripažinti garantijos.',
+  },
+  {
+    title: 'Neardome to, kas dar tvirta',
+    text: 'Jei senos terasos atramos ir lagės tvirtos, jas paliekame ir keičiame tik dangą.',
+    link: { to: '/paslaugos#senu-terasu-atnaujinimas', label: 'Senų terasų atnaujinimas' },
+  },
+]
+
 const agreed = [
   ['Terasos vieta ir matmenys', 'Plotas, forma, aukštis nuo žemės, durų slenksčio aukštis.'],
   ['Lentos ir karkasas', 'Lentų rūšis ir spalva, karkaso medžiaga, tvirtinimo būdas.'],
@@ -20,11 +42,11 @@ export default function About() {
     <>
       <Seo entry={seo.about} />
       <PageHead title="Apie Terasų meistrus">
-        <p>Terasas įrengiame daugiau nei {site.experience} metų. Klojame medines ir WPC lentas, montuojame jų konstrukcijas, laiptus ir turėklus, atnaujiname senas terasas.</p>
+        <p>Terasas įrengiame daugiau nei {site.experience} metų. Dirbame namuose, sodybose, kavinėse ir kituose verslo objektuose. Čia – kaip priimame sprendimus ir dėl ko sutariame prieš pradėdami.</p>
       </PageHead>
 
       <div className="wrap mb-12 lg:mb-16">
-        <Numbers />
+        <Numbers second="bg-spruce text-paper" />
         {site.isPlaceholder && <p className="note mt-3">Skaičiai pavyzdiniai.</p>}
       </div>
 
@@ -32,25 +54,18 @@ export default function About() {
         <div className="aspect-[4/5] overflow-clip lg:col-span-5">
           <Img name="terasos-montavimas" sizes="(min-width:1024px) 38vw, 92vw" priority className="object-[50%_70%]" />
         </div>
-        <div className="grid gap-10 lg:col-span-7">
-          <section>
-            <h2 className="!text-h3">Kam įrengiame terasas</h2>
-            <p className="mt-2 max-w-[60ch] text-ink-2">Namų ir sodybų savininkams, nekilnojamojo turto vystytojams, kavinėms ir kitiems verslo objektams. Galime atlikti visus darbus arba tik dalį, pavyzdžiui, sumontuoti karkasą.</p>
-          </section>
-          <section>
-            <h2 className="!text-h3">Kaip parenkame medžiagas</h2>
-            <p className="mt-2 max-w-[60ch] text-ink-2">Pirmiausia klausiame, kiek terasa bus naudojama, ar ji bus saulėje ir ar norėsite ją alyvuoti. Tada palyginame kelias lentas ir jų karkaso reikalavimus. Montuojame pagal pasirinkto gamintojo instrukciją.</p>
-            <Link to="/terasu-tipai" className="link mt-1">
-              Terasų medžiagos <Arrow />
-            </Link>
-          </section>
-          <section>
-            <h2 className="!text-h3">Kada verta atnaujinti seną terasą</h2>
-            <p className="mt-2 max-w-[60ch] text-ink-2">Jei atramos ir lagės tvirtos, terasos ardyti nebūtina. Tada keičiame pažeistas lentas ir alyvuojame paviršių arba klojame naują dangą ant esamo karkaso.</p>
-            <Link to="/paslaugos#senu-terasu-atnaujinimas" className="link mt-1">
-              Senų terasų atnaujinimas <Arrow />
-            </Link>
-          </section>
+        <div className="grid gap-8 lg:col-span-7">
+          {principles.map((x) => (
+            <section key={x.title}>
+              <h2 className="!text-h3">{x.title}</h2>
+              <p className="mt-2 max-w-[60ch] text-ink-2">{x.text}</p>
+              {x.link && (
+                <Link to={x.link.to} className="link mt-1">
+                  {x.link.label} <Arrow />
+                </Link>
+              )}
+            </section>
+          ))}
         </div>
       </div>
       <p className="wrap note mt-4">Nuotrauka iliustracinė.</p>

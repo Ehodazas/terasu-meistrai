@@ -1,31 +1,40 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Img } from './Img'
+
+const dir = `${import.meta.env.BASE_URL}video/terasos-`
+
+/**
+ * Paleidimas dar neįkėlus svetainės kodo. Įrašytas į HTML iškart po <video>, todėl nelaukia nei kodo, nei kitų nuotraukų.
+ * Matuota 2027-01-01: pagrindinis vaizdas (LCP) dėl to nepavėluoja, įrašas pasirodo apie 2,4 s anksčiau.
+ * „Safari“ (GestureEvent) įrašas, paprašytas anksčiau, gali neleisti puslapiui baigti įsikelti, todėl ten paleidžiama iškart po „load“.
+ * Mažesnis judesys ir duomenų taupymas – lieka nuotrauka. Pereinant iš kito puslapio tą patį daro useEffect.
+ */
+const START = `(function(v){var c=navigator.connection;if(c&&c.saveData||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function go(){if(v.src)return;v.muted=true;v.src='${dir}'+(innerWidth<1024?640:960)+(v.canPlayType('video/webm; codecs="vp9"')==='probably'?'.webm':'.mp4');var p=v.play();p&&p.catch(function(){})}v.start=go;v.addEventListener('playing',function(){v.style.opacity=1});'GestureEvent' in window&&document.readyState!=='complete'?addEventListener('load',go):go()})`
+
+type Startable = HTMLVideoElement & { start?: () => void }
 
 /**
  * 18 sekundžių montažas, kuris kartojasi be pabaigos: matavimas, lentų tvirtinimas, klojimas, alyvavimas,
- * baigtos terasos. Įrašas siunčiamas tik po pirmojo vaizdo. Kol jo nėra (lėtas ryšys, duomenų taupymas,
- * įrenginyje pasirinktas mažesnis judesys), matomas pirmasis kadras – lentų klojimas.
+ * baigtos terasos. Nuotrauka po juo – tas pats pirmasis kadras, todėl įrašui pasirodžius vaizdas nešokteli.
  * Valdymo mygtuko nėra savininko sprendimu (nukrypimas nuo WCAG 2.2.2 užrašytas DESIGN.md).
  */
 export function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null)
-  const [started, setStarted] = useState(false)
 
   useEffect(() => {
-    const v = video.current!
-    const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
-    if (saver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    // Adresas nurodomas tik įkėlus puslapį: įrašytas į HTML jis „Safari“ neleido puslapiui baigti įsikelti
-    const load = () => {
-      const size = window.innerWidth >= 1024 ? 960 : 640
-      const ext = v.canPlayType('video/webm; codecs="vp9"') === 'probably' ? 'webm' : 'mp4'
-      v.src = `${import.meta.env.BASE_URL}video/terasos-${size}.${ext}`
+    const v = video.current! as Startable
+    if (!v.start) {
+      // Atėjus iš kito puslapio HTML įrašytas scenarijus nevykdomas
+      const s = document.createElement('script')
+      s.textContent = `${START}(document.querySelector('[data-testid=hero-video] video'))`
+      document.head.append(s)
+      s.remove()
     }
     let seen = true
-    let loaded = false
     // Nematomas įrašas pristabdomas, kad netuštintų baterijos; grįžus tęsiasi pats
     const sync = () => {
-      if (loaded && seen && !document.hidden) v.play().catch(() => {})
+      if (!v.src) return
+      if (seen && !document.hidden) v.play().catch(() => {})
       else v.pause()
     }
     const io = new IntersectionObserver(([e]) => {
@@ -33,21 +42,9 @@ export function HeroVideo() {
       sync()
     })
     io.observe(v)
-    let t = 0
-    const onLoad = () => {
-      t = window.setTimeout(() => {
-        load()
-        loaded = true
-        sync()
-      }, 600)
-    }
-    if (document.readyState === 'complete') onLoad()
-    else window.addEventListener('load', onLoad, { once: true })
     document.addEventListener('visibilitychange', sync)
     return () => {
-      window.clearTimeout(t)
       io.disconnect()
-      window.removeEventListener('load', onLoad)
       document.removeEventListener('visibilitychange', sync)
     }
   }, [])
@@ -57,15 +54,17 @@ export function HeroVideo() {
       <Img name="lentu-klojimas" priority sizes="(min-width:1024px) 57vw, 100vw" />
       <video
         ref={video}
+        autoPlay
         muted
         loop
         playsInline
-        preload="none"
+        preload="auto"
         aria-hidden="true"
         tabIndex={-1}
-        onPlaying={() => setStarted(true)}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${started ? '' : 'opacity-0'}`}
+        suppressHydrationWarning
+        className="absolute inset-0 h-full w-full object-cover opacity-0"
       />
+      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `${START}(document.currentScript.previousElementSibling)` }} />
     </div>
   )
 }

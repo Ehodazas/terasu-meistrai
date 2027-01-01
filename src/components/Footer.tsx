@@ -61,7 +61,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="py-1.5">
-                {site.hours[0].days}, {site.hours[0].time}
+                {site.hours[0].days}, <span className="whitespace-nowrap">{site.hours[0].time}</span>
               </li>
             </ul>
           </div>
