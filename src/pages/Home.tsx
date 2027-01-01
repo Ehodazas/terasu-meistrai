@@ -1,5 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BoardCatalogue } from '../components/BoardCatalogue'
 import { DeckAssembly } from '../components/DeckAssembly'
 import { DeckOutline } from '../components/DeckOutline'
 import { Demo } from '../components/Demo'
@@ -9,14 +10,13 @@ import { Img } from '../components/Img'
 import { Numbers } from '../components/Numbers'
 import { QuickQuote } from '../components/QuickQuote'
 import { Seo } from '../components/Seo'
+import { ServiceIndex } from '../components/ServiceIndex'
 import { Arrow } from '../components/Ui'
 import { marketPrice, orderSteps, QUOTE_LINK } from '../data/content'
 import { faqHome } from '../data/faq'
 import type { ImageKey } from '../data/images'
-import { materials } from '../data/materials'
 import { DEMO_PROJECTS, getProject } from '../data/projects'
 import { seo } from '../data/seo'
-import { services } from '../data/services'
 import { site } from '../data/site'
 
 /** Ar svetainėje jau atvertas bent vienas puslapis (šiame skirtuke). */
@@ -36,7 +36,7 @@ export default function Home() {
       <div className={first ? 'later' : undefined}>
         <AboutUs />
         <Types />
-        <Services />
+        <ServiceIndex />
         <DeckAssembly />
         <Materials />
         <Flow />
@@ -140,49 +140,7 @@ function Types() {
   )
 }
 
-/* Vieno stiliaus linijinės ikonos (46×46), eiliškumas kaip services.ts */
-const icons: ReactNode[] = [
-  <path key="0" d="M4 12h38M4 20h38M4 28h38M10 28v12M36 28v12" />,
-  <path key="1" d="M4 10h38v8H4zM4 24h38v8H4zM10 14h4M20 14h4M30 14h4M10 28h4M20 28h4M30 28h4" />,
-  <path key="2" d="M4 14l19-8 19 8M8 14v26M38 14v26M23 6v34M8 26h30" />,
-  <path key="3" d="M8 6h30v12H8zM23 18v8M19 26h8v14h-8z" />,
-  <path key="4" d="M4 40h10V30h10V20h10V10h8" />,
-  <path key="5" d="M23 6c8 10 12 15 12 21a12 12 0 0 1-24 0c0-6 4-11 12-21z" />,
-]
-
-function Services() {
-  return (
-    <section aria-labelledby="paslaugos" className="grid bg-larch lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="relative h-60 lg:h-auto">
-        <div className="zoom absolute inset-0 overflow-clip">
-          <Img name="terasos-montavimas" sizes="(min-width:1024px) 42vw, 100vw" className="object-[50%_70%]" />
-        </div>
-      </div>
-      <div className="px-5 py-14 sm:px-8 lg:py-20 lg:pr-14 lg:pl-16 2xl:pr-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
-        <h2 id="paslaugos">Terasų įrengimo paslaugos</h2>
-        <ul className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:mt-10 lg:gap-y-8">
-          {services.map((s, i) => (
-            <li key={s.slug}>
-              <Link to={`/paslaugos#${s.slug}`} className="group flex gap-4">
-                <svg viewBox="0 0 46 46" aria-hidden="true" className="h-11 w-11 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                  {icons[i]}
-                </svg>
-                <span>
-                  <span className="block text-lg leading-tight font-semibold decoration-2 underline-offset-4 group-hover:underline">{s.title}</span>
-                  <span className="mt-1 block leading-snug">{s.short}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-const planks: Record<string, ImageKey> = { maumedis: 'lenta-maumedis', termomediena: 'lenta-termo' }
-
-/** Medžiagos guli viena po kitos kaip terasos lentos. */
+/** Lentų katalogas ir rinkos kainų orientyras. */
 function Materials() {
   return (
     <section aria-labelledby="medziagos">
@@ -193,28 +151,9 @@ function Materials() {
             Medžiagų palyginimas <Arrow />
           </Link>
         </div>
-        <ul className="mt-7 grid gap-6 lg:mt-10 lg:gap-1.5">
-          {materials.map((m) => (
-            <li key={m.slug}>
-              <Link to={`/terasu-tipai#${m.slug}`} className="group grid items-stretch lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]">
-                <div className="zoom relative h-20 overflow-clip lg:h-auto lg:min-h-40">
-                  <div className="absolute inset-0">
-                    <Img name={planks[m.slug] ?? m.image} alt="" sizes="(min-width:1024px) 58vw, 92vw" className="object-[50%_42%]" />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between gap-6 max-lg:pt-3 lg:bg-white lg:px-9 lg:py-5">
-                  <div>
-                    <h3 className="decoration-larch-line decoration-[3px] underline-offset-4 group-hover:underline">{m.name}</h3>
-                    <p className="mt-1 max-w-[36ch] text-ink-2">{m.short}</p>
-                  </div>
-                  <span className="text-larch-deep transition-[translate] duration-200 group-hover:translate-x-1 max-lg:hidden">
-                    <Arrow />
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-7 lg:mt-10">
+          <BoardCatalogue />
+        </div>
         <div className="mt-10 grid gap-x-14 gap-y-5 border-t-2 border-ink pt-7 lg:mt-12 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
           {[
             [marketPrice.materials, 'medžiagos'],

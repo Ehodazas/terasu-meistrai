@@ -274,3 +274,26 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Pasirinkimas be JavaScript: pažymėtas radijo mygtukas parodo savo skydelį. Skydeliai guli viename langelyje,
+   todėl perjungus puslapio aukštis nesikeičia */
+.pick [data-p] {
+  visibility: hidden;
+}
+.pick:has([data-i='0']:checked) [data-p='0'],
+.pick:has([data-i='1']:checked) [data-p='1'],
+.pick:has([data-i='2']:checked) [data-p='2'],
+.pick:has([data-i='3']:checked) [data-p='3'],
+.pick:has([data-i='4']:checked) [data-p='4'],
+.pick:has([data-i='5']:checked) [data-p='5'] {
+  visibility: visible;
+}
+@media (min-width: 1024px) {
+  .board {
+    flex: 0.0001 1 9rem;
+    transition: flex-grow 0.45s var(--ease-board);
+  }
+  .board:has(:checked) {
+    flex-grow: 1;
+  }
+}
