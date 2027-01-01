@@ -49,7 +49,8 @@ export function BoardCatalogue() {
             <div className="h-44 overflow-clip sm:h-72 lg:hidden">
               <Img name={views[m.slug].terrace} sizes="92vw" className={views[m.slug].focus} />
             </div>
-            <dl className="grid gap-x-10 gap-y-2 pt-4 lg:grid-cols-[1.25fr_1fr_1fr_auto] lg:pt-7">
+            <div className="grid gap-x-10 gap-y-2 pt-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:pt-7">
+              <dl className="grid gap-x-10 gap-y-2 lg:grid-cols-[1.25fr_1fr_1fr]">
               {[
                 ['Savybės', m.short],
                 ['Priežiūra', m.facts.care],
@@ -60,12 +61,11 @@ export function BoardCatalogue() {
                   <dd className="text-ink-2 lg:mt-1">{d}</dd>
                 </div>
               ))}
-              <div className="lg:self-center">
-                <Link to={`/terasu-tipai#${m.slug}`} aria-label={`Plačiau: ${m.name}`} className="link">
+              </dl>
+                <Link to={`/terasu-tipai#${m.slug}`} aria-label={`Plačiau: ${m.name}`} className="link justify-self-start">
                   Plačiau <Arrow />
                 </Link>
-              </div>
-            </dl>
+            </div>
           </div>
         ))}
       </div>
