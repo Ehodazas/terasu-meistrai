@@ -142,6 +142,7 @@
 - Paslaugos, Projektai (12) + projektas, Medžiagos, Patarimai (3), Apie mus, Kontaktai, Terasos užklausa, Privatumo politika, 404. Senieji adresai nepakeisti.
 
 ## Decisions log
+- 2027-01-01 – lėtu ryšiu (iki 3 Mb/s) hero įrašas paleidžiamas po „load“ ir mažesnis: 1 Mb/s ryšiu puslapis įsikelia per 3,7 s vietoj 6,1 s, įrašas taip pat ankstesnis.
 - 2027-01-01 – katalogas ir paslaugos sąmoningai skirtingi: lentos stačios ir prasiskiria į šonus (viena atverta), paslaugos gulsčios ir atsiveria žemyn (gali būti kelios). Atsisakyta plačios paslaugų panoramos: ji užėmė vietą, bet nieko nepaaiškino.
 - 2027-01-01 – paslaugų eilutės viena kitos nesuskleidžia: kitaip paspausta eilutė pašoktų aukštyn.
 - 2027-01-01 – „prieš ir po“ palyginimas ir medžiagos stambūs planai projektuose nedaromi: tikrų to paties objekto nuotraukų nėra.

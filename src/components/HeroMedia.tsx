@@ -6,10 +6,11 @@ const dir = `${import.meta.env.BASE_URL}video/terasos-`
 /**
  * Paleidimas dar neįkėlus svetainės kodo. Įrašytas į HTML iškart po <video>, todėl nelaukia nei kodo, nei kitų nuotraukų.
  * Matuota 2027-01-01: pagrindinis vaizdas (LCP) dėl to nepavėluoja, įrašas pasirodo apie 2,4 s anksčiau.
+ * Lėtu ryšiu (iki 3 Mb/s) įrašas atimtų liniją iš kodo ir nuotraukų, todėl ten jis mažesnis ir paleidžiamas po „load“.
  * „Safari“ (GestureEvent) įrašas, paprašytas anksčiau, gali neleisti puslapiui baigti įsikelti, todėl ten paleidžiama iškart po „load“.
  * Mažesnis judesys ir duomenų taupymas – lieka nuotrauka. Pereinant iš kito puslapio tą patį daro useEffect.
  */
-const START = `(function(v){var c=navigator.connection;if(c&&c.saveData||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function go(){if(v.src)return;v.muted=true;v.src='${dir}'+(innerWidth<1024?640:960)+(v.canPlayType('video/webm; codecs="vp9"')==='probably'?'.webm':'.mp4');var p=v.play();p&&p.catch(function(){})}v.start=go;v.addEventListener('playing',function(){v.style.opacity=1});'GestureEvent' in window&&document.readyState!=='complete'?addEventListener('load',go):go()})`
+const START = `(function(v){var c=navigator.connection;if(c&&c.saveData||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=c&&(c.effectiveType!=='4g'||c.downlink<3);function go(){if(v.src)return;v.muted=true;v.src='${dir}'+(l||innerWidth<1024?640:960)+(v.canPlayType('video/webm; codecs="vp9"')==='probably'?'.webm':'.mp4');var p=v.play();p&&p.catch(function(){})}v.start=go;v.addEventListener('playing',function(){v.style.opacity=1});(l||'GestureEvent' in window)&&document.readyState!=='complete'?addEventListener('load',go):go()})`
 
 type Startable = HTMLVideoElement & { start?: () => void }
 
