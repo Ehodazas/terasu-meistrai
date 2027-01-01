@@ -43,6 +43,12 @@
 - Technology: React + Vite, iš anksto sugeneruotas HTML, CSS ir WAAPI judesiui. GSAP pašalinta: jos judesius atstoja CSS. Trečiųjų šalių skriptų nėra, kaina 0 €.
 - The one difference: konstrukcija ir medžiaga rodomos kaip architektūros brėžinyje, o pakopos – pačios terasos forma – yra puslapio struktūra.
 
+### Papildomi pavyzdžiai (2027-01-01, atverti 1440 px, tik pradžios puslapiai)
+- bandbcabinets.net – kategorijų sąrašas tekstu, šalia dvi nuotraukos → paslaugų pavadinimai visada matomi, vaizdas papildo.
+- fevelectrical.co.uk – elektros skydelis kaip meniu; prie projekto lentelė „apimtis“ → lentų stovas kaip meniu; projektuose eilutė „Darbai“.
+- tucksjoinery.co.uk – projektas aprašytas medžiagomis ir matmenimis, be šūkių → trumpi faktai vietoj pažadų.
+- giltedgebathrooms.co.uk – neatsivėrė (adresas nerastas), not verified.
+
 ### Research → decisions
 | Finding (S# or URL; verified / assumption) | Applied to | Decision in this design |
 |---|---|---|
@@ -69,6 +75,8 @@
 | Projektų filtrai | Situacija × medžiaga, būsena adrese, tuščias rezultatas su dviem išeitimis | `projects.ts` | @filters |
 | Užklausa pagal projektą | Projektas, danga, pavyzdinis plotas ir priedai perkeliami adresu; viską galima pašalinti | `lib/enquiry.ts` | @enquiry |
 | Terasos užklausa | 5–6 klausimai, tik tinkami pasirinktam darbui; plotas, matmenys arba „nežinau“; naujai terasai santraukoje – rinkos kainos orientyras pagal plotą | ta pati, `marketPrice` | @guide |
+| Lentų katalogas | Pradžioje: pasirinkus lentą atsiveria terasa, privalumai, trūkumai, priežiūra, kaina žodžiais; lentos perkeliamos į formą (`lenta=`) | `materials.ts` | @boards |
+| Paslaugų eilutės | Šešios eilutės atsiveria žemyn; paslauga perkeliama į formą (`paslauga=`) | `services.ts` | @services |
 | Kontaktų forma | Vardas ir telefonas arba el. paštas; demo režime nesiunčia | `VITE_FORM_ENDPOINT` (tuščia) | @contact-form |
 | Nuotraukų peržiūra | Naršyklės `dialog`, rodyklės, braukimas, Escape | – | @gallery |
 | Konstrukcijos brėžinys | Numeris ar eilutė išryškina dalį; visi paaiškinimai matomi ir be to | `content.ts` | @drawing |
@@ -134,6 +142,10 @@
 - Paslaugos, Projektai (12) + projektas, Medžiagos, Patarimai (3), Apie mus, Kontaktai, Terasos užklausa, Privatumo politika, 404. Senieji adresai nepakeisti.
 
 ## Decisions log
+- 2027-01-01 – katalogas ir paslaugos sąmoningai skirtingi: lentos stačios ir prasiskiria į šonus (viena atverta), paslaugos gulsčios ir atsiveria žemyn (gali būti kelios). Atsisakyta plačios paslaugų panoramos: ji užėmė vietą, bet nieko nepaaiškino.
+- 2027-01-01 – paslaugų eilutės viena kitos nesuskleidžia: kitaip paspausta eilutė pašoktų aukštyn.
+- 2027-01-01 – „prieš ir po“ palyginimas ir medžiagos stambūs planai projektuose nedaromi: tikrų to paties objekto nuotraukų nėra.
+- 2027-01-01 – pradžios puslapyje kiekviena nuotrauka rodoma vieną kartą.
 - 2027-01-01 – turinys paskirstytas pagal puslapio paskirtį: animacija aiškina techniką, užsakymo eiga – kliento kelią; trys privalumai po eiga pašalinti kaip pakartojimas.
 - 2027-01-01 – užklausos santraukoje rodomas rinkos kainos orientyras (savininko prašymas padėti planuoti biudžetą); ne įmonės įkainiai, šaltinis ir data nurodyti.
 - 2027-01-01 – hero įrašo prašoma kartu su pirmuoju kadru: LCP nepablogėjo, judesys telefone matomas 2,4 s anksčiau.

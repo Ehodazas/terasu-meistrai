@@ -30,7 +30,9 @@
     "@quick",
     "@responsive",
     "@links",
-    "@numbers"
+    "@numbers",
+    "@boards",
+    "@services"
   ],
   "integrationFeatures": [],
   "preview": {

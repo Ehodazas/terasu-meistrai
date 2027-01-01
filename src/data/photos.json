@@ -394,5 +394,18 @@
       1200,
       1600
     ]
+  },
+  "terasa-su-kubilu": {
+    "unsplash": "1797675595578-912fa0869234",
+    "alt": "Terasa prie tamsios medinės sienos su laipteliais į baseiną ir kalnais tolumoje",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAsABABoJZQAAlcErk4LSgD+6jWWy4Dw17hoz0HY//0KH74d2oAEzg+uv3lzTyiDQh5o//i3/3fgzj8AAA==",
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
   }
 }

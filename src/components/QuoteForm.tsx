@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { site } from '../data/site'
 import { getProject } from '../data/projects'
-import { covers, enquiryQuery, enquiryRows, readEnquiry, type Cover, type Enquiry } from '../lib/enquiry'
+import { boardFor, covers, enquiryQuery, enquiryRows, readEnquiry, type Cover, type Enquiry } from '../lib/enquiry'
 import { MESSAGE_MAX, parseArea, validateQuote, type QuoteErrors, type QuoteValues } from '../lib/validation'
 
 /**
@@ -78,13 +78,16 @@ export function QuoteForm() {
   /** Keičia perkeltus pasirinkimus adrese, nepridėdama naujo įrašo naršyklės istorijoje. */
   const drop = (k: keyof Enquiry | 'all') => {
     const example = getProject(enquiry.project)?.area
-    const kept: Enquiry = k === 'all' ? {} : { ...enquiry, cover: v.cover || undefined, area: v.areaUnknown ? undefined : parseArea(v.area) || undefined, [k]: undefined }
+    const kept: Enquiry = k === 'all' ? {} : { ...enquiry, cover: v.cover || undefined, board: boardFor(v.cover, enquiry.board), area: v.areaUnknown ? undefined : parseArea(v.area) || undefined, [k]: undefined }
+    // Su paslauga pašalinama ir jos darbų rūšis
+    if (k === 'service') kept.work = undefined
     // Pavyzdinis projekto plotas pašalinamas kartu su projektu
     if (k === 'project' && kept.area === example) kept.area = undefined
     navigate(`/kontaktai${enquiryQuery(kept)}`, { replace: true, preventScrollReset: true })
   }
 
-  const rows = enquiryRows(enquiry)
+  // Formoje pakeitus dangą, ankstesnės lentos nebetinka
+  const rows = enquiryRows({ ...enquiry, board: boardFor(v.cover, enquiry.board) })
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()

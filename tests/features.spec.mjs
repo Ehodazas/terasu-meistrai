@@ -264,6 +264,71 @@ test.describe('terasos surinkimas @drawing', () => {
   });
 });
 
+test.describe('lentų katalogas pradžioje @boards', () => {
+  test('pasirinkus keičiasi aprašymas, aukštis lieka tas pats, lentos perkeliamos į formą', async ({ page }) => {
+    await page.goto('');
+    const box = page.getByTestId('boards');
+    await box.scrollIntoViewIfNeeded();
+    const height = () => box.evaluate(e => e.offsetHeight);
+    const before = await height();
+    await expect(box.getByText('Apsaugota nuo puvinio')).toBeVisible();
+    for (const [name, text] of [['Maumedis', 'Tankesnis už pušį'], ['Termomediena', 'Mažiau sugeria drėgmės'], ['WPC lentos', 'Nereikia alyvuoti ir dažyti']]) {
+      await box.getByRole('radio', { name }).check();
+      await expect(box.getByText(text)).toBeVisible();
+      await expect(box.getByText('Apsaugota nuo puvinio')).toBeHidden();
+      expect(await height()).toBe(before);
+    }
+    await box.getByRole('radio', { name: 'Maumedis' }).check();
+    await box.getByRole('link', { name: 'Gauti pasiūlymą: Maumedis' }).click();
+    await expect(page).toHaveURL(/danga=medine&lenta=maumedis/);
+    await expect(context(page)).toContainText('Maumedis');
+    const cover = form(page).getByLabel(/Terasos lentos/);
+    await expect(cover).toHaveValue('medine');
+    // Pakeitus dangą, maumedis nebetinka
+    await cover.selectOption('wpc');
+    await expect(context(page)).toHaveCount(0);
+  });
+
+  test('veikia klaviatūra', async ({ page }) => {
+    await page.goto('');
+    const box = page.getByTestId('boards');
+    await box.getByRole('radio', { name: 'Impregnuota mediena' }).focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(box.getByRole('radio', { name: 'Maumedis' })).toBeChecked();
+    await expect(box.getByText('Tankesnis už pušį')).toBeVisible();
+  });
+});
+
+test.describe('paslaugos pradžioje @services', () => {
+  test('visos šešios matomos, atsivėrusi eilutė nepasislenka, paslauga perkeliama į formą', async ({ page }) => {
+    await page.goto('');
+    const box = page.getByTestId('services');
+    await box.scrollIntoViewIfNeeded();
+    await expect(box.locator('summary')).toHaveCount(6);
+    for (const s of await box.locator('summary').all()) await expect(s).toBeVisible();
+    const row = box.locator('summary', { hasText: 'Laiptų ir turėklų' });
+    await row.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const y = (await row.boundingBox()).y;
+    await row.click();
+    await expect(box.getByText('Terasos aukštis nuo žemės')).toBeVisible();
+    expect(Math.abs((await row.boundingBox()).y - y)).toBeLessThan(2);
+    await box.getByRole('link', { name: 'Gauti pasiūlymą: Laiptų ir turėklų montavimas' }).click();
+    await expect(context(page)).toContainText('Laiptų ir turėklų montavimas');
+    await context(page).getByRole('button', { name: 'Pašalinti: Paslauga' }).click();
+    await expect(context(page)).toHaveCount(0);
+  });
+
+  test('paslaugos pasirinkimas užpildo lentas ir pašalinamas kartu su darbų rūšimi', async ({ page }) => {
+    await page.goto('kontaktai/?paslauga=wpc-terasu-irengimas&darbai=nauja&danga=wpc');
+    await expect(context(page)).toContainText('WPC terasų įrengimas');
+    await expect(context(page)).not.toContainText('Nauja terasa');
+    await expect(form(page).getByLabel(/Terasos lentos/)).toHaveValue('wpc');
+    await context(page).getByRole('button', { name: 'Pašalinti: Paslauga' }).click();
+    await expect(page).not.toHaveURL(/darbai=/);
+  });
+});
+
 test.describe('orientacinė kaina santraukoje @guide', () => {
   test('naujai terasai skaičiuojama iš ploto, be ploto ar kitam darbui nerodoma', async ({ page }) => {
     await page.goto('terasos-planuokle/?darbai=nauja&plotas=20&zingsnis=santrauka');

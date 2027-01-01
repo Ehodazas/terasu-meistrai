@@ -21,6 +21,8 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     // Safari engine on an iPhone profile. Runs in gate:final and `npm run test:webkit`; the checkpoint gate skips it.
     { name: 'webkit', use: { ...devices['iPhone 15'] } },
+    // Šiame kompiuteryje įdiegtas „Firefox“ (Playwright versija čia nepasileidžia). Leidžiama atskirai: --project=firefox
+    { name: 'firefox', use: { browserName: 'firefox', channel: 'moz-firefox', viewport: { width: 1440, height: 900 } } },
   ],
   webServer: process.env.BASE_URL ? undefined : { command: 'node scripts/serve.mjs dist 5173', url: baseURL, reuseExistingServer: true, timeout: 60_000 },
 });

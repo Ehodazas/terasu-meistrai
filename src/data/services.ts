@@ -9,6 +9,8 @@ export interface Service {
   text: string
   /** Ką paslauga apima – rodoma tik paslaugų puslapyje. */
   includes: string[]
+  /** Ką verta nurodyti užklausoje – rodoma tik pradžioje. */
+  prepare: string[]
   image: ImageKey
   /** Užpildo užklausos formą. */
   enquiry: { work?: 'nauja' | 'atnaujinimas' | 'konstrukcija'; material?: 'medine' | 'wpc' }
@@ -27,6 +29,7 @@ export const services: Service[] = [
       'Tarpai tarp lentų vandeniui nubėgti',
       'Alyvavimas, kai mediena pakankamai sausa',
     ],
+    prepare: ['Apytikslis plotas arba matmenys', 'Aukštis nuo žemės iki durų slenksčio', 'Ar terasa bus saulėje, ar pavėsyje'],
     image: 'didele-terasa',
     enquiry: { work: 'nauja', material: 'medine' },
     link: { to: '/terasu-tipai', label: 'Palyginti medieną' },
@@ -42,6 +45,7 @@ export const services: Service[] = [
       'Tarpai lentoms plėstis nuo šilumos',
       'Lentų galų ir terasos kraštų apdaila',
     ],
+    prepare: ['Apytikslis plotas arba matmenys', 'Pagrindas: gruntas, betonas ar trinkelės', 'Norima lentų spalva'],
     image: 'wpc-poilsio-zona',
     enquiry: { work: 'nauja', material: 'wpc' },
     link: { to: '/terasu-tipai#wpc-kompozitas', label: 'Daugiau apie WPC lentas' },
@@ -57,6 +61,7 @@ export const services: Service[] = [
       'Nuolydis nuo namo ir tarpas orui po terasa',
       'Tvirtinimo vietos laiptams ir turėklams',
     ],
+    prepare: ['Kokias lentas klosite ir koks jų storis', 'Ar sklypas lygus, ar su nuolydžiu', 'Ar bus laiptai, turėklai arba pergolė'],
     image: 'karkasas',
     enquiry: { work: 'konstrukcija' },
     link: { to: '/patarimai/terasos-pagrindas', label: 'Kaip parenkamos atramos' },
@@ -72,6 +77,7 @@ export const services: Service[] = [
       'Nauja danga ant esamo karkaso',
       'Supuvusių lagių ir atramų keitimas',
     ],
+    prepare: ['Kiek terasai metų ir kokios lentos', 'Kurios vietos linksta arba pūva', 'Ar norite palikti tą pačią dangą'],
     image: 'pakelta-terasa',
     enquiry: { work: 'atnaujinimas' },
   },
@@ -85,6 +91,7 @@ export const services: Service[] = [
       'Atskiras pagrindas laiptams',
       'Turėklų stulpeliai, tvirtinami prie karkaso, ne prie lentų',
     ],
+    prepare: ['Terasos aukštis nuo žemės', 'Kur reikia laiptų ir kokio pločio', 'Medinių ar metalinių turėklų norite'],
     image: 'laiptai-i-terasa',
     enquiry: {},
   },
@@ -99,6 +106,7 @@ export const services: Service[] = [
       'Medinių lentų alyvavimas',
       'Dėmių valymas nuo WPC lentų',
     ],
+    prepare: ['Plotas ir lentų rūšis', 'Kada terasa paskutinį kartą alyvuota', 'Ar yra dėmių arba judančių lentų'],
     image: 'lentos-seseliai',
     enquiry: { work: 'atnaujinimas' },
     link: { to: '/patarimai/medines-terasos-prieziura', label: 'Priežiūra pagal sezoną' },

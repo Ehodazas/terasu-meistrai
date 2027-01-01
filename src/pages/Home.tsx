@@ -90,7 +90,8 @@ const types: { title: string; to: string; image: ImageKey }[] = [
   { title: 'WPC terasa', to: '/atlikti-darbai?medziaga=wpc', image: 'wpc-stalas' },
   { title: 'Terasos atnaujinimas', to: '/atlikti-darbai?situacija=atnaujinimas', image: 'tamsi-terasa' },
 ]
-const picks = ['daugiapakope-sodo-terasa', 'terasa-su-placiais-laiptais', 'terasa-su-pergole', 'wpc-terasa-su-lauko-virtuve', 'pilka-wpc-terasa-su-suolu']
+// Tik projektai, kurių nuotraukų nėra kitose šio puslapio skiltyse
+const picks = ['daugiapakope-sodo-terasa', 'erdvi-lauko-poilsio-zona', 'wpc-terasa-su-lauko-virtuve', 'kompaktiska-sodo-terasa', 'medines-terasos-keitimas-wpc']
 
 function Types() {
   return (
@@ -151,32 +152,34 @@ function Materials() {
             Medžiagų palyginimas <Arrow />
           </Link>
         </div>
-        <div className="mt-7 lg:mt-10">
+        <div className="mt-4 lg:mt-8">
           <BoardCatalogue />
         </div>
-        <div className="mt-10 grid gap-x-14 gap-y-5 border-t-2 border-ink pt-7 lg:mt-12 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
+        {/* Kaina – to paties sprendimo dalis, todėl iškart po lentomis */}
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4 bg-lichen p-5 sm:gap-x-12 sm:p-7 lg:mt-9 lg:px-9">
           {[
             [marketPrice.materials, 'medžiagos'],
             [marketPrice.labour, 'montavimo darbai'],
           ].map(([v, t]) => (
             <p key={t}>
-              <strong className="block text-h2 font-semibold tracking-[-0.03em] whitespace-nowrap">{v}</strong>
-              <span className="text-ink-2">{t}</span>
+              <strong className="block text-h3 font-semibold sm:text-h2 tracking-[-0.03em] whitespace-nowrap">{v}</strong>
+              <span>{t}</span>
             </p>
           ))}
-          <div>
-            <p className="max-w-[60ch] text-ink-2">
+          <div className="lg:flex-1">
+            <p className="max-w-[60ch] text-sm text-ink-2">
               Rinkos orientyras su PVM, ne „Terasų meistrų“ kainoraštis. Šaltinis:{' '}
               <a href={marketPrice.url} rel="nofollow noopener" className="underline">
                 „{marketPrice.source}“ skelbiamos kainos
               </a>{' '}
               ({marketPrice.date}).
             </p>
-            <Link to="/terasu-tipai#kaina" className="link mt-1">
+            <Link to="/terasu-tipai#kaina" className="link">
               Kas sudaro terasos kainą <Arrow />
             </Link>
           </div>
         </div>
+        <p className="note mt-3">Terasų nuotraukos iliustracinės, parinktos pagal panašią išvaizdą. Tikrą atspalvį rinkitės pagal gamintojo pavyzdį.</p>
       </div>
     </section>
   )

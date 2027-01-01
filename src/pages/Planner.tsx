@@ -4,7 +4,7 @@ import { Seo } from '../components/Seo'
 import { Arrow } from '../components/Ui'
 import { marketPrice } from '../data/content'
 import { seo } from '../data/seo'
-import { conditions, covers, enquiryQuery, extras, heights, quoteLink, readEnquiry, timings, works, type Enquiry, type Work } from '../lib/enquiry'
+import { boardFor, conditions, covers, enquiryQuery, extras, heights, quoteLink, readEnquiry, timings, works, type Enquiry, type Work } from '../lib/enquiry'
 
 type StepId = 'darbai' | 'danga' | 'bukle' | 'dydis' | 'papildomai' | 'laikas' | 'santrauka'
 const titles: Record<StepId, string> = {
@@ -38,6 +38,8 @@ function fit(e: Enquiry): Enquiry {
   return {
     ...e,
     project: undefined,
+    service: undefined,
+    board: boardFor(w === 'konstrukcija' ? undefined : e.cover, e.board),
     cover: w === 'konstrukcija' ? undefined : e.cover,
     condition: w === 'atnaujinimas' ? e.condition : undefined,
     height: w === 'atnaujinimas' ? undefined : e.height,

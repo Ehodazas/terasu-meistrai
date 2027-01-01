@@ -7,7 +7,7 @@ import { PageHead, QuoteCall } from '../components/Ui'
 import { faqMaterials } from '../data/faq'
 import { comparisonRows, materials } from '../data/materials'
 import { seo } from '../data/seo'
-import { quoteLink } from '../lib/enquiry'
+import { boardEnquiry, quoteLink } from '../lib/enquiry'
 
 export default function Materials() {
   return (
@@ -31,7 +31,7 @@ export default function Materials() {
               <p className="mt-3">
                 <strong className="font-semibold">Rinkitės, jei</strong> {m.fit}
               </p>
-              <Link to={quoteLink({ cover: m.material })} aria-label={`Gauti pasiūlymą: ${m.name}`} className="link mt-1">
+              <Link to={quoteLink(boardEnquiry(m))} aria-label={`Gauti pasiūlymą: ${m.name}`} className="link mt-1">
                 Gauti pasiūlymą
               </Link>
             </div>

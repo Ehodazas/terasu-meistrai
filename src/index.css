@@ -279,14 +279,15 @@
    todėl perjungus puslapio aukštis nesikeičia */
 .pick [data-p] {
   visibility: hidden;
+  opacity: 0;
 }
 .pick:has([data-i='0']:checked) [data-p='0'],
 .pick:has([data-i='1']:checked) [data-p='1'],
 .pick:has([data-i='2']:checked) [data-p='2'],
-.pick:has([data-i='3']:checked) [data-p='3'],
-.pick:has([data-i='4']:checked) [data-p='4'],
-.pick:has([data-i='5']:checked) [data-p='5'] {
+.pick:has([data-i='3']:checked) [data-p='3'] {
   visibility: visible;
+  opacity: 1;
+  transition: opacity 0.25s var(--ease-board);
 }
 @media (min-width: 1024px) {
   .board {

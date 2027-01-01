@@ -6,6 +6,9 @@ export interface Material {
   name: string
   short: string
   text: string
+  /** Katalogui pradžioje: po vieną sakinį, išsamiau – palyginimo lentelėje. */
+  pros: string
+  cons: string
   /** Tęsia „Rinkitės, jei …“. */
   fit: string
   image: ImageKey
@@ -23,6 +26,8 @@ export const materials: Material[] = [
     name: 'Impregnuota mediena',
     short: 'Pušies lentos, apsaugotos nuo puvinio. Paprastai pigiausias pasirinkimas.',
     text: 'Dažniausiai tai pušis, slėgio kameroje įmirkyta apsauginiu tirpalu. Tirpalas saugo nuo puvinio, bet mediena ir toliau brinksta, traukiasi ir saulėje keičia spalvą.',
+    pros: 'Apsaugota nuo puvinio, paviršių galima šlifuoti.',
+    cons: 'Džiūdama traukiasi, reikia periodiškai alyvuoti.',
     fit: 'svarbiausia pradinė kaina ir terasą alyvuoti nesunku.',
     image: 'pavyzdys-pusis',
     material: 'medine',
@@ -40,6 +45,8 @@ export const materials: Material[] = [
     name: 'Maumedis',
     short: 'Tankesnė už pušį mediena su ryškiomis rievėmis.',
     text: 'Maumedžio mediena tankesnė už pušies ir sakinga. Lentos gali skilinėti, iš jų gali išsiskirti sakai, ypač pirmaisiais metais.',
+    pros: 'Tankesnis už pušį, paviršių galima atnaujinti.',
+    cons: 'Gali skilinėti, iš pradžių išsiskiria sakai.',
     fit: 'patinka ryškus medienos raštas ir netrukdo smulkūs įtrūkimai.',
     image: 'pavyzdys-maumedis',
     material: 'medine',
@@ -57,7 +64,9 @@ export const materials: Material[] = [
     name: 'Termomediena',
     short: 'Karščiu ir garais apdorota mediena, mažiau brinksta ir traukiasi.',
     text: 'Mediena, dažniausiai pušis arba uosis, kaitinama aukštoje temperatūroje naudojant garus. Po apdorojimo ji sugeria mažiau drėgmės, bet tampa trapesnė.',
-    fit: 'norite medienos, kuri mažiau keičia formą, ir ramaus, tolygaus atspalvio.',
+    pros: 'Mažiau sugeria drėgmės, brinksta ir traukiasi.',
+    cons: 'Trapesnė už neapdorotą medieną.',
+    fit: 'norite tolygios spalvos ir medienos, kuri mažiau deformuojasi.',
     image: 'pavyzdys-termo',
     material: 'medine',
     facts: {
@@ -74,14 +83,16 @@ export const materials: Material[] = [
     name: 'WPC lentos',
     short: 'Medienos plaušų ir polimerų kompozitas. Alyvuoti nereikia.',
     text: 'WPC (angl. wood-plastic composite) – medienos plaušų ir polimerų kompozitas. Lentos būna tuščiavidurės ir pilnavidurės, su apsauginiu sluoksniu arba be jo.',
-    fit: 'nenorite alyvuoti ir tinka vienodas, ne natūralios medienos paviršius.',
+    pros: 'Nereikia alyvuoti ir dažyti.',
+    cons: 'Paprastai nešlifuojama, tamsi saulėje įkaista.',
+    fit: 'nenorite alyvuoti ir patinka vienodas paviršius.',
     image: 'wpc-lentos',
     material: 'wpc',
     facts: {
       look: 'Vienoda spalva, paviršius rifliuotas arba su medienos raštu.',
-      care: 'Plauti. Alyvuoti ir dažyti nereikia. Riebalų dėmes valyti iš karto.',
+      care: 'Plauti, riebalų dėmes valyti iš karto.',
       renew: 'Paprastai nešlifuojama. Tinka tik gamintojo nurodyti būdai.',
-      price: 'Labai skiriasi. Tuščiavidurės lentos paprastai pigesnės už pilnavidures.',
+      price: 'Labai skiriasi, pilnavidurės lentos paprastai brangesnės.',
       install: 'Lentos plečiasi nuo šilumos, todėl paliekami gamintojo nurodyti tarpai.',
       check: 'Garantijos sąlygas ir lentos sandarą. Tamsios lentos saulėje įkaista labiau.',
     },

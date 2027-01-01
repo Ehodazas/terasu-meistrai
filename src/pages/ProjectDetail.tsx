@@ -9,7 +9,7 @@ import { images } from '../data/images'
 import { DEMO_PROJECTS, projects } from '../data/projects'
 import { projectSeo } from '../data/seo'
 import { getSituation } from '../data/situations'
-import { projectEnquiry, quoteLink } from '../lib/enquiry'
+import { projectEnquiry, quoteLink, works } from '../lib/enquiry'
 import NotFound from './NotFound'
 
 export default function ProjectDetail() {
@@ -93,6 +93,7 @@ export default function ProjectDetail() {
 
 function Facts({ p }: { p: (typeof projects)[number] }) {
   const rows = [
+    ['Darbai', [works[p.work], ...(p.extras ?? []).map((x) => x.toLowerCase())].join(', ')],
     ['Danga', p.cover],
     ['Vieta', getSituation(p.situation).label],
     ['Plotas', `apie ${p.area} m²${DEMO_PROJECTS ? ' (pavyzdinis)' : ''}`],

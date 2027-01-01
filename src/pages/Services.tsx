@@ -6,7 +6,7 @@ import { Arrow, PageHead, QuoteCall } from '../components/Ui'
 import { faqServices } from '../data/faq'
 import { seo } from '../data/seo'
 import { services, type Service } from '../data/services'
-import { quoteLink } from '../lib/enquiry'
+import { quoteLink, serviceEnquiry } from '../lib/enquiry'
 
 /** Vieta tinklelyje: dvi pagrindinės greta, konstrukcijos – per visą plotį, kitos trys eilėje. */
 const place = [
@@ -70,7 +70,7 @@ function Includes({ s, line }: { s: Service; line: string }) {
 function Links({ s }: { s: Service }) {
   return (
     <div className="mt-3 flex flex-wrap gap-x-7">
-      <Link to={quoteLink({ work: s.enquiry.work, cover: s.enquiry.material })} aria-label={`Gauti pasiūlymą: ${s.title}`} className="link">
+      <Link to={quoteLink(serviceEnquiry(s))} aria-label={`Gauti pasiūlymą: ${s.title}`} className="link">
         Gauti pasiūlymą
       </Link>
       {s.link && (
