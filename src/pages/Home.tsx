@@ -271,7 +271,7 @@ function AboutUs() {
     <section aria-labelledby="apie" className="on-dark grid bg-spruce text-paper lg:grid-cols-[minmax(0,43fr)_minmax(0,57fr)]">
       <div className="zoom relative h-64 overflow-clip lg:h-auto">
         <div className="absolute inset-0">
-          <Img name="karkaso-lentos" sizes="(min-width:1024px) 43vw, 100vw" className="object-[50%_60%]" />
+          <Img name="karkaso-lentos" eager sizes="(min-width:1024px) 43vw, 100vw" className="object-[50%_60%]" />
         </div>
       </div>
       <div className="px-5 py-12 sm:px-8 lg:py-20 lg:pr-14 lg:pl-16 2xl:pr-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
